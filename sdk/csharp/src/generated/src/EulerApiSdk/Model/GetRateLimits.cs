@@ -38,14 +38,18 @@ namespace EulerApiSdk.Model
         /// <param name="day">day</param>
         /// <param name="hour">hour</param>
         /// <param name="minute">minute</param>
+        /// <param name="connections">Spiral connections open now against the limit; only for type SPIRAL.</param>
+        /// <param name="subscriptions">Room subscriptions held now against the limit; only for type SPIRAL.</param>
         [JsonConstructor]
-        public GetRateLimits(double code, Option<string?> message = default, Option<RateLimitInfo?> day = default, Option<RateLimitInfo?> hour = default, Option<RateLimitInfo?> minute = default)
+        public GetRateLimits(double code, Option<string?> message = default, Option<RateLimitInfo?> day = default, Option<RateLimitInfo?> hour = default, Option<RateLimitInfo?> minute = default, Option<RateLimitInfo?> connections = default, Option<RateLimitInfo?> subscriptions = default)
         {
             Code = code;
             MessageOption = message;
             DayOption = day;
             HourOption = hour;
             MinuteOption = minute;
+            ConnectionsOption = connections;
+            SubscriptionsOption = subscriptions;
             OnCreated();
         }
 
@@ -110,6 +114,34 @@ namespace EulerApiSdk.Model
         public RateLimitInfo? Minute { get { return this.MinuteOption.Value; } set { this.MinuteOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Connections
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<RateLimitInfo?> ConnectionsOption { get; private set; }
+
+        /// <summary>
+        /// Spiral connections open now against the limit; only for type SPIRAL.
+        /// </summary>
+        /// <value>Spiral connections open now against the limit; only for type SPIRAL.</value>
+        [JsonPropertyName("connections")]
+        public RateLimitInfo? Connections { get { return this.ConnectionsOption.Value; } set { this.ConnectionsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Subscriptions
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<RateLimitInfo?> SubscriptionsOption { get; private set; }
+
+        /// <summary>
+        /// Room subscriptions held now against the limit; only for type SPIRAL.
+        /// </summary>
+        /// <value>Room subscriptions held now against the limit; only for type SPIRAL.</value>
+        [JsonPropertyName("subscriptions")]
+        public RateLimitInfo? Subscriptions { get { return this.SubscriptionsOption.Value; } set { this.SubscriptionsOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -122,6 +154,8 @@ namespace EulerApiSdk.Model
             sb.Append("  Day: ").Append(Day).Append("\n");
             sb.Append("  Hour: ").Append(Hour).Append("\n");
             sb.Append("  Minute: ").Append(Minute).Append("\n");
+            sb.Append("  Connections: ").Append(Connections).Append("\n");
+            sb.Append("  Subscriptions: ").Append(Subscriptions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -174,6 +208,8 @@ namespace EulerApiSdk.Model
             Option<RateLimitInfo?> day = default;
             Option<RateLimitInfo?> hour = default;
             Option<RateLimitInfo?> minute = default;
+            Option<RateLimitInfo?> connections = default;
+            Option<RateLimitInfo?> subscriptions = default;
 
             while (utf8JsonReader.Read())
             {
@@ -205,6 +241,12 @@ namespace EulerApiSdk.Model
                         case "minute":
                             minute = new Option<RateLimitInfo?>(JsonSerializer.Deserialize<RateLimitInfo>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "connections":
+                            connections = new Option<RateLimitInfo?>(JsonSerializer.Deserialize<RateLimitInfo>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "subscriptions":
+                            subscriptions = new Option<RateLimitInfo?>(JsonSerializer.Deserialize<RateLimitInfo>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -229,7 +271,13 @@ namespace EulerApiSdk.Model
             if (minute.IsSet && minute.Value == null)
                 throw new ArgumentNullException(nameof(minute), "Property is not nullable for class GetRateLimits.");
 
-            return new GetRateLimits(code.Value!.Value!, message, day, hour, minute);
+            if (connections.IsSet && connections.Value == null)
+                throw new ArgumentNullException(nameof(connections), "Property is not nullable for class GetRateLimits.");
+
+            if (subscriptions.IsSet && subscriptions.Value == null)
+                throw new ArgumentNullException(nameof(subscriptions), "Property is not nullable for class GetRateLimits.");
+
+            return new GetRateLimits(code.Value!.Value!, message, day, hour, minute, connections, subscriptions);
         }
 
         /// <summary>
@@ -268,6 +316,12 @@ namespace EulerApiSdk.Model
             if (getRateLimits.MinuteOption.IsSet && getRateLimits.Minute == null)
                 throw new ArgumentNullException(nameof(getRateLimits.Minute), "Property is required for class GetRateLimits.");
 
+            if (getRateLimits.ConnectionsOption.IsSet && getRateLimits.Connections == null)
+                throw new ArgumentNullException(nameof(getRateLimits.Connections), "Property is required for class GetRateLimits.");
+
+            if (getRateLimits.SubscriptionsOption.IsSet && getRateLimits.Subscriptions == null)
+                throw new ArgumentNullException(nameof(getRateLimits.Subscriptions), "Property is required for class GetRateLimits.");
+
             writer.WriteNumber("code", getRateLimits.Code);
 
             if (getRateLimits.MessageOption.IsSet)
@@ -287,6 +341,16 @@ namespace EulerApiSdk.Model
             {
                 writer.WritePropertyName("minute");
                 JsonSerializer.Serialize(writer, getRateLimits.Minute, jsonSerializerOptions);
+            }
+            if (getRateLimits.ConnectionsOption.IsSet)
+            {
+                writer.WritePropertyName("connections");
+                JsonSerializer.Serialize(writer, getRateLimits.Connections, jsonSerializerOptions);
+            }
+            if (getRateLimits.SubscriptionsOption.IsSet)
+            {
+                writer.WritePropertyName("subscriptions");
+                JsonSerializer.Serialize(writer, getRateLimits.Subscriptions, jsonSerializerOptions);
             }
         }
     }

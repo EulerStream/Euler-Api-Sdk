@@ -148,12 +148,16 @@ namespace EulerApiSdk.Client
                 return boolean
                     ? "true"
                     : "false";
+            if (obj is AccountCredentialType accountCredentialType)
+                return AccountCredentialTypeValueConverter.ToJsonValue(accountCredentialType);
             if (obj is AccountScopes accountScopes)
                 return AccountScopesValueConverter.ToJsonValue(accountScopes).ToString();
             if (obj is AvailableWebcastRankName availableWebcastRankName)
                 return AvailableWebcastRankNameValueConverter.ToJsonValue(availableWebcastRankName);
             if (obj is CreatorIdType creatorIdType)
                 return CreatorIdTypeValueConverter.ToJsonValue(creatorIdType);
+            if (obj is EbayRegion ebayRegion)
+                return EbayRegionValueConverter.ToJsonValue(ebayRegion);
             if (obj is ExchangeTokenRequest.GrantTypeEnum exchangeTokenRequestGrantTypeEnum)
                 return ExchangeTokenRequest.GrantTypeEnumToJsonValue(exchangeTokenRequestGrantTypeEnum);
             if (obj is GiftCatalogOrderBy giftCatalogOrderBy)
@@ -164,6 +168,12 @@ namespace EulerApiSdk.Client
                 return IntrospectionResponse.TokenTypeEnumToJsonValue(introspectionResponseTokenTypeEnum);
             if (obj is JWTConfigurationMetadata.VarVersionEnum jWTConfigurationMetadataVarVersionEnum)
                 return JWTConfigurationMetadata.VarVersionEnumToJsonValue(jWTConfigurationMetadataVarVersionEnum);
+            if (obj is KickRoomInfo.StatusEnum kickRoomInfoStatusEnum)
+                return KickRoomInfo.StatusEnumToJsonValue(kickRoomInfoStatusEnum).ToString();
+            if (obj is KickStreamUrl.QualityEnum kickStreamUrlQualityEnum)
+                return KickStreamUrl.QualityEnumToJsonValue(kickStreamUrlQualityEnum);
+            if (obj is KickStreamUrl.TypeEnum kickStreamUrlTypeEnum)
+                return KickStreamUrl.TypeEnumToJsonValue(kickStreamUrlTypeEnum);
             if (obj is LeaderboardEarningsPeriod.EarningsEstimateCurrencyEnum leaderboardEarningsPeriodEarningsEstimateCurrencyEnum)
                 return LeaderboardEarningsPeriod.EarningsEstimateCurrencyEnumToJsonValue(leaderboardEarningsPeriodEarningsEstimateCurrencyEnum);
             if (obj is LeaderboardRegion leaderboardRegion)
@@ -204,16 +214,30 @@ namespace EulerApiSdk.Client
                 return RoomResolutionReasonValueConverter.ToJsonValue(roomResolutionReason);
             if (obj is RouteImageSource routeImageSource)
                 return RouteImageSourceValueConverter.ToJsonValue(routeImageSource);
+            if (obj is ShopeeRegion shopeeRegion)
+                return ShopeeRegionValueConverter.ToJsonValue(shopeeRegion);
+            if (obj is ShopeeStreamUrl.QualityEnum shopeeStreamUrlQualityEnum)
+                return ShopeeStreamUrl.QualityEnumToJsonValue(shopeeStreamUrlQualityEnum);
+            if (obj is ShopeeStreamUrl.TypeEnum shopeeStreamUrlTypeEnum)
+                return ShopeeStreamUrl.TypeEnumToJsonValue(shopeeStreamUrlTypeEnum);
             if (obj is SignTikTokUrlBody.MethodEnum signTikTokUrlBodyMethodEnum)
                 return SignTikTokUrlBody.MethodEnumToJsonValue(signTikTokUrlBodyMethodEnum);
             if (obj is SignTikTokUrlBody.TypeEnum signTikTokUrlBodyTypeEnum)
                 return SignTikTokUrlBody.TypeEnumToJsonValue(signTikTokUrlBodyTypeEnum);
+            if (obj is SignedJWTConfigurationMetadata.VarVersionEnum signedJWTConfigurationMetadataVarVersionEnum)
+                return SignedJWTConfigurationMetadata.VarVersionEnumToJsonValue(signedJWTConfigurationMetadataVarVersionEnum);
+            if (obj is SpiralPlatform spiralPlatform)
+                return SpiralPlatformValueConverter.ToJsonValue(spiralPlatform);
+            if (obj is SpiralTransport spiralTransport)
+                return SpiralTransportValueConverter.ToJsonValue(spiralTransport);
             if (obj is StableStreamQuality stableStreamQuality)
                 return StableStreamQualityValueConverter.ToJsonValue(stableStreamQuality);
             if (obj is StableStreamType stableStreamType)
                 return StableStreamTypeValueConverter.ToJsonValue(stableStreamType);
             if (obj is StableWebcastUserEarningsOutput.EarningsEstimateCurrencyEnum stableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum)
                 return StableWebcastUserEarningsOutput.EarningsEstimateCurrencyEnumToJsonValue(stableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum);
+            if (obj is TikTokRegionGroup tikTokRegionGroup)
+                return TikTokRegionGroupValueConverter.ToJsonValue(tikTokRegionGroup);
             if (obj is TikTokSearchResultType tikTokSearchResultType)
                 return TikTokSearchResultTypeValueConverter.ToJsonValue(tikTokSearchResultType);
             if (obj is TikTokSignLiveClient tikTokSignLiveClient)
@@ -228,6 +252,8 @@ namespace EulerApiSdk.Client
                 return WebcastFetchPlatformValueConverter.ToJsonValue(webcastFetchPlatform);
             if (obj is WebcastLanguage webcastLanguage)
                 return WebcastLanguageValueConverter.ToJsonValue(webcastLanguage);
+            if (obj is WebcastRoomBannerSlot webcastRoomBannerSlot)
+                return WebcastRoomBannerSlotValueConverter.ToJsonValue(webcastRoomBannerSlot);
             if (obj is WebcastUserEarningsOutputPeriod webcastUserEarningsOutputPeriod)
                 return WebcastUserEarningsOutputPeriodValueConverter.ToJsonValue(webcastUserEarningsOutputPeriod);
             if (obj is XDynosaurScriptVersion xDynosaurScriptVersion)

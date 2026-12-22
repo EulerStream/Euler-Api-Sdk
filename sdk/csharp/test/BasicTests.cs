@@ -4,6 +4,7 @@ using System.Reflection;
 using Xunit;
 using EulerApiSdk;
 using EulerApiSdk.Api;
+using EulerApiSdk.Model;
 
 namespace EulerApiSdk.Tests
 {
@@ -33,6 +34,15 @@ namespace EulerApiSdk.Tests
                 .Where(p => p.PropertyType.IsInterface
                             && p.PropertyType.Namespace == "EulerApiSdk.Api")
                 .ToArray();
+
+        // The generator leaves this converter empty for a numeric enum inside a
+        // model; scripts/fix-enum-conflicts.ts fills it in.
+        [Fact]
+        public void NumericInnerEnum_ConvertsToItsJsonValue()
+        {
+            Assert.Equal(2, KickRoomInfo.StatusEnumToJsonValue(KickRoomInfo.StatusEnum._2));
+            Assert.Equal(4, KickRoomInfo.StatusEnumToJsonValue(KickRoomInfo.StatusEnum._4));
+        }
 
         [Fact]
         public void Client_CanBeInstantiated()

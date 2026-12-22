@@ -2,11 +2,14 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 /**
- * Fixes C# enum member name conflicts in OpenAPI-generated code.
+ * Fixes two C# generator defects in enums, both of which break the build.
  *
- * The C# generator creates enum member names like `_12` for both value -1
- * (ordinal 2) and value 12, causing duplicates. This script detects duplicate
- * enum members and appends `_v{ordinal}` to disambiguate.
+ * 1. Member names conflict: the generator creates names like `_12` for both
+ *    value -1 (ordinal 2) and value 12. Duplicate members get `_v{ordinal}`.
+ *
+ * 2. A numeric enum declared inside a model gets an empty `<Enum>ToJsonValue`
+ *    method, which does not compile (CS0161). Its body is filled in from the
+ *    value/member pairs of the `<Enum>FromString` method beside it.
  */
 
 const MODEL_DIR: string = process.argv[2] ||
@@ -17,7 +20,20 @@ const enumBlockRegex = /public enum (\w+)\s*\{([\s\S]*?)\}/g;
 // Match an enum member: `_Name = ordinal,`
 const enumMemberRegex = /^(\s+)(\w+)(\s*=\s*\d+,?)$/;
 
+// Match an empty converter: `public static int StatusEnumToJsonValue(StatusEnum value) { }`
+const emptyConverterRegex = /(public static \w+ (\w+)ToJsonValue\(\2 value\)\s*\{)\s*\}/g;
+
 let totalFixed = 0;
+let convertersFilled = 0;
+
+/** Every `if (value.Equals((2)...)) return StatusEnum._2;` of an enum's FromString method. */
+function numericMembers(source: string, enumName: string): { value: string; member: string }[] {
+    const start: number = source.indexOf(`public static ${enumName} ${enumName}FromString(`);
+    if (start === -1) return [];
+    const method: string = source.slice(start, source.indexOf('throw new', start));
+    const pair = new RegExp(`value\\.Equals\\(\\((-?[\\d.]+)\\)[^;]*?return ${enumName}\\.(\\w+);`, 'g');
+    return Array.from(method.matchAll(pair)).map((m: RegExpMatchArray) => ({ value: m[1], member: m[2] }));
+}
 
 const files: string[] = fs.readdirSync(MODEL_DIR)
     .filter((f: string) => f.endsWith('.cs'));
@@ -64,6 +80,18 @@ for (const file of files) {
         return `public enum ${enumName} {${newLines.join('\n')}}`;
     });
 
+    modified = modified.replace(emptyConverterRegex, (_match: string, head: string, enumName: string) => {
+        const members = numericMembers(modified, enumName);
+        if (members.length === 0) {
+            throw new Error(`${file}: ${enumName}ToJsonValue is empty and ${enumName}FromString gives no values to fill it from.`);
+        }
+        const branches: string = members
+            .map(({ value, member }) => `            if (value == ${enumName}.${member})\n                return ${value};\n`)
+            .join('\n');
+        convertersFilled++;
+        return `${head}\n${branches}\n            throw new NotImplementedException($"Value could not be handled: '{value}'");\n        }`;
+    });
+
     if (modified !== original) {
         // Also fix references to renamed members in the rest of the file
         // The converter methods reference enum members like `EnumName.MemberName`
@@ -72,3 +100,4 @@ for (const file of files) {
 }
 
 console.log(`Fixed ${totalFixed} duplicate enum members across ${files.length} model files`);
+console.log(`Filled ${convertersFilled} empty numeric enum converters`);

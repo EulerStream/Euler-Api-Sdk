@@ -70,6 +70,20 @@ namespace EulerApiSdk.Test.Api
         }
 
         /// <summary>
+        /// Test RetrieveRoomActivities
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RetrieveRoomActivitiesAsyncTest()
+        {
+            string roomId = default!;
+            Client.Option<string> xOauthToken = default!;
+            Client.Option<string> xCookieHeader = default!;
+            var response = await _instance.RetrieveRoomActivitiesAsync(roomId, xOauthToken, xCookieHeader);
+            var model = response.Ok();
+            Assert.IsType<WebcastRoomActivitiesResponse>(model);
+        }
+
+        /// <summary>
         /// Test RetrieveRoomGifts
         /// </summary>
         [Fact (Skip = "not implemented")]

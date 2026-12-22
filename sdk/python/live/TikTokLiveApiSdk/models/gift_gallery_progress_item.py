@@ -14,14 +14,15 @@ class GiftGalleryProgressItem:
     """Per-gift sponsorship progress entry (`data.current_user_progress[giftId]`).
 
     Attributes:
-        sponsor_id (float):
+        sponsor_id (str): The sponsor's TikTok user ID, as a string: it is a 64-bit number. "0" when the gift has no
+            sponsor.
         sponsor_count (float):
         left_count_to_sponsor (float):
         current_count (float):
         can_sponsor (bool):
     """
 
-    sponsor_id: float
+    sponsor_id: str
     sponsor_count: float
     left_count_to_sponsor: float
     current_count: float

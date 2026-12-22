@@ -48,7 +48,7 @@ import com.eulerstream.JSON;
 /**
  * One gift row from the ClickHouse &#x60;tiktok_gifts&#x60; ReplacingMergeTree. Mirrors the searchable columns + the JSON &#x60;raw&#x60; blob (shipped as a UTF-8 JSON string here so consumers can decode lazily without re-encoding through protobuf any-types).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class TikTokGiftsServerGift {
   public static final String SERIALIZED_NAME_GIFT_ID = "giftId";
   @SerializedName(SERIALIZED_NAME_GIFT_ID)

@@ -20,9 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +51,7 @@ import com.eulerstream.JSON;
 /**
  * SignedJWTConfigurationWebSocketData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class SignedJWTConfigurationWebSocketData {
   public static final String SERIALIZED_NAME_ENCRYPTED_O_AUTH_TOKEN = "encryptedOAuthToken";
   @SerializedName(SERIALIZED_NAME_ENCRYPTED_O_AUTH_TOKEN)
@@ -67,10 +68,10 @@ public class SignedJWTConfigurationWebSocketData {
   @javax.annotation.Nullable
   private String encryptedSessionId;
 
-  public static final String SERIALIZED_NAME_ALLOWED_CREATORS = "allowedCreators";
-  @SerializedName(SERIALIZED_NAME_ALLOWED_CREATORS)
+  public static final String SERIALIZED_NAME_ALLOWED_CHANNELS = "allowedChannels";
+  @SerializedName(SERIALIZED_NAME_ALLOWED_CHANNELS)
   @javax.annotation.Nullable
-  private List<String> allowedCreators;
+  private Map<String, List<String>> allowedChannels;
 
   public static final String SERIALIZED_NAME_MAX_WEB_SOCKETS = "maxWebSockets";
   @SerializedName(SERIALIZED_NAME_MAX_WEB_SOCKETS)
@@ -137,30 +138,30 @@ public class SignedJWTConfigurationWebSocketData {
   }
 
 
-  public SignedJWTConfigurationWebSocketData allowedCreators(@javax.annotation.Nullable List<String> allowedCreators) {
-    this.allowedCreators = allowedCreators;
+  public SignedJWTConfigurationWebSocketData allowedChannels(@javax.annotation.Nullable Map<String, List<String>> allowedChannels) {
+    this.allowedChannels = allowedChannels;
     return this;
   }
 
-  public SignedJWTConfigurationWebSocketData addAllowedCreatorsItem(String allowedCreatorsItem) {
-    if (this.allowedCreators == null) {
-      this.allowedCreators = new ArrayList<>();
+  public SignedJWTConfigurationWebSocketData putAllowedChannelsItem(String key, List<String> allowedChannelsItem) {
+    if (this.allowedChannels == null) {
+      this.allowedChannels = new HashMap<>();
     }
-    this.allowedCreators.add(allowedCreatorsItem);
+    this.allowedChannels.put(key, allowedChannelsItem);
     return this;
   }
 
   /**
-   * Get allowedCreators
-   * @return allowedCreators
+   * The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+   * @return allowedChannels
    */
   @javax.annotation.Nullable
-  public List<String> getAllowedCreators() {
-    return allowedCreators;
+  public Map<String, List<String>> getAllowedChannels() {
+    return allowedChannels;
   }
 
-  public void setAllowedCreators(@javax.annotation.Nullable List<String> allowedCreators) {
-    this.allowedCreators = allowedCreators;
+  public void setAllowedChannels(@javax.annotation.Nullable Map<String, List<String>> allowedChannels) {
+    this.allowedChannels = allowedChannels;
   }
 
 
@@ -196,13 +197,13 @@ public class SignedJWTConfigurationWebSocketData {
     return Objects.equals(this.encryptedOAuthToken, signedJWTConfigurationWebSocketData.encryptedOAuthToken) &&
         Objects.equals(this.encryptedTtTargetIdc, signedJWTConfigurationWebSocketData.encryptedTtTargetIdc) &&
         Objects.equals(this.encryptedSessionId, signedJWTConfigurationWebSocketData.encryptedSessionId) &&
-        Objects.equals(this.allowedCreators, signedJWTConfigurationWebSocketData.allowedCreators) &&
+        Objects.equals(this.allowedChannels, signedJWTConfigurationWebSocketData.allowedChannels) &&
         Objects.equals(this.maxWebSockets, signedJWTConfigurationWebSocketData.maxWebSockets);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(encryptedOAuthToken, encryptedTtTargetIdc, encryptedSessionId, allowedCreators, maxWebSockets);
+    return Objects.hash(encryptedOAuthToken, encryptedTtTargetIdc, encryptedSessionId, allowedChannels, maxWebSockets);
   }
 
   @Override
@@ -212,7 +213,7 @@ public class SignedJWTConfigurationWebSocketData {
     sb.append("    encryptedOAuthToken: ").append(toIndentedString(encryptedOAuthToken)).append("\n");
     sb.append("    encryptedTtTargetIdc: ").append(toIndentedString(encryptedTtTargetIdc)).append("\n");
     sb.append("    encryptedSessionId: ").append(toIndentedString(encryptedSessionId)).append("\n");
-    sb.append("    allowedCreators: ").append(toIndentedString(allowedCreators)).append("\n");
+    sb.append("    allowedChannels: ").append(toIndentedString(allowedChannels)).append("\n");
     sb.append("    maxWebSockets: ").append(toIndentedString(maxWebSockets)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -232,10 +233,10 @@ public class SignedJWTConfigurationWebSocketData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("encryptedOAuthToken", "encryptedTtTargetIdc", "encryptedSessionId", "allowedCreators", "maxWebSockets"));
+    openapiFields = new HashSet<String>(Arrays.asList("encryptedOAuthToken", "encryptedTtTargetIdc", "encryptedSessionId", "allowedChannels", "maxWebSockets"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("allowedCreators", "maxWebSockets"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("allowedChannels", "maxWebSockets"));
   }
 
   /**
@@ -274,12 +275,6 @@ public class SignedJWTConfigurationWebSocketData {
       }
       if ((jsonObj.get("encryptedSessionId") != null && !jsonObj.get("encryptedSessionId").isJsonNull()) && !jsonObj.get("encryptedSessionId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `encryptedSessionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("encryptedSessionId").toString()));
-      }
-      // ensure the required json array is present
-      if (jsonObj.get("allowedCreators") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
-      } else if (!jsonObj.get("allowedCreators").isJsonArray() && !jsonObj.get("allowedCreators").isJsonNull()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowedCreators` to be an array in the JSON string but got `%s`", jsonObj.get("allowedCreators").toString()));
       }
   }
 

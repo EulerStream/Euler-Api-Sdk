@@ -29,9 +29,9 @@ import java.io.IOException;
 
 import com.eulerstream.model.GetRateLimits;
 import com.eulerstream.model.RateLimitType;
-import com.eulerstream.model.RetrieveAccountResponse;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
+import com.eulerstream.model.RetrieveAccountSelfResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -263,7 +263,7 @@ public class AccountsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        String[] localVarAuthNames = new String[] { "api_key_query", "jwt_key_header", "api_key_header" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -276,7 +276,7 @@ public class AccountsApi {
     /**
      * 
      * Retrieve an account from the Euler Stream API
-     * @return RetrieveAccountResponse
+     * @return RetrieveAccountSelfResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -287,15 +287,15 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public RetrieveAccountResponse retrieveAccountSelf() throws ApiException {
-        ApiResponse<RetrieveAccountResponse> localVarResp = retrieveAccountSelfWithHttpInfo();
+    public RetrieveAccountSelfResponse retrieveAccountSelf() throws ApiException {
+        ApiResponse<RetrieveAccountSelfResponse> localVarResp = retrieveAccountSelfWithHttpInfo();
         return localVarResp.getData();
     }
 
     /**
      * 
      * Retrieve an account from the Euler Stream API
-     * @return ApiResponse&lt;RetrieveAccountResponse&gt;
+     * @return ApiResponse&lt;RetrieveAccountSelfResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -306,9 +306,9 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<RetrieveAccountResponse> retrieveAccountSelfWithHttpInfo() throws ApiException {
+    public ApiResponse<RetrieveAccountSelfResponse> retrieveAccountSelfWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = retrieveAccountSelfValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<RetrieveAccountResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<RetrieveAccountSelfResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -327,10 +327,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveAccountSelfAsync(final ApiCallback<RetrieveAccountResponse> _callback) throws ApiException {
+    public okhttp3.Call retrieveAccountSelfAsync(final ApiCallback<RetrieveAccountSelfResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = retrieveAccountSelfValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<RetrieveAccountResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<RetrieveAccountSelfResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

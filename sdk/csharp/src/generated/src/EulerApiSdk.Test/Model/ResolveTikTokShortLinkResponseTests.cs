@@ -79,5 +79,14 @@ namespace EulerApiSdk.Test.Model
         {
             // TODO unit test for the property 'Url'
         }
+
+        /// <summary>
+        /// Test the property 'Detail'
+        /// </summary>
+        [Fact]
+        public void DetailTest()
+        {
+            // TODO unit test for the property 'Detail'
+        }
     }
 }

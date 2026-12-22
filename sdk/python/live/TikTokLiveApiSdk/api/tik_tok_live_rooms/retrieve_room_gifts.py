@@ -31,7 +31,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/webcast/rooms/{room_id}/gifts".format(
+        "url": "/tiktok/live/rooms/{room_id}/gifts".format(
             room_id=quote(str(room_id), safe=""),
         ),
         "params": params,
@@ -100,7 +100,7 @@ def sync_detailed(
 
     Returns the ordered gift list for a specific room, along with room-specific
     overrides (sponsor info, gallery status, panel visibility). Use this alongside
-    the /webcast/gift_info endpoint which provides the full gift catalog.
+    the /tiktok/live/gift_info endpoint which provides the full gift catalog.
 
     Args:
         room_id (str):
@@ -142,7 +142,7 @@ def sync(
 
     Returns the ordered gift list for a specific room, along with room-specific
     overrides (sponsor info, gallery status, panel visibility). Use this alongside
-    the /webcast/gift_info endpoint which provides the full gift catalog.
+    the /tiktok/live/gift_info endpoint which provides the full gift catalog.
 
     Args:
         room_id (str):
@@ -175,7 +175,7 @@ async def asyncio_detailed(
 
     Returns the ordered gift list for a specific room, along with room-specific
     overrides (sponsor info, gallery status, panel visibility). Use this alongside
-    the /webcast/gift_info endpoint which provides the full gift catalog.
+    the /tiktok/live/gift_info endpoint which provides the full gift catalog.
 
     Args:
         room_id (str):
@@ -215,7 +215,7 @@ async def asyncio(
 
     Returns the ordered gift list for a specific room, along with room-specific
     overrides (sponsor info, gallery status, panel visibility). Use this alongside
-    the /webcast/gift_info endpoint which provides the full gift catalog.
+    the /tiktok/live/gift_info endpoint which provides the full gift catalog.
 
     Args:
         room_id (str):

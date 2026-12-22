@@ -3,8 +3,7 @@ import * as fs from "node:fs";
 
 // Basic tests shared by every TypeScript SDK package. Each package's
 // test/basic.test.ts imports its own client and generated SDK and hands them
-// to runBasicTests, so the same checks run against tiktok-live-api-sdk and
-// tiktok-api-sdk.
+// to runBasicTests, so the same checks run against every package.
 //
 // The API surface is determined dynamically at codegen time: render-template.ts
 // discovers every *Api class from the generated SDK (itself produced from the

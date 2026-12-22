@@ -8,6 +8,7 @@ class RateLimitType(StrEnum):
     RANKINGS = "RANKINGS"
     RATE_LIMITS = "RATE_LIMITS"
     ROOMS = "ROOMS"
+    SPIRAL = "SPIRAL"
     WEBCAST = "WEBCAST"
 
     def __str__(self) -> str:

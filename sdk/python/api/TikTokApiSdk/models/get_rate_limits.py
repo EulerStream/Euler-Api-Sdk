@@ -24,6 +24,8 @@ class GetRateLimits:
         day (RateLimitInfo | Unset):
         hour (RateLimitInfo | Unset):
         minute (RateLimitInfo | Unset):
+        connections (RateLimitInfo | Unset):
+        subscriptions (RateLimitInfo | Unset):
     """
 
     code: float
@@ -31,6 +33,8 @@ class GetRateLimits:
     day: RateLimitInfo | Unset = UNSET
     hour: RateLimitInfo | Unset = UNSET
     minute: RateLimitInfo | Unset = UNSET
+    connections: RateLimitInfo | Unset = UNSET
+    subscriptions: RateLimitInfo | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,6 +54,14 @@ class GetRateLimits:
         if not isinstance(self.minute, Unset):
             minute = self.minute.to_dict()
 
+        connections: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.connections, Unset):
+            connections = self.connections.to_dict()
+
+        subscriptions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.subscriptions, Unset):
+            subscriptions = self.subscriptions.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -65,6 +77,10 @@ class GetRateLimits:
             field_dict["hour"] = hour
         if minute is not UNSET:
             field_dict["minute"] = minute
+        if connections is not UNSET:
+            field_dict["connections"] = connections
+        if subscriptions is not UNSET:
+            field_dict["subscriptions"] = subscriptions
 
         return field_dict
 
@@ -98,12 +114,28 @@ class GetRateLimits:
         else:
             minute = RateLimitInfo.from_dict(_minute)
 
+        _connections = d.pop("connections", UNSET)
+        connections: RateLimitInfo | Unset
+        if isinstance(_connections, Unset):
+            connections = UNSET
+        else:
+            connections = RateLimitInfo.from_dict(_connections)
+
+        _subscriptions = d.pop("subscriptions", UNSET)
+        subscriptions: RateLimitInfo | Unset
+        if isinstance(_subscriptions, Unset):
+            subscriptions = UNSET
+        else:
+            subscriptions = RateLimitInfo.from_dict(_subscriptions)
+
         get_rate_limits = cls(
             code=code,
             message=message,
             day=day,
             hour=hour,
             minute=minute,
+            connections=connections,
+            subscriptions=subscriptions,
         )
 
         get_rate_limits.additional_properties = d

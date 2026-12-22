@@ -77,6 +77,31 @@ namespace EulerApiSdk.Test.Api
         }
 
         /// <summary>
+        /// Test RetrieveWebcastActivity
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RetrieveWebcastActivityAsyncTest()
+        {
+            string activityCode = default!;
+            var response = await _instance.RetrieveWebcastActivityAsync(activityCode);
+            var model = response.Ok();
+            Assert.IsType<WebcastActivityResponse>(model);
+        }
+
+        /// <summary>
+        /// Test RetrieveWebcastActivityAnchorRanks
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RetrieveWebcastActivityAnchorRanksAsyncTest()
+        {
+            string activityCode = default!;
+            string numericId = default!;
+            var response = await _instance.RetrieveWebcastActivityAnchorRanksAsync(activityCode, numericId);
+            var model = response.Ok();
+            Assert.IsType<WebcastActivityAnchorRanksResponse>(model);
+        }
+
+        /// <summary>
         /// Test RetrieveWebcastFeed
         /// </summary>
         [Fact (Skip = "not implemented")]

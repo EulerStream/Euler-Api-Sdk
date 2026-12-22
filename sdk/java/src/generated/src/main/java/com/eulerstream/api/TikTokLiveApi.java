@@ -35,6 +35,8 @@ import com.eulerstream.model.RetrieveAccountSelf500Response;
 import com.eulerstream.model.RetrieveBulkLiveCheckRequest;
 import com.eulerstream.model.RetrieveBulkLiveCheckResponse;
 import com.eulerstream.model.RouteImageSource;
+import com.eulerstream.model.WebcastActivityAnchorRanksResponse;
+import com.eulerstream.model.WebcastActivityResponse;
 import com.eulerstream.model.WebcastFeedRouteResponse;
 import com.eulerstream.model.WebcastRegionRankingsResponse;
 
@@ -116,7 +118,7 @@ public class TikTokLiveApi {
         Object localVarPostBody = retrieveBulkLiveCheckRequest;
 
         // create path and map variables
-        String localVarPath = "/webcast/bulk_live_check";
+        String localVarPath = "/tiktok/live/bulk_live_check";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -271,7 +273,7 @@ public class TikTokLiveApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/hashtags";
+        String localVarPath = "/tiktok/live/hashtags";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -377,6 +379,294 @@ public class TikTokLiveApi {
         return localVarCall;
     }
     /**
+     * Build call for retrieveWebcastActivity
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveWebcastActivityCall(@javax.annotation.Nonnull String activityCode, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/live/activities/{activity_code}"
+            .replace("{" + "activity_code" + "}", localVarApiClient.escapeString(activityCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveWebcastActivityValidateBeforeCall(@javax.annotation.Nonnull String activityCode, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'activityCode' is set
+        if (activityCode == null) {
+            throw new ApiException("Missing the required parameter 'activityCode' when calling retrieveWebcastActivity(Async)");
+        }
+
+        return retrieveWebcastActivityCall(activityCode, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @return WebcastActivityResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public WebcastActivityResponse retrieveWebcastActivity(@javax.annotation.Nonnull String activityCode) throws ApiException {
+        ApiResponse<WebcastActivityResponse> localVarResp = retrieveWebcastActivityWithHttpInfo(activityCode);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @return ApiResponse&lt;WebcastActivityResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<WebcastActivityResponse> retrieveWebcastActivityWithHttpInfo(@javax.annotation.Nonnull String activityCode) throws ApiException {
+        okhttp3.Call localVarCall = retrieveWebcastActivityValidateBeforeCall(activityCode, null);
+        Type localVarReturnType = new TypeToken<WebcastActivityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveWebcastActivityAsync(@javax.annotation.Nonnull String activityCode, final ApiCallback<WebcastActivityResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveWebcastActivityValidateBeforeCall(activityCode, _callback);
+        Type localVarReturnType = new TypeToken<WebcastActivityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveWebcastActivityAnchorRanks
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @param numericId The numeric user ID of the anchor. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveWebcastActivityAnchorRanksCall(@javax.annotation.Nonnull String activityCode, @javax.annotation.Nonnull String numericId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks"
+            .replace("{" + "activity_code" + "}", localVarApiClient.escapeString(activityCode.toString()))
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveWebcastActivityAnchorRanksValidateBeforeCall(@javax.annotation.Nonnull String activityCode, @javax.annotation.Nonnull String numericId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'activityCode' is set
+        if (activityCode == null) {
+            throw new ApiException("Missing the required parameter 'activityCode' when calling retrieveWebcastActivityAnchorRanks(Async)");
+        }
+
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling retrieveWebcastActivityAnchorRanks(Async)");
+        }
+
+        return retrieveWebcastActivityAnchorRanksCall(activityCode, numericId, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @param numericId The numeric user ID of the anchor. (required)
+     * @return WebcastActivityAnchorRanksResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public WebcastActivityAnchorRanksResponse retrieveWebcastActivityAnchorRanks(@javax.annotation.Nonnull String activityCode, @javax.annotation.Nonnull String numericId) throws ApiException {
+        ApiResponse<WebcastActivityAnchorRanksResponse> localVarResp = retrieveWebcastActivityAnchorRanksWithHttpInfo(activityCode, numericId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @param numericId The numeric user ID of the anchor. (required)
+     * @return ApiResponse&lt;WebcastActivityAnchorRanksResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<WebcastActivityAnchorRanksResponse> retrieveWebcastActivityAnchorRanksWithHttpInfo(@javax.annotation.Nonnull String activityCode, @javax.annotation.Nonnull String numericId) throws ApiException {
+        okhttp3.Call localVarCall = retrieveWebcastActivityAnchorRanksValidateBeforeCall(activityCode, numericId, null);
+        Type localVarReturnType = new TypeToken<WebcastActivityAnchorRanksResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+     * @param activityCode TikTok&#39;s code for the activity, e.g. t_26_fest_r_us. (required)
+     * @param numericId The numeric user ID of the anchor. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveWebcastActivityAnchorRanksAsync(@javax.annotation.Nonnull String activityCode, @javax.annotation.Nonnull String numericId, final ApiCallback<WebcastActivityAnchorRanksResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveWebcastActivityAnchorRanksValidateBeforeCall(activityCode, numericId, _callback);
+        Type localVarReturnType = new TypeToken<WebcastActivityAnchorRanksResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for retrieveWebcastFeed
      * @param region The region (country) with which to fetch a feed from. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
@@ -410,7 +700,7 @@ public class TikTokLiveApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/feed";
+        String localVarPath = "/tiktok/live/feed";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -566,7 +856,7 @@ public class TikTokLiveApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings";
+        String localVarPath = "/tiktok/live/rankings";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

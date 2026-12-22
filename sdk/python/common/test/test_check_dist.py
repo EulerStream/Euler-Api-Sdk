@@ -39,8 +39,8 @@ class CheckArchiveTests(unittest.TestCase):
         self.assertIn("TikTokApiSdk/client.py", found[0])
 
     def test_a_second_import_package_is_reported(self):
-        # A package that also installs EulerApiSdk/ overwrites the real EulerApiSdk
-        # package in any environment that has both, and breaks whatever imports it.
+        # A package that also installs EulerApiSdk/ overwrites the full SDK
+        # in any environment that has both, and breaks whatever imports it.
         found = problems(COMPLETE + ["EulerApiSdk/__init__.py"])
         self.assertEqual(len(found), 1, found)
         self.assertIn("EulerApiSdk", found[0])

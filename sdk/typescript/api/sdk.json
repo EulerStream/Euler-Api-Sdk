@@ -1,1 +1,1 @@
-{ "clientClass": "TikTokApiSdk" }
+{ "clientClass": "TikTokApiSdk", "specPackage": "tiktok" }

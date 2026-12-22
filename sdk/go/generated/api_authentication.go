@@ -207,7 +207,7 @@ func (r ApiCreateKeyRequest) Execute() (*CreateKeyResponse, *http.Response, erro
 /*
 CreateKey Method for CreateKey
 
-Create a new API key
+Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param accountId The ID of the account to create the key for

@@ -16,9 +16,9 @@ package com.eulerstream.api;
 import com.eulerstream.ApiException;
 import com.eulerstream.model.GetRateLimits;
 import com.eulerstream.model.RateLimitType;
-import com.eulerstream.model.RetrieveAccountResponse;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
+import com.eulerstream.model.RetrieveAccountSelfResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -54,7 +54,7 @@ public class AccountsApiTest {
      */
     @Test
     public void retrieveAccountSelfTest() throws ApiException {
-        RetrieveAccountResponse response = api.retrieveAccountSelf();
+        RetrieveAccountSelfResponse response = api.retrieveAccountSelf();
         // TODO: test validations
     }
 

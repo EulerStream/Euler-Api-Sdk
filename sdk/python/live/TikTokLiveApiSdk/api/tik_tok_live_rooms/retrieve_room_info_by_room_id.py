@@ -25,7 +25,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/webcast/rooms/{room_id}/room_info".format(
+        "url": "/tiktok/live/rooms/{room_id}/room_info".format(
             room_id=quote(str(room_id), safe=""),
         ),
     }

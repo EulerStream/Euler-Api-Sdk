@@ -37,7 +37,7 @@ namespace EulerApiSdk.Model
         /// <param name="message">message</param>
         /// <param name="key">key</param>
         [JsonConstructor]
-        public CreateKeyResponse(double code, Option<string?> message = default, Option<ApiKey?> key = default)
+        public CreateKeyResponse(double code, Option<string?> message = default, Option<CreatedApiKey?> key = default)
         {
             Code = code;
             MessageOption = message;
@@ -71,13 +71,13 @@ namespace EulerApiSdk.Model
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<ApiKey?> KeyOption { get; private set; }
+        public Option<CreatedApiKey?> KeyOption { get; private set; }
 
         /// <summary>
         /// Gets or Sets Key
         /// </summary>
         [JsonPropertyName("key")]
-        public ApiKey? Key { get { return this.KeyOption.Value; } set { this.KeyOption = new(value); } }
+        public CreatedApiKey? Key { get { return this.KeyOption.Value; } set { this.KeyOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -139,7 +139,7 @@ namespace EulerApiSdk.Model
 
             Option<double?> code = default;
             Option<string?> message = default;
-            Option<ApiKey?> key = default;
+            Option<CreatedApiKey?> key = default;
 
             while (utf8JsonReader.Read())
             {
@@ -163,7 +163,7 @@ namespace EulerApiSdk.Model
                             message = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "key":
-                            key = new Option<ApiKey?>(JsonSerializer.Deserialize<ApiKey>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            key = new Option<CreatedApiKey?>(JsonSerializer.Deserialize<CreatedApiKey>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;

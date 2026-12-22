@@ -12,7 +12,7 @@ EulerStream is the managed TikTok LIVE backend behind [TikTokLive](https://githu
 
 > Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok or ByteDance.
 
-This package covers TikTok LIVE only. If you also need TikTok user profiles, videos, OAuth, request signing or captcha solving, install [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/) instead: it is the same client with everything in this package plus those.
+This package covers TikTok LIVE only. For TikTok user profiles, videos, search, OAuth, request signing or captcha solving, install [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/). For everything in one client, including Kick, Twitch, YouTube, Shopee, eBay and Whatnot, install the full SDK, [`EulerApiSdk`](https://pypi.org/project/EulerApiSdk/).
 
 ## Installation
 
@@ -85,7 +85,7 @@ Every TikTok LIVE path/method in the [EulerStream OpenAPI spec](https://www.eule
 | `api.tik_tok_live` | Core TikTok LIVE: bulk live checks, webcast feed, hashtag lists, rankings |
 | `api.tik_tok_live_anchors` | Creators: webcast URL by `@username`, room info / ID / cover, gift gallery, earnings, moderators, LIVE analytics |
 | `api.tik_tok_live_rooms` | LIVE rooms: webcast URL by room ID, room info, room gifts, send chat |
-| `api.tik_tok_live_events` | TikTok LIVE event history for a creator |
+| `api.tik_tok_live_events` | LIVE events a creator has scheduled |
 | `api.tik_tok_live_gifts` | TikTok LIVE gifts: the gift list, search and single-gift lookup |
 | `api.tik_tok_live_rankings` | Creator leaderboards, rankings and ranking history |
 | `api.tik_tok_live_agencies` | TikTok LIVE agency catalog |
@@ -116,17 +116,15 @@ client = AuthenticatedClient(
 
 See the docstrings on `Client` and `AuthenticatedClient` for every option, including `verify_ssl`, `raise_on_unexpected_status` and `follow_redirects`.
 
-## Migrating from EulerApiSdk
+## Which package should I install?
 
-`TikTokLiveApiSdk` is the TikTok LIVE part of what used to be published as `EulerApiSdk`. Install it:
+| Package | What it has |
+|---|---|
+| **`TikTokLiveApiSdk`** | TikTok LIVE only |
+| [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/) | TikTok only, without TikTok LIVE |
+| [`EulerApiSdk`](https://pypi.org/project/EulerApiSdk/) | The full SDK: both of the above, plus Kick, Twitch, YouTube, Shopee, eBay and Whatnot |
 
-```bash
-pip install TikTokLiveApiSdk
-```
-
-- **Imports.** Change `EulerApiSdk` to `TikTokLiveApiSdk` in your imports. The modules inside keep the names they had in `EulerApiSdk` 0.6.
-- **The old package can stay installed while you switch.** The two share no files. Remove it with `pip uninstall EulerApiSdk` once nothing imports it.
-- **The non-LIVE modules moved out.** User profiles, videos, OAuth, request signing, captcha solving and usage analytics are not in this package. They are in [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/), which has everything `EulerApiSdk` had. If you use any of them, install that instead; nothing else in your code has to change.
+All three work the same way and use the same module and function names, so you can switch by changing the package name in your imports. They share no files, so they can be installed side by side.
 
 ## Other languages
 

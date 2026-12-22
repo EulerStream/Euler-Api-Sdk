@@ -41,6 +41,8 @@ public enum RateLimitType {
   
   CAPTCHAS("CAPTCHAS"),
   
+  SPIRAL("SPIRAL"),
+  
   RANKINGS("RANKINGS");
 
   private String value;

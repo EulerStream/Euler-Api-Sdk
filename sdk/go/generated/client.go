@@ -51,11 +51,7 @@ type APIClient struct {
 
 	AccountsAPI *AccountsAPIService
 
-	AnalyticsAPI *AnalyticsAPIService
-
 	AuthenticationAPI *AuthenticationAPIService
-
-	TikTokCaptchasAPI *TikTokCaptchasAPIService
 
 	TikTokLIVEAPI *TikTokLIVEAPIService
 
@@ -77,22 +73,6 @@ type APIClient struct {
 
 	TikTokLIVERoomsAPI *TikTokLIVERoomsAPIService
 
-	TikTokLinksAPI *TikTokLinksAPIService
-
-	TikTokOAuthAPI *TikTokOAuthAPIService
-
-	TikTokSearchAPI *TikTokSearchAPIService
-
-	TikTokSigningAPI *TikTokSigningAPIService
-
-	TikTokSoundsAPI *TikTokSoundsAPIService
-
-	TikTokTagsAPI *TikTokTagsAPIService
-
-	TikTokUsersAPI *TikTokUsersAPIService
-
-	TikTokVideosAPI *TikTokVideosAPIService
-
 	TikTokWebSocketAPIAPI *TikTokWebSocketAPIAPIService
 }
 
@@ -113,9 +93,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.AccountsAPI = (*AccountsAPIService)(&c.common)
-	c.AnalyticsAPI = (*AnalyticsAPIService)(&c.common)
 	c.AuthenticationAPI = (*AuthenticationAPIService)(&c.common)
-	c.TikTokCaptchasAPI = (*TikTokCaptchasAPIService)(&c.common)
 	c.TikTokLIVEAPI = (*TikTokLIVEAPIService)(&c.common)
 	c.TikTokLIVEAgenciesAPI = (*TikTokLIVEAgenciesAPIService)(&c.common)
 	c.TikTokLIVEAlertTargetsAPI = (*TikTokLIVEAlertTargetsAPIService)(&c.common)
@@ -126,14 +104,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.TikTokLIVEModerationAPI = (*TikTokLIVEModerationAPIService)(&c.common)
 	c.TikTokLIVERankingsAPI = (*TikTokLIVERankingsAPIService)(&c.common)
 	c.TikTokLIVERoomsAPI = (*TikTokLIVERoomsAPIService)(&c.common)
-	c.TikTokLinksAPI = (*TikTokLinksAPIService)(&c.common)
-	c.TikTokOAuthAPI = (*TikTokOAuthAPIService)(&c.common)
-	c.TikTokSearchAPI = (*TikTokSearchAPIService)(&c.common)
-	c.TikTokSigningAPI = (*TikTokSigningAPIService)(&c.common)
-	c.TikTokSoundsAPI = (*TikTokSoundsAPIService)(&c.common)
-	c.TikTokTagsAPI = (*TikTokTagsAPIService)(&c.common)
-	c.TikTokUsersAPI = (*TikTokUsersAPIService)(&c.common)
-	c.TikTokVideosAPI = (*TikTokVideosAPIService)(&c.common)
 	c.TikTokWebSocketAPIAPI = (*TikTokWebSocketAPIAPIService)(&c.common)
 
 	return c

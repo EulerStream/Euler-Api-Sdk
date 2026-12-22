@@ -48,12 +48,12 @@ import com.eulerstream.JSON;
 /**
  * Per-gift sponsorship progress entry (&#x60;data.current_user_progress[giftId]&#x60;).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class GiftGalleryProgressItem {
   public static final String SERIALIZED_NAME_SPONSOR_ID = "sponsor_id";
   @SerializedName(SERIALIZED_NAME_SPONSOR_ID)
   @javax.annotation.Nonnull
-  private Double sponsorId;
+  private String sponsorId;
 
   public static final String SERIALIZED_NAME_SPONSOR_COUNT = "sponsor_count";
   @SerializedName(SERIALIZED_NAME_SPONSOR_COUNT)
@@ -78,21 +78,21 @@ public class GiftGalleryProgressItem {
   public GiftGalleryProgressItem() {
   }
 
-  public GiftGalleryProgressItem sponsorId(@javax.annotation.Nonnull Double sponsorId) {
+  public GiftGalleryProgressItem sponsorId(@javax.annotation.Nonnull String sponsorId) {
     this.sponsorId = sponsorId;
     return this;
   }
 
   /**
-   * Get sponsorId
+   * The sponsor&#39;s TikTok user ID, as a string: it is a 64-bit number. \&quot;0\&quot; when the gift has no sponsor.
    * @return sponsorId
    */
   @javax.annotation.Nonnull
-  public Double getSponsorId() {
+  public String getSponsorId() {
     return sponsorId;
   }
 
-  public void setSponsorId(@javax.annotation.Nonnull Double sponsorId) {
+  public void setSponsorId(@javax.annotation.Nonnull String sponsorId) {
     this.sponsorId = sponsorId;
   }
 
@@ -256,6 +256,9 @@ public class GiftGalleryProgressItem {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (!jsonObj.get("sponsor_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sponsor_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sponsor_id").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

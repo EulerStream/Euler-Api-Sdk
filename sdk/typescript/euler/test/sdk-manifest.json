@@ -1,0 +1,116 @@
+{
+  "apis": [
+    {
+      "className": "AccountsApi",
+      "propName": "accounts"
+    },
+    {
+      "className": "AnalyticsApi",
+      "propName": "analytics"
+    },
+    {
+      "className": "AuthenticationApi",
+      "propName": "authentication"
+    },
+    {
+      "className": "EBayLIVEApi",
+      "propName": "eBayLive"
+    },
+    {
+      "className": "KickLIVEApi",
+      "propName": "kickLive"
+    },
+    {
+      "className": "ShopeeLIVEApi",
+      "propName": "shopeeLive"
+    },
+    {
+      "className": "SpiralApi",
+      "propName": "spiral"
+    },
+    {
+      "className": "TikTokApi",
+      "propName": "tikTok"
+    },
+    {
+      "className": "TikTokCaptchasApi",
+      "propName": "captchas"
+    },
+    {
+      "className": "TikTokLIVEApi",
+      "propName": "webcast"
+    },
+    {
+      "className": "TikTokLIVEAgenciesApi",
+      "propName": "agencies"
+    },
+    {
+      "className": "TikTokLIVEAlertTargetsApi",
+      "propName": "alertTargets"
+    },
+    {
+      "className": "TikTokLIVEAlertsApi",
+      "propName": "alerts"
+    },
+    {
+      "className": "TikTokLIVEAnchorsApi",
+      "propName": "anchors"
+    },
+    {
+      "className": "TikTokLIVEEventsApi",
+      "propName": "tikTokLiveEvents"
+    },
+    {
+      "className": "TikTokLIVEGiftsApi",
+      "propName": "gifts"
+    },
+    {
+      "className": "TikTokLIVEModerationApi",
+      "propName": "moderation"
+    },
+    {
+      "className": "TikTokLIVERankingsApi",
+      "propName": "rankings"
+    },
+    {
+      "className": "TikTokLIVERoomsApi",
+      "propName": "rooms"
+    },
+    {
+      "className": "TikTokOAuthApi",
+      "propName": "tikTokOAuth"
+    },
+    {
+      "className": "TikTokSearchApi",
+      "propName": "tikTokSearch"
+    },
+    {
+      "className": "TikTokSigningApi",
+      "propName": "signing"
+    },
+    {
+      "className": "TikTokUsersApi",
+      "propName": "tikTokUsers"
+    },
+    {
+      "className": "TikTokVideosApi",
+      "propName": "tikTokVideos"
+    },
+    {
+      "className": "TikTokWebSocketAPIApi",
+      "propName": "tikTokWebSocketAPI"
+    },
+    {
+      "className": "TwitchLIVEApi",
+      "propName": "twitchLive"
+    },
+    {
+      "className": "WhatnotLIVEApi",
+      "propName": "whatnotLive"
+    },
+    {
+      "className": "YouTubeLIVEApi",
+      "propName": "youTubeLive"
+    }
+  ]
+}

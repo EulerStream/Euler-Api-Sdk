@@ -11,7 +11,7 @@ EulerStream is the managed TikTok LIVE backend behind [TikTokLive](https://githu
 
 > Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok or ByteDance.
 
-This package covers TikTok LIVE only. If you also need TikTok user profiles, videos, OAuth, request signing or captcha solving, install [`tiktok-api-sdk`](https://www.npmjs.com/package/tiktok-api-sdk) instead: it is the same client with everything in this package plus those.
+This package covers TikTok LIVE only. For TikTok user profiles, videos, search, OAuth, request signing or captcha solving, install [`tiktok-api-sdk`](https://www.npmjs.com/package/tiktok-api-sdk). For everything in one client, including Kick, Twitch, YouTube, Shopee, eBay and Whatnot, install the full SDK, [`@eulerstream/euler-api-sdk`](https://www.npmjs.com/package/@eulerstream/euler-api-sdk).
 
 ## Installation
 
@@ -72,7 +72,7 @@ The client exposes one typed property per API group. Each is generated from the 
 | `client.webcast` | Core TikTok LIVE: bulk live checks, webcast feed, hashtag lists, rankings |
 | `client.anchors` | Creators: webcast URL by `@username`, room info / ID / cover, gift gallery, earnings, moderators, LIVE analytics |
 | `client.rooms` | LIVE rooms: webcast URL by room ID, room info, room gifts, send chat |
-| `client.tikTokLiveEvents` | TikTok LIVE event history for a creator |
+| `client.tikTokLiveEvents` | LIVE events a creator has scheduled |
 | `client.gifts` | TikTok LIVE gifts: the gift list, search and single-gift lookup |
 | `client.rankings` | Creator leaderboards, rankings and ranking history |
 | `client.agencies` | TikTok LIVE agency catalog |
@@ -85,21 +85,17 @@ Moderation and sending chat act as a TikTok account, so those calls take either 
 
 Per-endpoint TypeScript examples for every operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
 
-## Migrating from 0.x
+## Migrating from 0.8 or earlier
 
-Version 1.0.0 made this package TikTok LIVE only. Two things changed:
-
-- **The non-LIVE clients moved out.** User profiles, videos, OAuth, request signing, captcha solving and usage analytics are no longer in this package. They are in [`tiktok-api-sdk`](https://www.npmjs.com/package/tiktok-api-sdk), which has the same client and everything this package has. If you use any of them, switch packages and change nothing else:
+- **This package is TikTok LIVE only.** User profiles, videos, OAuth, request signing, captcha solving and usage analytics are in [`@eulerstream/euler-api-sdk`](https://www.npmjs.com/package/@eulerstream/euler-api-sdk), the full SDK, which also has everything in this package. If you use any of them, switch packages:
 
   ```bash
   npm uninstall tiktok-live-api-sdk
-  npm install tiktok-api-sdk
+  npm install @eulerstream/euler-api-sdk
   ```
 
-  Then point your imports at `tiktok-api-sdk`.
-- **The client class is now `TikTokLiveApiSdk`.** The old name, `EulerStreamApiClient`, is still exported and still works, but it is deprecated and will be removed in a future major version. Default imports are unaffected, whatever you named them.
-
-Still on `@eulerstream/euler-api-sdk`? That package is deprecated. Uninstall it and install this one, or `tiktok-api-sdk` if you use the non-LIVE clients.
+  Then point your imports at `@eulerstream/euler-api-sdk`.
+- **The client class is `TikTokLiveApiSdk`.** The old name, `EulerStreamApiClient`, is still exported and still works, but it is deprecated and will be removed in a future major version. Default imports are unaffected, whatever you named them.
 
 ## Other languages
 

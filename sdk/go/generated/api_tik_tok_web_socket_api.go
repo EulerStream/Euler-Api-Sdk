@@ -38,9 +38,13 @@ GetWebSockets Method for GetWebSockets
 
 Retrieve the currently connected WebSocket clients for your account.
 
+This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param accountId
  @return ApiGetWebSocketsRequest
+
+Deprecated
 */
 func (a *TikTokWebSocketAPIAPIService) GetWebSockets(ctx context.Context, accountId float64) ApiGetWebSocketsRequest {
 	return ApiGetWebSocketsRequest{
@@ -52,6 +56,7 @@ func (a *TikTokWebSocketAPIAPIService) GetWebSockets(ctx context.Context, accoun
 
 // Execute executes the request
 //  @return RetrieveWebSocketsRouteResponse
+// Deprecated
 func (a *TikTokWebSocketAPIAPIService) GetWebSocketsExecute(r ApiGetWebSocketsRequest) (*RetrieveWebSocketsRouteResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -65,7 +70,7 @@ func (a *TikTokWebSocketAPIAPIService) GetWebSocketsExecute(r ApiGetWebSocketsRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/websockets/{account_id}"
+	localVarPath := localBasePath + "/tiktok/live/websockets/{account_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"account_id"+"}", url.PathEscape(parameterValueToString(r.accountId, "accountId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -202,10 +207,14 @@ RetrieveWebSocketState Method for RetrieveWebSocketState
 
 Retrieve the currently connected WebSocket clients for your account.
 
+This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections/{connection_id}` instead.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param accountId
  @param websocketId
  @return ApiRetrieveWebSocketStateRequest
+
+Deprecated
 */
 func (a *TikTokWebSocketAPIAPIService) RetrieveWebSocketState(ctx context.Context, accountId float64, websocketId string) ApiRetrieveWebSocketStateRequest {
 	return ApiRetrieveWebSocketStateRequest{
@@ -218,6 +227,7 @@ func (a *TikTokWebSocketAPIAPIService) RetrieveWebSocketState(ctx context.Contex
 
 // Execute executes the request
 //  @return RetrieveWebSocketRouteResponse
+// Deprecated
 func (a *TikTokWebSocketAPIAPIService) RetrieveWebSocketStateExecute(r ApiRetrieveWebSocketStateRequest) (*RetrieveWebSocketRouteResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -231,7 +241,7 @@ func (a *TikTokWebSocketAPIAPIService) RetrieveWebSocketStateExecute(r ApiRetrie
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/websockets/{account_id}/{websocket_id}"
+	localVarPath := localBasePath + "/tiktok/live/websockets/{account_id}/{websocket_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"account_id"+"}", url.PathEscape(parameterValueToString(r.accountId, "accountId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"websocket_id"+"}", url.PathEscape(parameterValueToString(r.websocketId, "websocketId")), -1)
 

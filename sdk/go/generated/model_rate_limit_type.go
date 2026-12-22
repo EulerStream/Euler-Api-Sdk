@@ -26,6 +26,7 @@ const (
 	RATE_LIMIT_TYPE_CATALOG RateLimitType = "CATALOG"
 	RATE_LIMIT_TYPE_ROOMS RateLimitType = "ROOMS"
 	RATE_LIMIT_TYPE_CAPTCHAS RateLimitType = "CAPTCHAS"
+	RATE_LIMIT_TYPE_SPIRAL RateLimitType = "SPIRAL"
 	RATE_LIMIT_TYPE_RANKINGS RateLimitType = "RANKINGS"
 )
 
@@ -37,6 +38,7 @@ var AllowedRateLimitTypeEnumValues = []RateLimitType{
 	"CATALOG",
 	"ROOMS",
 	"CAPTCHAS",
+	"SPIRAL",
 	"RANKINGS",
 }
 

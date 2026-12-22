@@ -2,4 +2,5 @@ packages:
   - "sdk/*"
   - "sdk/typescript/*"
   - "sdk/python/*"
+  - "sdk/go/*"
   - "sdk-examples"

@@ -21,16 +21,10 @@ var _ MappedNullable = &SignedJWTConfiguration{}
 
 // SignedJWTConfiguration struct for SignedJWTConfiguration
 type SignedJWTConfiguration struct {
-	Id string `json:"id"`
-	ExpiresAt float64 `json:"expiresAt"`
-	Ttl float64 `json:"ttl"`
-	AccountId float64 `json:"accountId"`
-	ApiKeyId float64 `json:"apiKeyId"`
-	Name NullableString `json:"name"`
-	Extra map[string]JWTConfigurationMetadataExtraValue `json:"extra"`
-	Limits *AccountsTableRequestLimits `json:"limits,omitempty"`
-	WebSocketData *SignedJWTConfigurationWebSocketData `json:"webSocketData,omitempty"`
-	Cdn *PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean `json:"cdn,omitempty"`
+	Metadata SignedJWTConfigurationMetadata `json:"metadata"`
+	Api SignedJWTConfigurationApi `json:"api"`
+	Websockets SignedJWTConfigurationWebSockets `json:"websockets"`
+	Cdn SignedJWTConfigurationCdn `json:"cdn"`
 }
 
 type _SignedJWTConfiguration SignedJWTConfiguration
@@ -39,15 +33,12 @@ type _SignedJWTConfiguration SignedJWTConfiguration
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSignedJWTConfiguration(id string, expiresAt float64, ttl float64, accountId float64, apiKeyId float64, name NullableString, extra map[string]JWTConfigurationMetadataExtraValue) *SignedJWTConfiguration {
+func NewSignedJWTConfiguration(metadata SignedJWTConfigurationMetadata, api SignedJWTConfigurationApi, websockets SignedJWTConfigurationWebSockets, cdn SignedJWTConfigurationCdn) *SignedJWTConfiguration {
 	this := SignedJWTConfiguration{}
-	this.Id = id
-	this.ExpiresAt = expiresAt
-	this.Ttl = ttl
-	this.AccountId = accountId
-	this.ApiKeyId = apiKeyId
-	this.Name = name
-	this.Extra = extra
+	this.Metadata = metadata
+	this.Api = api
+	this.Websockets = websockets
+	this.Cdn = cdn
 	return &this
 }
 
@@ -59,270 +50,100 @@ func NewSignedJWTConfigurationWithDefaults() *SignedJWTConfiguration {
 	return &this
 }
 
-// GetId returns the Id field value
-func (o *SignedJWTConfiguration) GetId() string {
+// GetMetadata returns the Metadata field value
+func (o *SignedJWTConfiguration) GetMetadata() SignedJWTConfigurationMetadata {
 	if o == nil {
-		var ret string
+		var ret SignedJWTConfigurationMetadata
 		return ret
 	}
 
-	return o.Id
+	return o.Metadata
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetMetadataOk returns a tuple with the Metadata field value
 // and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetIdOk() (*string, bool) {
+func (o *SignedJWTConfiguration) GetMetadataOk() (*SignedJWTConfigurationMetadata, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Id, true
+	return &o.Metadata, true
 }
 
-// SetId sets field value
-func (o *SignedJWTConfiguration) SetId(v string) {
-	o.Id = v
+// SetMetadata sets field value
+func (o *SignedJWTConfiguration) SetMetadata(v SignedJWTConfigurationMetadata) {
+	o.Metadata = v
 }
 
-// GetExpiresAt returns the ExpiresAt field value
-func (o *SignedJWTConfiguration) GetExpiresAt() float64 {
+// GetApi returns the Api field value
+func (o *SignedJWTConfiguration) GetApi() SignedJWTConfigurationApi {
 	if o == nil {
-		var ret float64
+		var ret SignedJWTConfigurationApi
 		return ret
 	}
 
-	return o.ExpiresAt
+	return o.Api
 }
 
-// GetExpiresAtOk returns a tuple with the ExpiresAt field value
+// GetApiOk returns a tuple with the Api field value
 // and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetExpiresAtOk() (*float64, bool) {
+func (o *SignedJWTConfiguration) GetApiOk() (*SignedJWTConfigurationApi, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ExpiresAt, true
+	return &o.Api, true
 }
 
-// SetExpiresAt sets field value
-func (o *SignedJWTConfiguration) SetExpiresAt(v float64) {
-	o.ExpiresAt = v
+// SetApi sets field value
+func (o *SignedJWTConfiguration) SetApi(v SignedJWTConfigurationApi) {
+	o.Api = v
 }
 
-// GetTtl returns the Ttl field value
-func (o *SignedJWTConfiguration) GetTtl() float64 {
+// GetWebsockets returns the Websockets field value
+func (o *SignedJWTConfiguration) GetWebsockets() SignedJWTConfigurationWebSockets {
 	if o == nil {
-		var ret float64
+		var ret SignedJWTConfigurationWebSockets
 		return ret
 	}
 
-	return o.Ttl
+	return o.Websockets
 }
 
-// GetTtlOk returns a tuple with the Ttl field value
+// GetWebsocketsOk returns a tuple with the Websockets field value
 // and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetTtlOk() (*float64, bool) {
+func (o *SignedJWTConfiguration) GetWebsocketsOk() (*SignedJWTConfigurationWebSockets, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Ttl, true
+	return &o.Websockets, true
 }
 
-// SetTtl sets field value
-func (o *SignedJWTConfiguration) SetTtl(v float64) {
-	o.Ttl = v
+// SetWebsockets sets field value
+func (o *SignedJWTConfiguration) SetWebsockets(v SignedJWTConfigurationWebSockets) {
+	o.Websockets = v
 }
 
-// GetAccountId returns the AccountId field value
-func (o *SignedJWTConfiguration) GetAccountId() float64 {
+// GetCdn returns the Cdn field value
+func (o *SignedJWTConfiguration) GetCdn() SignedJWTConfigurationCdn {
 	if o == nil {
-		var ret float64
+		var ret SignedJWTConfigurationCdn
 		return ret
 	}
 
-	return o.AccountId
+	return o.Cdn
 }
 
-// GetAccountIdOk returns a tuple with the AccountId field value
+// GetCdnOk returns a tuple with the Cdn field value
 // and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetAccountIdOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.AccountId, true
-}
-
-// SetAccountId sets field value
-func (o *SignedJWTConfiguration) SetAccountId(v float64) {
-	o.AccountId = v
-}
-
-// GetApiKeyId returns the ApiKeyId field value
-func (o *SignedJWTConfiguration) GetApiKeyId() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.ApiKeyId
-}
-
-// GetApiKeyIdOk returns a tuple with the ApiKeyId field value
-// and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetApiKeyIdOk() (*float64, bool) {
+func (o *SignedJWTConfiguration) GetCdnOk() (*SignedJWTConfigurationCdn, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ApiKeyId, true
+	return &o.Cdn, true
 }
 
-// SetApiKeyId sets field value
-func (o *SignedJWTConfiguration) SetApiKeyId(v float64) {
-	o.ApiKeyId = v
-}
-
-// GetName returns the Name field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *SignedJWTConfiguration) GetName() string {
-	if o == nil || o.Name.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.Name.Get()
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignedJWTConfiguration) GetNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Name.Get(), o.Name.IsSet()
-}
-
-// SetName sets field value
-func (o *SignedJWTConfiguration) SetName(v string) {
-	o.Name.Set(&v)
-}
-
-// GetExtra returns the Extra field value
-func (o *SignedJWTConfiguration) GetExtra() map[string]JWTConfigurationMetadataExtraValue {
-	if o == nil {
-		var ret map[string]JWTConfigurationMetadataExtraValue
-		return ret
-	}
-
-	return o.Extra
-}
-
-// GetExtraOk returns a tuple with the Extra field value
-// and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetExtraOk() (map[string]JWTConfigurationMetadataExtraValue, bool) {
-	if o == nil {
-		return map[string]JWTConfigurationMetadataExtraValue{}, false
-	}
-	return o.Extra, true
-}
-
-// SetExtra sets field value
-func (o *SignedJWTConfiguration) SetExtra(v map[string]JWTConfigurationMetadataExtraValue) {
-	o.Extra = v
-}
-
-// GetLimits returns the Limits field value if set, zero value otherwise.
-func (o *SignedJWTConfiguration) GetLimits() AccountsTableRequestLimits {
-	if o == nil || IsNil(o.Limits) {
-		var ret AccountsTableRequestLimits
-		return ret
-	}
-	return *o.Limits
-}
-
-// GetLimitsOk returns a tuple with the Limits field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetLimitsOk() (*AccountsTableRequestLimits, bool) {
-	if o == nil || IsNil(o.Limits) {
-		return nil, false
-	}
-	return o.Limits, true
-}
-
-// HasLimits returns a boolean if a field has been set.
-func (o *SignedJWTConfiguration) HasLimits() bool {
-	if o != nil && !IsNil(o.Limits) {
-		return true
-	}
-
-	return false
-}
-
-// SetLimits gets a reference to the given AccountsTableRequestLimits and assigns it to the Limits field.
-func (o *SignedJWTConfiguration) SetLimits(v AccountsTableRequestLimits) {
-	o.Limits = &v
-}
-
-// GetWebSocketData returns the WebSocketData field value if set, zero value otherwise.
-func (o *SignedJWTConfiguration) GetWebSocketData() SignedJWTConfigurationWebSocketData {
-	if o == nil || IsNil(o.WebSocketData) {
-		var ret SignedJWTConfigurationWebSocketData
-		return ret
-	}
-	return *o.WebSocketData
-}
-
-// GetWebSocketDataOk returns a tuple with the WebSocketData field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetWebSocketDataOk() (*SignedJWTConfigurationWebSocketData, bool) {
-	if o == nil || IsNil(o.WebSocketData) {
-		return nil, false
-	}
-	return o.WebSocketData, true
-}
-
-// HasWebSocketData returns a boolean if a field has been set.
-func (o *SignedJWTConfiguration) HasWebSocketData() bool {
-	if o != nil && !IsNil(o.WebSocketData) {
-		return true
-	}
-
-	return false
-}
-
-// SetWebSocketData gets a reference to the given SignedJWTConfigurationWebSocketData and assigns it to the WebSocketData field.
-func (o *SignedJWTConfiguration) SetWebSocketData(v SignedJWTConfigurationWebSocketData) {
-	o.WebSocketData = &v
-}
-
-// GetCdn returns the Cdn field value if set, zero value otherwise.
-func (o *SignedJWTConfiguration) GetCdn() PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean {
-	if o == nil || IsNil(o.Cdn) {
-		var ret PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean
-		return ret
-	}
-	return *o.Cdn
-}
-
-// GetCdnOk returns a tuple with the Cdn field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SignedJWTConfiguration) GetCdnOk() (*PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean, bool) {
-	if o == nil || IsNil(o.Cdn) {
-		return nil, false
-	}
-	return o.Cdn, true
-}
-
-// HasCdn returns a boolean if a field has been set.
-func (o *SignedJWTConfiguration) HasCdn() bool {
-	if o != nil && !IsNil(o.Cdn) {
-		return true
-	}
-
-	return false
-}
-
-// SetCdn gets a reference to the given PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean and assigns it to the Cdn field.
-func (o *SignedJWTConfiguration) SetCdn(v PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean) {
-	o.Cdn = &v
+// SetCdn sets field value
+func (o *SignedJWTConfiguration) SetCdn(v SignedJWTConfigurationCdn) {
+	o.Cdn = v
 }
 
 func (o SignedJWTConfiguration) MarshalJSON() ([]byte, error) {
@@ -335,22 +156,10 @@ func (o SignedJWTConfiguration) MarshalJSON() ([]byte, error) {
 
 func (o SignedJWTConfiguration) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["id"] = o.Id
-	toSerialize["expiresAt"] = o.ExpiresAt
-	toSerialize["ttl"] = o.Ttl
-	toSerialize["accountId"] = o.AccountId
-	toSerialize["apiKeyId"] = o.ApiKeyId
-	toSerialize["name"] = o.Name.Get()
-	toSerialize["extra"] = o.Extra
-	if !IsNil(o.Limits) {
-		toSerialize["limits"] = o.Limits
-	}
-	if !IsNil(o.WebSocketData) {
-		toSerialize["webSocketData"] = o.WebSocketData
-	}
-	if !IsNil(o.Cdn) {
-		toSerialize["cdn"] = o.Cdn
-	}
+	toSerialize["metadata"] = o.Metadata
+	toSerialize["api"] = o.Api
+	toSerialize["websockets"] = o.Websockets
+	toSerialize["cdn"] = o.Cdn
 	return toSerialize, nil
 }
 
@@ -359,13 +168,10 @@ func (o *SignedJWTConfiguration) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"id",
-		"expiresAt",
-		"ttl",
-		"accountId",
-		"apiKeyId",
-		"name",
-		"extra",
+		"metadata",
+		"api",
+		"websockets",
+		"cdn",
 	}
 
 	allProperties := make(map[string]interface{})

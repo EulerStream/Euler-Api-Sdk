@@ -2,10 +2,10 @@ boilerplate:
   showImports: true
 
 variables:
-  # The snippets cover every operation, so they import the general package:
-  # TikTokLiveApiSdk only has the TikTok LIVE groups.
-  sdkImport: "from TikTokApiSdk.client import AuthenticatedClient"
-  sdkPackage: TikTokApiSdk
+  # The snippets cover every operation, so they import the full package:
+  # TikTokApiSdk and TikTokLiveApiSdk each have only part of the API.
+  sdkImport: "from EulerApiSdk.client import AuthenticatedClient"
+  sdkPackage: EulerApiSdk
   clientConstruction: |
     client = AuthenticatedClient(
         base_url="$baseUrl",
@@ -19,16 +19,35 @@ outputFormats:
   - md
   - json
 
+# The module each group is in. A group left out gets a name guessed from its tag;
+# .github/scripts/test_readmes.py fails if one is missing or misnamed.
 apiClassMap:
   "TikTok LIVE": tik_tok_live
-  "TikTok LIVE Premium": tik_tok_live_premium
   "TikTok LIVE Moderation": tik_tok_live_moderation
-  "TikTok General": tik_tok_general
-  "TikTok OAuth": tik_tok_oauth
-  "TikTok Captchas": tik_tok_captchas
-  Analytics: analytics
   "TikTok LIVE Alerts": tik_tok_live_alerts
   "TikTok LIVE Alert Targets": tik_tok_live_alert_targets
+  "TikTok LIVE Anchors": tik_tok_live_anchors
+  "TikTok LIVE Rooms": tik_tok_live_rooms
+  "TikTok LIVE Gifts": tik_tok_live_gifts
+  "TikTok LIVE Rankings": tik_tok_live_rankings
+  "TikTok LIVE Agencies": tik_tok_live_agencies
+  "TikTok LIVE Events": tik_tok_live_events
+  "TikTok WebSocket API": tik_tok_web_socket_api
+  TikTok: tik_tok
+  "TikTok Users": tik_tok_users
+  "TikTok Videos": tik_tok_videos
+  "TikTok Search": tik_tok_search
+  "TikTok OAuth": tik_tok_oauth
+  "TikTok Signing": tik_tok_signing
+  "TikTok Captchas": tik_tok_captchas
+  "Kick LIVE": kick_live
+  "Twitch LIVE": twitch_live
+  "YouTube LIVE": you_tube_live
+  "Shopee LIVE": shopee_live
+  "Whatnot LIVE": whatnot_live
+  "eBay LIVE": ebay_live
+  Spiral: spiral
+  Analytics: analytics
   Accounts: accounts
   Authentication: authentication
 

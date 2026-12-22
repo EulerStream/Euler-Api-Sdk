@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
 """Cut a normalized OpenAPI spec down to the operations one SDK package ships.
 
-The TypeScript and Python SDKs are published twice: a general package built
-from the full spec, and a TikTok LIVE package built from a subset. Which tags
-the subset keeps is declared once, in spec/packages.json, so both languages
-agree:
+The TypeScript and Python SDKs are published as several packages. The full one
+is built from the whole spec; the others are built from a subset. Which tags a
+subset keeps is declared once, in spec/packages.json, so the languages agree:
 
     {
       "live": {
         "includeTagPrefixes": ["TikTok LIVE"],
         "includeTags": ["TikTok WebSocket API", "Accounts", "Authentication"]
+      },
+      "tiktok": {
+        "includeTagPrefixes": ["TikTok"],
+        "includeTags": ["Accounts", "Authentication", "Analytics"],
+        "excludeTagPrefixes": ["TikTok LIVE"],
+        "excludeTags": ["TikTok WebSocket API"]
       }
     }
 
-An operation is kept when one of its tags starts with a listed prefix or
-equals a listed name. A tag the rules do not mention is dropped, so a new
-"TikTok LIVE ..." tag joins the LIVE package automatically and any other new
-tag stays general-only.
+An operation is kept when one of its tags starts with an included prefix or
+equals an included name, unless that tag is also excluded: an exclusion always
+wins. A tag the rules do not mention is dropped. So a new "TikTok LIVE ..." tag
+joins the LIVE package automatically, any other new "TikTok ..." tag joins the
+TikTok package, and a new platform is only in the full one.
 
 Run this after normalize_spec.py, which leaves every operation with exactly
 one tag. It then:
@@ -30,8 +36,9 @@ one tag. It then:
 
 securitySchemes are left alone: they are referenced by name, not by $ref.
 
-It fails if nothing is left, or if an includeTags entry matches no tag in
-the spec (a typo guard; it does not fire when the spec gains a new tag).
+It fails if nothing is left, or if an includeTags or excludeTags entry matches
+no tag in the spec (a typo guard; it does not fire when the spec gains a new
+tag).
 
 Usage: python3 filter_spec.py <path-to-openapi.json> <path-to-packages.json> <package>
 """
@@ -53,6 +60,10 @@ UNPRUNED_SECTIONS = {"securitySchemes"}
 
 def matches(tag, rules):
     """True when the rules keep operations carrying this tag."""
+    if tag in rules.get("excludeTags", []):
+        return False
+    if any(tag.startswith(prefix) for prefix in rules.get("excludeTagPrefixes", [])):
+        return False
     if tag in rules.get("includeTags", []):
         return True
     return any(tag.startswith(prefix) for prefix in rules.get("includeTagPrefixes", []))
@@ -104,9 +115,10 @@ def filter_spec(spec, rules):
     present = set()
     for _, _, op in iter_operations(spec):
         present.update(op.get("tags") or [])
-    unmatched = [tag for tag in rules.get("includeTags", []) if tag not in present]
-    if unmatched:
-        raise ValueError(f"includeTags entries match no tag in the spec: {unmatched}")
+    for key in ("includeTags", "excludeTags"):
+        unmatched = [tag for tag in rules.get(key, []) if tag not in present]
+        if unmatched:
+            raise ValueError(f"{key} entries match no tag in the spec: {unmatched}")
 
     kept, dropped, used_tags = {}, {}, set()
     paths = spec.get("paths") or {}

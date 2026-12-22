@@ -5,7 +5,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.retrieve_account_response import RetrieveAccountResponse
+from ...models.retrieve_account_self_response import RetrieveAccountSelfResponse
 from ...models.retrieve_account_self_response_429 import RetrieveAccountSelfResponse429
 from ...models.retrieve_account_self_response_500 import RetrieveAccountSelfResponse500
 from ...types import Response
@@ -22,9 +22,9 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500 | None:
+) -> RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500 | None:
     if response.status_code == 200:
-        response_200 = RetrieveAccountResponse.from_dict(response.json())
+        response_200 = RetrieveAccountSelfResponse.from_dict(response.json())
 
         return response_200
 
@@ -46,7 +46,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]:
+) -> Response[RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,7 +58,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]:
+) -> Response[RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]:
     """Retrieve an account from the Euler Stream API
 
     Raises:
@@ -66,7 +66,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]
+        Response[RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]
     """
 
     kwargs = _get_kwargs()
@@ -81,7 +81,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500 | None:
+) -> RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500 | None:
     """Retrieve an account from the Euler Stream API
 
     Raises:
@@ -89,7 +89,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500
+        RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500
     """
 
     return sync_detailed(
@@ -100,7 +100,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]:
+) -> Response[RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]:
     """Retrieve an account from the Euler Stream API
 
     Raises:
@@ -108,7 +108,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]
+        Response[RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500]
     """
 
     kwargs = _get_kwargs()
@@ -121,7 +121,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500 | None:
+) -> RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500 | None:
     """Retrieve an account from the Euler Stream API
 
     Raises:
@@ -129,7 +129,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        RetrieveAccountResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500
+        RetrieveAccountSelfResponse | RetrieveAccountSelfResponse429 | RetrieveAccountSelfResponse500
     """
 
     return (

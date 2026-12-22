@@ -35,6 +35,7 @@ import com.eulerstream.model.RetrieveTikTokUserInfoResponse;
 import com.eulerstream.model.RetrieveTikTokUserPlaylistsResponse;
 import com.eulerstream.model.RetrieveTikTokUserProfileCrawledResponse;
 import com.eulerstream.model.RetrieveTikTokUserProfileResponse;
+import com.eulerstream.model.RetrieveTikTokUserRegionResponse;
 import com.eulerstream.model.RetrieveTikTokUserRepostsResponse;
 import com.eulerstream.model.RetrieveTikTokUserStoriesResponse;
 import com.eulerstream.model.RetrieveTikTokUserVideosResponse;
@@ -983,6 +984,141 @@ public class TikTokUsersApi {
 
         okhttp3.Call localVarCall = retrieveTikTokUserProfileCrawledValidateBeforeCall(uniqueId, xImageSource, _callback);
         Type localVarReturnType = new TypeToken<RetrieveTikTokUserProfileCrawledResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUserRegion
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserRegionCall(@javax.annotation.Nonnull String uniqueId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/profile/region"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUserRegionValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserRegion(Async)");
+        }
+
+        return retrieveTikTokUserRegionCall(uniqueId, _callback);
+
+    }
+
+    /**
+     * 
+     * Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @return RetrieveTikTokUserRegionResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUserRegionResponse retrieveTikTokUserRegion(@javax.annotation.Nonnull String uniqueId) throws ApiException {
+        ApiResponse<RetrieveTikTokUserRegionResponse> localVarResp = retrieveTikTokUserRegionWithHttpInfo(uniqueId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @return ApiResponse&lt;RetrieveTikTokUserRegionResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUserRegionResponse> retrieveTikTokUserRegionWithHttpInfo(@javax.annotation.Nonnull String uniqueId) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserRegionValidateBeforeCall(uniqueId, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserRegionResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserRegionAsync(@javax.annotation.Nonnull String uniqueId, final ApiCallback<RetrieveTikTokUserRegionResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUserRegionValidateBeforeCall(uniqueId, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserRegionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

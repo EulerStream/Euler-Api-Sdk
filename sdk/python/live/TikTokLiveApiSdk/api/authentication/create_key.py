@@ -76,7 +76,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateKeyPayload,
 ) -> Response[CreateKeyResponse | CreateKeyResponse429 | CreateKeyResponse500]:
-    """Create a new API key
+    """Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be
+    read back, only rolled.
 
     Args:
         account_id (float):
@@ -108,7 +109,8 @@ def sync(
     client: AuthenticatedClient,
     body: CreateKeyPayload,
 ) -> CreateKeyResponse | CreateKeyResponse429 | CreateKeyResponse500 | None:
-    """Create a new API key
+    """Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be
+    read back, only rolled.
 
     Args:
         account_id (float):
@@ -135,7 +137,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateKeyPayload,
 ) -> Response[CreateKeyResponse | CreateKeyResponse429 | CreateKeyResponse500]:
-    """Create a new API key
+    """Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be
+    read back, only rolled.
 
     Args:
         account_id (float):
@@ -165,7 +168,8 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateKeyPayload,
 ) -> CreateKeyResponse | CreateKeyResponse429 | CreateKeyResponse500 | None:
-    """Create a new API key
+    """Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be
+    read back, only rolled.
 
     Args:
         account_id (float):

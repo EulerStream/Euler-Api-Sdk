@@ -33,114 +33,45 @@ namespace EulerApiSdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SignedJWTConfiguration" /> class.
         /// </summary>
-        /// <param name="id">id</param>
-        /// <param name="expiresAt">expiresAt</param>
-        /// <param name="ttl">ttl</param>
-        /// <param name="accountId">accountId</param>
-        /// <param name="apiKeyId">apiKeyId</param>
-        /// <param name="extra">extra</param>
-        /// <param name="name">name</param>
-        /// <param name="limits">limits</param>
-        /// <param name="webSocketData">webSocketData</param>
+        /// <param name="metadata">metadata</param>
+        /// <param name="api">api</param>
+        /// <param name="websockets">websockets</param>
         /// <param name="cdn">cdn</param>
         [JsonConstructor]
-        public SignedJWTConfiguration(string id, double expiresAt, double ttl, double accountId, double apiKeyId, Dictionary<string, JWTConfigurationMetadataExtraValue> extra, string? name = default, Option<AccountsTableRequestLimits?> limits = default, Option<SignedJWTConfigurationWebSocketData?> webSocketData = default, Option<PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean?> cdn = default)
+        public SignedJWTConfiguration(SignedJWTConfigurationMetadata metadata, SignedJWTConfigurationApi api, SignedJWTConfigurationWebSockets websockets, SignedJWTConfigurationCdn cdn)
         {
-            Id = id;
-            ExpiresAt = expiresAt;
-            Ttl = ttl;
-            AccountId = accountId;
-            ApiKeyId = apiKeyId;
-            Extra = extra;
-            Name = name;
-            LimitsOption = limits;
-            WebSocketDataOption = webSocketData;
-            CdnOption = cdn;
+            Metadata = metadata;
+            Api = api;
+            Websockets = websockets;
+            Cdn = cdn;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets Id
+        /// Gets or Sets Metadata
         /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
+        [JsonPropertyName("metadata")]
+        public SignedJWTConfigurationMetadata Metadata { get; set; }
 
         /// <summary>
-        /// Gets or Sets ExpiresAt
+        /// Gets or Sets Api
         /// </summary>
-        [JsonPropertyName("expiresAt")]
-        public double ExpiresAt { get; set; }
+        [JsonPropertyName("api")]
+        public SignedJWTConfigurationApi Api { get; set; }
 
         /// <summary>
-        /// Gets or Sets Ttl
+        /// Gets or Sets Websockets
         /// </summary>
-        [JsonPropertyName("ttl")]
-        public double Ttl { get; set; }
-
-        /// <summary>
-        /// Gets or Sets AccountId
-        /// </summary>
-        [JsonPropertyName("accountId")]
-        public double AccountId { get; set; }
-
-        /// <summary>
-        /// Gets or Sets ApiKeyId
-        /// </summary>
-        [JsonPropertyName("apiKeyId")]
-        public double ApiKeyId { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Extra
-        /// </summary>
-        [JsonPropertyName("extra")]
-        public Dictionary<string, JWTConfigurationMetadataExtraValue> Extra { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Name
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string? Name { get; set; }
-
-        /// <summary>
-        /// Used to track the state of Limits
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<AccountsTableRequestLimits?> LimitsOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets Limits
-        /// </summary>
-        [JsonPropertyName("limits")]
-        public AccountsTableRequestLimits? Limits { get { return this.LimitsOption.Value; } set { this.LimitsOption = new(value); } }
-
-        /// <summary>
-        /// Used to track the state of WebSocketData
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<SignedJWTConfigurationWebSocketData?> WebSocketDataOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets WebSocketData
-        /// </summary>
-        [JsonPropertyName("webSocketData")]
-        public SignedJWTConfigurationWebSocketData? WebSocketData { get { return this.WebSocketDataOption.Value; } set { this.WebSocketDataOption = new(value); } }
-
-        /// <summary>
-        /// Used to track the state of Cdn
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean?> CdnOption { get; private set; }
+        [JsonPropertyName("websockets")]
+        public SignedJWTConfigurationWebSockets Websockets { get; set; }
 
         /// <summary>
         /// Gets or Sets Cdn
         /// </summary>
         [JsonPropertyName("cdn")]
-        public PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean? Cdn { get { return this.CdnOption.Value; } set { this.CdnOption = new(value); } }
+        public SignedJWTConfigurationCdn Cdn { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -150,15 +81,9 @@ namespace EulerApiSdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SignedJWTConfiguration {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
-            sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
-            sb.Append("  Ttl: ").Append(Ttl).Append("\n");
-            sb.Append("  AccountId: ").Append(AccountId).Append("\n");
-            sb.Append("  ApiKeyId: ").Append(ApiKeyId).Append("\n");
-            sb.Append("  Extra: ").Append(Extra).Append("\n");
-            sb.Append("  Name: ").Append(Name).Append("\n");
-            sb.Append("  Limits: ").Append(Limits).Append("\n");
-            sb.Append("  WebSocketData: ").Append(WebSocketData).Append("\n");
+            sb.Append("  Metadata: ").Append(Metadata).Append("\n");
+            sb.Append("  Api: ").Append(Api).Append("\n");
+            sb.Append("  Websockets: ").Append(Websockets).Append("\n");
             sb.Append("  Cdn: ").Append(Cdn).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -207,16 +132,10 @@ namespace EulerApiSdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<string?> id = default;
-            Option<double?> expiresAt = default;
-            Option<double?> ttl = default;
-            Option<double?> accountId = default;
-            Option<double?> apiKeyId = default;
-            Option<Dictionary<string, JWTConfigurationMetadataExtraValue>?> extra = default;
-            Option<string?> name = default;
-            Option<AccountsTableRequestLimits?> limits = default;
-            Option<SignedJWTConfigurationWebSocketData?> webSocketData = default;
-            Option<PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean?> cdn = default;
+            Option<SignedJWTConfigurationMetadata?> metadata = default;
+            Option<SignedJWTConfigurationApi?> api = default;
+            Option<SignedJWTConfigurationWebSockets?> websockets = default;
+            Option<SignedJWTConfigurationCdn?> cdn = default;
 
             while (utf8JsonReader.Read())
             {
@@ -233,35 +152,17 @@ namespace EulerApiSdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "id":
-                            id = new Option<string?>(utf8JsonReader.GetString()!);
+                        case "metadata":
+                            metadata = new Option<SignedJWTConfigurationMetadata?>(JsonSerializer.Deserialize<SignedJWTConfigurationMetadata>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
-                        case "expiresAt":
-                            expiresAt = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                        case "api":
+                            api = new Option<SignedJWTConfigurationApi?>(JsonSerializer.Deserialize<SignedJWTConfigurationApi>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
-                        case "ttl":
-                            ttl = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
-                            break;
-                        case "accountId":
-                            accountId = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
-                            break;
-                        case "apiKeyId":
-                            apiKeyId = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
-                            break;
-                        case "extra":
-                            extra = new Option<Dictionary<string, JWTConfigurationMetadataExtraValue>?>(JsonSerializer.Deserialize<Dictionary<string, JWTConfigurationMetadataExtraValue>>(ref utf8JsonReader, jsonSerializerOptions)!);
-                            break;
-                        case "name":
-                            name = new Option<string?>(utf8JsonReader.GetString());
-                            break;
-                        case "limits":
-                            limits = new Option<AccountsTableRequestLimits?>(JsonSerializer.Deserialize<AccountsTableRequestLimits>(ref utf8JsonReader, jsonSerializerOptions)!);
-                            break;
-                        case "webSocketData":
-                            webSocketData = new Option<SignedJWTConfigurationWebSocketData?>(JsonSerializer.Deserialize<SignedJWTConfigurationWebSocketData>(ref utf8JsonReader, jsonSerializerOptions)!);
+                        case "websockets":
+                            websockets = new Option<SignedJWTConfigurationWebSockets?>(JsonSerializer.Deserialize<SignedJWTConfigurationWebSockets>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "cdn":
-                            cdn = new Option<PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean?>(JsonSerializer.Deserialize<PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            cdn = new Option<SignedJWTConfigurationCdn?>(JsonSerializer.Deserialize<SignedJWTConfigurationCdn>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;
@@ -269,55 +170,31 @@ namespace EulerApiSdk.Model
                 }
             }
 
-            if (!id.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(id));
+            if (!metadata.IsSet)
+                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(metadata));
 
-            if (!expiresAt.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(expiresAt));
+            if (!api.IsSet)
+                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(api));
 
-            if (!ttl.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(ttl));
+            if (!websockets.IsSet)
+                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(websockets));
 
-            if (!accountId.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(accountId));
+            if (!cdn.IsSet)
+                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(cdn));
 
-            if (!apiKeyId.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(apiKeyId));
+            if (metadata.IsSet && metadata.Value == null)
+                throw new ArgumentNullException(nameof(metadata), "Property is not nullable for class SignedJWTConfiguration.");
 
-            if (!extra.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(extra));
+            if (api.IsSet && api.Value == null)
+                throw new ArgumentNullException(nameof(api), "Property is not nullable for class SignedJWTConfiguration.");
 
-            if (!name.IsSet)
-                throw new ArgumentException("Property is required for class SignedJWTConfiguration.", nameof(name));
-
-            if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (expiresAt.IsSet && expiresAt.Value == null)
-                throw new ArgumentNullException(nameof(expiresAt), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (ttl.IsSet && ttl.Value == null)
-                throw new ArgumentNullException(nameof(ttl), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (accountId.IsSet && accountId.Value == null)
-                throw new ArgumentNullException(nameof(accountId), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (apiKeyId.IsSet && apiKeyId.Value == null)
-                throw new ArgumentNullException(nameof(apiKeyId), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (extra.IsSet && extra.Value == null)
-                throw new ArgumentNullException(nameof(extra), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (limits.IsSet && limits.Value == null)
-                throw new ArgumentNullException(nameof(limits), "Property is not nullable for class SignedJWTConfiguration.");
-
-            if (webSocketData.IsSet && webSocketData.Value == null)
-                throw new ArgumentNullException(nameof(webSocketData), "Property is not nullable for class SignedJWTConfiguration.");
+            if (websockets.IsSet && websockets.Value == null)
+                throw new ArgumentNullException(nameof(websockets), "Property is not nullable for class SignedJWTConfiguration.");
 
             if (cdn.IsSet && cdn.Value == null)
                 throw new ArgumentNullException(nameof(cdn), "Property is not nullable for class SignedJWTConfiguration.");
 
-            return new SignedJWTConfiguration(id.Value!, expiresAt.Value!.Value!, ttl.Value!.Value!, accountId.Value!.Value!, apiKeyId.Value!.Value!, extra.Value!, name.Value!, limits, webSocketData, cdn);
+            return new SignedJWTConfiguration(metadata.Value!, api.Value!, websockets.Value!, cdn.Value!);
         }
 
         /// <summary>
@@ -344,53 +221,26 @@ namespace EulerApiSdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SignedJWTConfiguration signedJWTConfiguration, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (signedJWTConfiguration.Id == null)
-                throw new ArgumentNullException(nameof(signedJWTConfiguration.Id), "Property is required for class SignedJWTConfiguration.");
+            if (signedJWTConfiguration.Metadata == null)
+                throw new ArgumentNullException(nameof(signedJWTConfiguration.Metadata), "Property is required for class SignedJWTConfiguration.");
 
-            if (signedJWTConfiguration.Extra == null)
-                throw new ArgumentNullException(nameof(signedJWTConfiguration.Extra), "Property is required for class SignedJWTConfiguration.");
+            if (signedJWTConfiguration.Api == null)
+                throw new ArgumentNullException(nameof(signedJWTConfiguration.Api), "Property is required for class SignedJWTConfiguration.");
 
-            if (signedJWTConfiguration.LimitsOption.IsSet && signedJWTConfiguration.Limits == null)
-                throw new ArgumentNullException(nameof(signedJWTConfiguration.Limits), "Property is required for class SignedJWTConfiguration.");
+            if (signedJWTConfiguration.Websockets == null)
+                throw new ArgumentNullException(nameof(signedJWTConfiguration.Websockets), "Property is required for class SignedJWTConfiguration.");
 
-            if (signedJWTConfiguration.WebSocketDataOption.IsSet && signedJWTConfiguration.WebSocketData == null)
-                throw new ArgumentNullException(nameof(signedJWTConfiguration.WebSocketData), "Property is required for class SignedJWTConfiguration.");
-
-            if (signedJWTConfiguration.CdnOption.IsSet && signedJWTConfiguration.Cdn == null)
+            if (signedJWTConfiguration.Cdn == null)
                 throw new ArgumentNullException(nameof(signedJWTConfiguration.Cdn), "Property is required for class SignedJWTConfiguration.");
 
-            writer.WriteString("id", signedJWTConfiguration.Id);
-
-            writer.WriteNumber("expiresAt", signedJWTConfiguration.ExpiresAt);
-
-            writer.WriteNumber("ttl", signedJWTConfiguration.Ttl);
-
-            writer.WriteNumber("accountId", signedJWTConfiguration.AccountId);
-
-            writer.WriteNumber("apiKeyId", signedJWTConfiguration.ApiKeyId);
-
-            writer.WritePropertyName("extra");
-            JsonSerializer.Serialize(writer, signedJWTConfiguration.Extra, jsonSerializerOptions);
-            if (signedJWTConfiguration.Name != null)
-                writer.WriteString("name", signedJWTConfiguration.Name);
-            else
-                writer.WriteNull("name");
-
-            if (signedJWTConfiguration.LimitsOption.IsSet)
-            {
-                writer.WritePropertyName("limits");
-                JsonSerializer.Serialize(writer, signedJWTConfiguration.Limits, jsonSerializerOptions);
-            }
-            if (signedJWTConfiguration.WebSocketDataOption.IsSet)
-            {
-                writer.WritePropertyName("webSocketData");
-                JsonSerializer.Serialize(writer, signedJWTConfiguration.WebSocketData, jsonSerializerOptions);
-            }
-            if (signedJWTConfiguration.CdnOption.IsSet)
-            {
-                writer.WritePropertyName("cdn");
-                JsonSerializer.Serialize(writer, signedJWTConfiguration.Cdn, jsonSerializerOptions);
-            }
+            writer.WritePropertyName("metadata");
+            JsonSerializer.Serialize(writer, signedJWTConfiguration.Metadata, jsonSerializerOptions);
+            writer.WritePropertyName("api");
+            JsonSerializer.Serialize(writer, signedJWTConfiguration.Api, jsonSerializerOptions);
+            writer.WritePropertyName("websockets");
+            JsonSerializer.Serialize(writer, signedJWTConfiguration.Websockets, jsonSerializerOptions);
+            writer.WritePropertyName("cdn");
+            JsonSerializer.Serialize(writer, signedJWTConfiguration.Cdn, jsonSerializerOptions);
         }
     }
 }

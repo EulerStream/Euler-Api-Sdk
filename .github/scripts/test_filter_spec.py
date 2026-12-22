@@ -26,14 +26,38 @@ HTTP_METHODS = {"get", "put", "post", "delete", "options", "head", "patch", "tra
 
 RULES = {"includeTagPrefixes": ["TikTok LIVE"], "includeTags": ["Accounts"]}
 
-GENERAL_ONLY_TAGS = {
-    "Analytics",
-    "TikTok General",
-    "TikTok OAuth",
-    "TikTok Signing",
-    "TikTok Captchas",
-    "TikTok Users",
-    "TikTok Videos",
+# The other half of the same spec: TikTok without LIVE.
+EXCLUDING_RULES = {
+    "includeTagPrefixes": ["TikTok"],
+    "includeTags": ["Accounts"],
+    "excludeTagPrefixes": ["TikTok LIVE"],
+}
+
+# Tags the packages in spec/packages.json must never ship.
+FORBIDDEN_TAGS = {
+    "live": {
+        "Analytics",
+        "TikTok",
+        "TikTok OAuth",
+        "TikTok Signing",
+        "TikTok Captchas",
+        "TikTok Users",
+        "TikTok Videos",
+        "Kick LIVE",
+        "Twitch LIVE",
+        "YouTube LIVE",
+        "Spiral",
+    },
+    "tiktok": {
+        "TikTok LIVE",
+        "TikTok LIVE Rooms",
+        "TikTok LIVE Anchors",
+        "TikTok WebSocket API",
+        "Kick LIVE",
+        "Twitch LIVE",
+        "YouTube LIVE",
+        "Spiral",
+    },
 }
 
 
@@ -110,6 +134,26 @@ class FilterSpecTests(unittest.TestCase):
         filter_spec.filter_spec(spec, RULES)
         self.assertNotIn("/a", spec["paths"])
         self.assertIn("/b", spec["paths"])
+
+    def test_excluded_prefix_wins_over_an_included_one(self):
+        spec = base_spec()
+        filter_spec.filter_spec(spec, EXCLUDING_RULES)
+        self.assertEqual(set(spec["paths"]), {"/users/x", "/accounts/me"})
+        self.assertEqual(set(spec["components"]["schemas"]), {"C"})
+
+    def test_excluded_tag_wins_over_an_included_prefix(self):
+        spec = base_spec()
+        spec["paths"]["/ws"] = {"get": operation(["TikTok WebSocket API"])}
+        rules = {**EXCLUDING_RULES, "excludeTags": ["TikTok WebSocket API"]}
+        filter_spec.filter_spec(spec, rules)
+        self.assertEqual(set(spec["paths"]), {"/users/x", "/accounts/me"})
+
+    def test_unmatched_exclude_tag_raises(self):
+        spec = base_spec()
+        rules = {**EXCLUDING_RULES, "excludeTags": ["TikTok WebSoket API"]}
+        with self.assertRaises(ValueError) as caught:
+            filter_spec.filter_spec(spec, rules)
+        self.assertIn("TikTok WebSoket API", str(caught.exception))
 
     def test_untagged_operation_is_dropped(self):
         spec = base_spec()
@@ -223,36 +267,57 @@ class FilterSpecTests(unittest.TestCase):
             },
         )
 
-    def test_committed_spec_live_package(self):
+    def load_committed(self):
         with open(SPEC_PATH, encoding="utf-8") as fh:
             spec = json.load(fh)
         with open(PACKAGES_PATH, encoding="utf-8") as fh:
-            rules = json.load(fh)["live"]
+            return spec, json.load(fh)
 
-        # What the rules say should survive, worked out from the spec itself. No
-        # counts are pinned: the spec is refreshed from the server regularly and
-        # a new LIVE tag or route must not turn this test red.
-        expected = sorted(
-            (path, method)
-            for path, method, op in operations(spec)
-            if any(filter_spec.matches(tag, rules) for tag in op.get("tags") or [])
-        )
-        total_before = len(list(operations(spec)))
+    def test_committed_spec_packages(self):
+        _, packages = self.load_committed()
+        self.assertEqual(set(packages), set(FORBIDDEN_TAGS))
+        for package, rules in packages.items():
+            with self.subTest(package=package):
+                spec, _ = self.load_committed()
 
-        filter_spec.filter_spec(spec, rules)
+                # What the rules say should survive, worked out from the spec
+                # itself. No counts are pinned: the spec is refreshed from the
+                # server regularly and a new tag or route must not turn this
+                # test red.
+                expected = sorted(
+                    (path, method)
+                    for path, method, op in operations(spec)
+                    if any(filter_spec.matches(tag, rules) for tag in op.get("tags") or [])
+                )
+                total_before = len(list(operations(spec)))
 
-        kept = list(operations(spec))
-        self.assertEqual(sorted((path, method) for path, method, _ in kept), expected)
-        self.assertTrue(0 < len(kept) < total_before, "the LIVE package should be a proper subset")
-        tags = {op["tags"][0] for _, _, op in kept}
-        self.assertEqual(tags & GENERAL_ONLY_TAGS, set())
-        for tag in tags:
-            self.assertTrue(filter_spec.matches(tag, rules), tag)
+                filter_spec.filter_spec(spec, rules)
 
-        for target in all_refs(spec, set()):
-            self.assertTrue(target.startswith("#/components/"), target)
-            _, _, section, name = target.split("/", 3)
-            self.assertIn(name, spec["components"][section], target)
+                kept = list(operations(spec))
+                self.assertEqual(sorted((path, method) for path, method, _ in kept), expected)
+                self.assertTrue(0 < len(kept) < total_before, "should be a proper subset")
+                tags = {op["tags"][0] for _, _, op in kept}
+                self.assertEqual(tags & FORBIDDEN_TAGS[package], set())
+                for tag in tags:
+                    self.assertTrue(filter_spec.matches(tag, rules), tag)
+
+                for target in all_refs(spec, set()):
+                    self.assertTrue(target.startswith("#/components/"), target)
+                    _, _, section, name = target.split("/", 3)
+                    self.assertIn(name, spec["components"][section], target)
+
+    def test_every_tiktok_route_is_in_exactly_one_tiktok_package(self):
+        # tiktok-api-sdk and tiktok-live-api-sdk split TikTok between them; only
+        # the account groups are in both.
+        spec, packages = self.load_committed()
+        for path, method, op in operations(spec):
+            tag = op["tags"][0]
+            homes = [name for name, rules in packages.items() if filter_spec.matches(tag, rules)]
+            with self.subTest(operation=f"{method} {path}", tag=tag):
+                if tag.startswith("TikTok"):
+                    self.assertEqual(len(homes), 1)
+                elif tag in ("Accounts", "Authentication"):
+                    self.assertEqual(sorted(homes), ["live", "tiktok"])
 
 
 class FilterSpecCliTests(unittest.TestCase):

@@ -60,9 +60,14 @@ namespace EulerApiSdk.Model
         CAPTCHAS = 6,
 
         /// <summary>
+        /// Enum SPIRAL for value: SPIRAL
+        /// </summary>
+        SPIRAL = 7,
+
+        /// <summary>
         /// Enum RANKINGS for value: RANKINGS
         /// </summary>
-        RANKINGS = 7
+        RANKINGS = 8
     }
 
     /// <summary>
@@ -95,6 +100,9 @@ namespace EulerApiSdk.Model
             if (value.Equals("CAPTCHAS"))
                 return RateLimitType.CAPTCHAS;
 
+            if (value.Equals("SPIRAL"))
+                return RateLimitType.SPIRAL;
+
             if (value.Equals("RANKINGS"))
                 return RateLimitType.RANKINGS;
 
@@ -125,6 +133,9 @@ namespace EulerApiSdk.Model
 
             if (value.Equals("CAPTCHAS"))
                 return RateLimitType.CAPTCHAS;
+
+            if (value.Equals("SPIRAL"))
+                return RateLimitType.SPIRAL;
 
             if (value.Equals("RANKINGS"))
                 return RateLimitType.RANKINGS;
@@ -157,6 +168,9 @@ namespace EulerApiSdk.Model
 
             if (value == RateLimitType.CAPTCHAS)
                 return "CAPTCHAS";
+
+            if (value == RateLimitType.SPIRAL)
+                return "SPIRAL";
 
             if (value == RateLimitType.RANKINGS)
                 return "RANKINGS";

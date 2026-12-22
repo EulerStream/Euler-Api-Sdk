@@ -2,46 +2,45 @@ import assert from "node:assert";
 import * as fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// tiktok-api-sdk ships every API group: the TikTok LIVE and account groups
-// that tiktok-live-api-sdk also has, plus the groups that exist only here.
-// No total is asserted, so the spec can add groups without touching this test.
-const SHARED_WITH_LIVE = [
-    "TikTokLIVEApi",
-    "TikTokLIVEGiftsApi",
-    "TikTokLIVEModerationApi",
-    "TikTokWebSocketAPIApi",
-    "AccountsApi",
-    "AuthenticationApi",
-];
-
-const GENERAL_ONLY = [
-    "AnalyticsApi",
-    "TikTokSigningApi",
-    "TikTokCaptchasApi",
-    "TikTokUsersApi",
-    "TikTokVideosApi",
-];
-
-// The OAuth group follows its tag: TikTokGeneralApi (client.general) while the
-// committed spec says "TikTok General", TikTokOAuthApi (client.tikTokOAuth)
-// once it carries the server's "TikTok OAuth".
-const OAUTH_GROUP: Record<string, string> = {
+// tiktok-api-sdk ships TikTok without TikTok LIVE, plus the account groups. The
+// LIVE groups are in tiktok-live-api-sdk, and @eulerstream/euler-api-sdk has
+// everything. The split is decided by spec/packages.json; these lists pin the
+// outcome so a change to the rules that moves a group in or out fails here.
+const REQUIRED: Record<string, string> = {
+    AccountsApi: "accounts",
+    AuthenticationApi: "authentication",
+    AnalyticsApi: "analytics",
+    TikTokApi: "tikTok",
+    TikTokUsersApi: "tikTokUsers",
+    TikTokVideosApi: "tikTokVideos",
+    TikTokSearchApi: "tikTokSearch",
     TikTokOAuthApi: "tikTokOAuth",
-    TikTokGeneralApi: "general",
+    TikTokSigningApi: "signing",
+    TikTokCaptchasApi: "captchas",
 };
 
 const manifestPath = fileURLToPath(new URL("./sdk-manifest.json", import.meta.url));
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
-const apis: { className: string; propName: string }[] = manifest.apis;
-const classNames: string[] = apis.map((api) => api.className);
+const groups = new Map<string, string>(
+    manifest.apis.map((api: { className: string; propName: string }) => [api.className, api.propName]),
+);
 
-for (const name of [...SHARED_WITH_LIVE, ...GENERAL_ONLY]) {
-    assert.ok(classNames.includes(name), `tiktok-api-sdk should expose ${name}`);
+for (const [className, propName] of Object.entries(REQUIRED)) {
+    assert.strictEqual(groups.get(className), propName, `${className} should be client.${propName}`);
 }
 
-const oauth = apis.filter((api) => api.className in OAUTH_GROUP);
+// Covers the TikTok LIVE groups and every other platform's, which are all
+// tagged "<Platform> LIVE" in the spec.
+for (const className of groups.keys()) {
+    assert.ok(!className.includes("LIVE"), `tiktok-api-sdk must not expose ${className}`);
+}
 
-assert.strictEqual(oauth.length, 1, "tiktok-api-sdk should expose the TikTok OAuth group exactly once");
-assert.strictEqual(oauth[0].propName, OAUTH_GROUP[oauth[0].className], `${oauth[0].className} should be client.${OAUTH_GROUP[oauth[0].className]}`);
+for (const className of ["TikTokWebSocketAPIApi", "SpiralApi"]) {
+    assert.ok(!groups.has(className), `tiktok-api-sdk must not expose ${className}`);
+}
 
-console.log(`surface OK: ${classNames.length} API groups`);
+// No total is asserted. A new "TikTok ..." tag joins this package automatically
+// (spec/packages.json), and a fixed count would fail the build, and with it
+// every release, the day the server adds one.
+
+console.log(`surface OK: ${groups.size} API groups`);

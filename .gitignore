@@ -41,10 +41,4 @@ publish.sh
 .turbo
 
 # The generated SDK code IS committed (see .github/workflows/release.yml:
-# a release cannot publish until it is). Only the retired legacy package's
-# output stays out.
-sdk/python/legacy/EulerApiSdk/
-sdk/python/legacy/pyproject.toml
-sdk/python/legacy/README.md
-sdk/python/legacy/.gitignore
-sdk/python/legacy/test/sdk_manifest.json
+# a release cannot publish until it is).

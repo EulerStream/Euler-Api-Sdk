@@ -35,13 +35,15 @@ namespace EulerApiSdk.Model
         /// </summary>
         /// <param name="code">code</param>
         /// <param name="message">message</param>
-        /// <param name="url">The TikTok URL the short link points at, without the share&#39;s tracking parameters.</param>
+        /// <param name="url">The TikTok URL the short link points at, without the share&#39;s tracking parameters. A URL that is not a TikTok short link is returned as it was sent.</param>
+        /// <param name="detail">Whether the URL was resolved. Present whenever url is.</param>
         [JsonConstructor]
-        public ResolveTikTokShortLinkResponse(double code, Option<string?> message = default, Option<string?> url = default)
+        public ResolveTikTokShortLinkResponse(double code, Option<string?> message = default, Option<string?> url = default, Option<TikTokShortLinkDetail?> detail = default)
         {
             Code = code;
             MessageOption = message;
             UrlOption = url;
+            DetailOption = detail;
             OnCreated();
         }
 
@@ -74,11 +76,25 @@ namespace EulerApiSdk.Model
         public Option<string?> UrlOption { get; private set; }
 
         /// <summary>
-        /// The TikTok URL the short link points at, without the share&#39;s tracking parameters.
+        /// The TikTok URL the short link points at, without the share&#39;s tracking parameters. A URL that is not a TikTok short link is returned as it was sent.
         /// </summary>
-        /// <value>The TikTok URL the short link points at, without the share&#39;s tracking parameters.</value>
+        /// <value>The TikTok URL the short link points at, without the share&#39;s tracking parameters. A URL that is not a TikTok short link is returned as it was sent.</value>
         [JsonPropertyName("url")]
         public string? Url { get { return this.UrlOption.Value; } set { this.UrlOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Detail
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TikTokShortLinkDetail?> DetailOption { get; private set; }
+
+        /// <summary>
+        /// Whether the URL was resolved. Present whenever url is.
+        /// </summary>
+        /// <value>Whether the URL was resolved. Present whenever url is.</value>
+        [JsonPropertyName("detail")]
+        public TikTokShortLinkDetail? Detail { get { return this.DetailOption.Value; } set { this.DetailOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -91,6 +107,7 @@ namespace EulerApiSdk.Model
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  Detail: ").Append(Detail).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -141,6 +158,7 @@ namespace EulerApiSdk.Model
             Option<double?> code = default;
             Option<string?> message = default;
             Option<string?> url = default;
+            Option<TikTokShortLinkDetail?> detail = default;
 
             while (utf8JsonReader.Read())
             {
@@ -166,6 +184,9 @@ namespace EulerApiSdk.Model
                         case "url":
                             url = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "detail":
+                            detail = new Option<TikTokShortLinkDetail?>(JsonSerializer.Deserialize<TikTokShortLinkDetail>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -184,7 +205,10 @@ namespace EulerApiSdk.Model
             if (url.IsSet && url.Value == null)
                 throw new ArgumentNullException(nameof(url), "Property is not nullable for class ResolveTikTokShortLinkResponse.");
 
-            return new ResolveTikTokShortLinkResponse(code.Value!.Value!, message, url);
+            if (detail.IsSet && detail.Value == null)
+                throw new ArgumentNullException(nameof(detail), "Property is not nullable for class ResolveTikTokShortLinkResponse.");
+
+            return new ResolveTikTokShortLinkResponse(code.Value!.Value!, message, url, detail);
         }
 
         /// <summary>
@@ -217,6 +241,9 @@ namespace EulerApiSdk.Model
             if (resolveTikTokShortLinkResponse.UrlOption.IsSet && resolveTikTokShortLinkResponse.Url == null)
                 throw new ArgumentNullException(nameof(resolveTikTokShortLinkResponse.Url), "Property is required for class ResolveTikTokShortLinkResponse.");
 
+            if (resolveTikTokShortLinkResponse.DetailOption.IsSet && resolveTikTokShortLinkResponse.Detail == null)
+                throw new ArgumentNullException(nameof(resolveTikTokShortLinkResponse.Detail), "Property is required for class ResolveTikTokShortLinkResponse.");
+
             writer.WriteNumber("code", resolveTikTokShortLinkResponse.Code);
 
             if (resolveTikTokShortLinkResponse.MessageOption.IsSet)
@@ -224,6 +251,12 @@ namespace EulerApiSdk.Model
 
             if (resolveTikTokShortLinkResponse.UrlOption.IsSet)
                 writer.WriteString("url", resolveTikTokShortLinkResponse.Url);
+
+            if (resolveTikTokShortLinkResponse.DetailOption.IsSet)
+            {
+                writer.WritePropertyName("detail");
+                JsonSerializer.Serialize(writer, resolveTikTokShortLinkResponse.Detail, jsonSerializerOptions);
+            }
         }
     }
 }

@@ -42,7 +42,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+        /// Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="exchangeTokenRequest">Token request parameters</param>
@@ -54,7 +54,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+        /// Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
         /// </remarks>
         /// <param name="exchangeTokenRequest">Token request parameters</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -548,7 +548,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorExchangeToken(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, ExchangeTokenRequest exchangeTokenRequest);
 
         /// <summary>
-        ///  Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+        ///  Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
         /// </summary>
         /// <param name="exchangeTokenRequest">Token request parameters</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -566,7 +566,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+        ///  Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="exchangeTokenRequest">Token request parameters</param>

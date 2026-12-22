@@ -31,7 +31,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": "/webcast/rooms/{room_id}/chat".format(
+        "url": "/tiktok/live/rooms/{room_id}/chat".format(
             room_id=quote(str(room_id), safe=""),
         ),
     }
@@ -101,7 +101,12 @@ def sync_detailed(
 ]:
     """Send a chat to a TikTok LIVE room.
 
-    Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.
+    Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.
+
+    HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed.
+    To check visibility, match `data.data.msg_id` as a string against a chat event
+    from an independent viewer in the same room. A missing event alone is inconclusive.
+    Avoid automatic retries after an uncertain outcome because they can duplicate a message.
 
     **Authentication:** Provide exactly one of the following headers:
     - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored
@@ -147,7 +152,12 @@ def sync(
 ) -> SendRoomChatResponse429 | SendRoomChatResponse500 | SendRoomChatResponse503 | WebcastRoomChatRouteResponse | None:
     """Send a chat to a TikTok LIVE room.
 
-    Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.
+    Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.
+
+    HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed.
+    To check visibility, match `data.data.msg_id` as a string against a chat event
+    from an independent viewer in the same room. A missing event alone is inconclusive.
+    Avoid automatic retries after an uncertain outcome because they can duplicate a message.
 
     **Authentication:** Provide exactly one of the following headers:
     - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored
@@ -190,7 +200,12 @@ async def asyncio_detailed(
 ]:
     """Send a chat to a TikTok LIVE room.
 
-    Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.
+    Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.
+
+    HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed.
+    To check visibility, match `data.data.msg_id` as a string against a chat event
+    from an independent viewer in the same room. A missing event alone is inconclusive.
+    Avoid automatic retries after an uncertain outcome because they can duplicate a message.
 
     **Authentication:** Provide exactly one of the following headers:
     - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored
@@ -234,7 +249,12 @@ async def asyncio(
 ) -> SendRoomChatResponse429 | SendRoomChatResponse500 | SendRoomChatResponse503 | WebcastRoomChatRouteResponse | None:
     """Send a chat to a TikTok LIVE room.
 
-    Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.
+    Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.
+
+    HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed.
+    To check visibility, match `data.data.msg_id` as a string against a chat event
+    from an independent viewer in the same room. A missing event alone is inconclusive.
+    Avoid automatic retries after an uncertain outcome because they can duplicate a message.
 
     **Authentication:** Provide exactly one of the following headers:
     - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored

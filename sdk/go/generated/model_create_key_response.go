@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateKeyResponse{}
 type CreateKeyResponse struct {
 	Code float64 `json:"code"`
 	Message *string `json:"message,omitempty"`
-	Key *ApiKey `json:"key,omitempty"`
+	Key *CreatedApiKey `json:"key,omitempty"`
 }
 
 type _CreateKeyResponse CreateKeyResponse
@@ -103,9 +103,9 @@ func (o *CreateKeyResponse) SetMessage(v string) {
 }
 
 // GetKey returns the Key field value if set, zero value otherwise.
-func (o *CreateKeyResponse) GetKey() ApiKey {
+func (o *CreateKeyResponse) GetKey() CreatedApiKey {
 	if o == nil || IsNil(o.Key) {
-		var ret ApiKey
+		var ret CreatedApiKey
 		return ret
 	}
 	return *o.Key
@@ -113,7 +113,7 @@ func (o *CreateKeyResponse) GetKey() ApiKey {
 
 // GetKeyOk returns a tuple with the Key field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateKeyResponse) GetKeyOk() (*ApiKey, bool) {
+func (o *CreateKeyResponse) GetKeyOk() (*CreatedApiKey, bool) {
 	if o == nil || IsNil(o.Key) {
 		return nil, false
 	}
@@ -129,8 +129,8 @@ func (o *CreateKeyResponse) HasKey() bool {
 	return false
 }
 
-// SetKey gets a reference to the given ApiKey and assigns it to the Key field.
-func (o *CreateKeyResponse) SetKey(v ApiKey) {
+// SetKey gets a reference to the given CreatedApiKey and assigns it to the Key field.
+func (o *CreateKeyResponse) SetKey(v CreatedApiKey) {
 	o.Key = &v
 }
 

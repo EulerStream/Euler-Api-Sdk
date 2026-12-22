@@ -22,6 +22,7 @@ import com.eulerstream.model.RetrieveTikTokUserInfoResponse;
 import com.eulerstream.model.RetrieveTikTokUserPlaylistsResponse;
 import com.eulerstream.model.RetrieveTikTokUserProfileCrawledResponse;
 import com.eulerstream.model.RetrieveTikTokUserProfileResponse;
+import com.eulerstream.model.RetrieveTikTokUserRegionResponse;
 import com.eulerstream.model.RetrieveTikTokUserRepostsResponse;
 import com.eulerstream.model.RetrieveTikTokUserStoriesResponse;
 import com.eulerstream.model.RetrieveTikTokUserVideosResponse;
@@ -125,6 +126,18 @@ public class TikTokUsersApiTest {
         String uniqueId = null;
         RouteImageSource xImageSource = null;
         RetrieveTikTokUserProfileCrawledResponse response = api.retrieveTikTokUserProfileCrawled(uniqueId, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserRegionTest() throws ApiException {
+        String uniqueId = null;
+        RetrieveTikTokUserRegionResponse response = api.retrieveTikTokUserRegion(uniqueId);
         // TODO: test validations
     }
 

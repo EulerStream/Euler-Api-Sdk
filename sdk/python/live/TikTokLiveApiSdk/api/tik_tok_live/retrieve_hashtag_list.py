@@ -23,7 +23,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/webcast/hashtags",
+        "url": "/tiktok/live/hashtags",
     }
 
     _kwargs["headers"] = headers

@@ -14,7 +14,8 @@ package com.eulerstream;
  *     .build();
  *
  * // Use the client
- * client.webcast().signWebcastUrl(...);
+ * client.tikTokUsers().retrieveTikTokUserBasic("tv_asahi_news", null);
+ * client.kickLive().retrieveKickRoomInfo("xqc");
  * }</pre>
  */
 public class EulerStreamApiClient {

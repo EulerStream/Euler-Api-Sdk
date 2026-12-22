@@ -2,7 +2,7 @@
 
 Euler Stream API
 - API version: dev
-  - Build date: 2026-12-10T22:07:30.702042089Z[Etc/UTC]
+  - Build date: 2026-12-21T23:06:46.246327-05:00[America/Toronto]
   - Generator version: 7.24.0
 
 Euler Stream API Documentation
@@ -139,19 +139,40 @@ Class | Method | HTTP request | Description
 *AuthenticationApi* | [**getKey**](docs/AuthenticationApi.md#getKey) | **GET** /accounts/{account_id}/api_keys/retrieve | 
 *AuthenticationApi* | [**listKeys**](docs/AuthenticationApi.md#listKeys) | **GET** /accounts/{account_id}/api_keys/list | 
 *AuthenticationApi* | [**updateKey**](docs/AuthenticationApi.md#updateKey) | **PATCH** /accounts/{account_id}/api_keys/update | 
+*EBayLiveApi* | [**retrieveEbayRoomInfo**](docs/EBayLiveApi.md#retrieveEbayRoomInfo) | **GET** /ebay/{region}/live/rooms/{room_id}/room_info | 
+*EBayLiveApi* | [**retrieveEbayUserId**](docs/EBayLiveApi.md#retrieveEbayUserId) | **GET** /ebay/{region}/live/users/{unique_id}/room_id | 
+*EBayLiveApi* | [**retrieveEbayUserRoomInfo**](docs/EBayLiveApi.md#retrieveEbayUserRoomInfo) | **GET** /ebay/{region}/live/users/{unique_id}/room_info | 
+*KickLiveApi* | [**retrieveKickRoomCover**](docs/KickLiveApi.md#retrieveKickRoomCover) | **GET** /kick/live/users/{unique_id}/room_cover | 
+*KickLiveApi* | [**retrieveKickRoomInfo**](docs/KickLiveApi.md#retrieveKickRoomInfo) | **GET** /kick/live/users/{unique_id}/room_info | 
+*KickLiveApi* | [**retrieveKickRoomLeaderboard**](docs/KickLiveApi.md#retrieveKickRoomLeaderboard) | **GET** /kick/live/rooms/{room_id}/leaderboard | 
+*KickLiveApi* | [**retrieveKickUserId**](docs/KickLiveApi.md#retrieveKickUserId) | **GET** /kick/users/{unique_id}/user_id | 
+*KickLiveApi* | [**retrieveKickUserProfile**](docs/KickLiveApi.md#retrieveKickUserProfile) | **GET** /kick/users/{unique_id}/profile | 
+*KickLiveApi* | [**retrieveKickViewerCount**](docs/KickLiveApi.md#retrieveKickViewerCount) | **GET** /kick/live/users/{unique_id}/viewer_count | 
+*ShopeeLiveApi* | [**retrieveShopeeFeed**](docs/ShopeeLiveApi.md#retrieveShopeeFeed) | **GET** /shopee/{region}/live/feed | 
+*ShopeeLiveApi* | [**retrieveShopeeRoomInfo**](docs/ShopeeLiveApi.md#retrieveShopeeRoomInfo) | **GET** /shopee/{region}/live/sellers/{unique_id}/room_info | 
+*ShopeeLiveApi* | [**retrieveShopeeUserId**](docs/ShopeeLiveApi.md#retrieveShopeeUserId) | **GET** /shopee/{region}/sellers/{unique_id}/user_id | 
+*SpiralApi* | [**listSpiralConnections**](docs/SpiralApi.md#listSpiralConnections) | **GET** /accounts/{account_id}/spiral/connections | 
+*SpiralApi* | [**listSpiralSubscriptions**](docs/SpiralApi.md#listSpiralSubscriptions) | **GET** /accounts/{account_id}/spiral/subscriptions | 
+*SpiralApi* | [**retrieveSpiralConnection**](docs/SpiralApi.md#retrieveSpiralConnection) | **GET** /accounts/{account_id}/spiral/connections/{connection_id} | 
+*TikTokApi* | [**resolveTikTokShortLink**](docs/TikTokApi.md#resolveTikTokShortLink) | **GET** /tiktok/links/resolve | 
+*TikTokApi* | [**resolveTikTokShortLinkMetadata**](docs/TikTokApi.md#resolveTikTokShortLinkMetadata) | **GET** /tiktok/links/resolve/metadata | 
+*TikTokApi* | [**retrieveTikTokSound**](docs/TikTokApi.md#retrieveTikTokSound) | **GET** /tiktok/sounds/{sound_id} | 
+*TikTokApi* | [**retrieveTikTokSoundVideos**](docs/TikTokApi.md#retrieveTikTokSoundVideos) | **GET** /tiktok/sounds/{sound_id}/videos | 
+*TikTokApi* | [**retrieveTikTokTagVideos**](docs/TikTokApi.md#retrieveTikTokTagVideos) | **GET** /tiktok/tags/{hashtag}/videos | 
 *TikTokCaptchasApi* | [**completeIconCaptcha**](docs/TikTokCaptchasApi.md#completeIconCaptcha) | **POST** /tiktok/captchas/icons | 
 *TikTokCaptchasApi* | [**completePuzzleCaptcha**](docs/TikTokCaptchasApi.md#completePuzzleCaptcha) | **POST** /tiktok/captchas/puzzle | 
 *TikTokCaptchasApi* | [**completeShapesCaptcha**](docs/TikTokCaptchasApi.md#completeShapesCaptcha) | **POST** /tiktok/captchas/shapes | 
 *TikTokCaptchasApi* | [**completeWhirlCaptcha**](docs/TikTokCaptchasApi.md#completeWhirlCaptcha) | **POST** /tiktok/captchas/whirl | 
-*TikTokLinksApi* | [**resolveTikTokShortLink**](docs/TikTokLinksApi.md#resolveTikTokShortLink) | **GET** /tiktok/links/resolve | 
-*TikTokLiveApi* | [**retrieveBulkLiveCheck**](docs/TikTokLiveApi.md#retrieveBulkLiveCheck) | **POST** /webcast/bulk_live_check | 
-*TikTokLiveApi* | [**retrieveHashtagList**](docs/TikTokLiveApi.md#retrieveHashtagList) | **GET** /webcast/hashtags | 
-*TikTokLiveApi* | [**retrieveWebcastFeed**](docs/TikTokLiveApi.md#retrieveWebcastFeed) | **GET** /webcast/feed | 
-*TikTokLiveApi* | [**retrieveWebcastRankings**](docs/TikTokLiveApi.md#retrieveWebcastRankings) | **GET** /webcast/rankings | 
-*TikTokLiveAgenciesApi* | [**retrieveAgency**](docs/TikTokLiveAgenciesApi.md#retrieveAgency) | **GET** /webcast/agencies/catalog/{agency_id} | 
-*TikTokLiveAgenciesApi* | [**retrieveAgencyApplyUrl**](docs/TikTokLiveAgenciesApi.md#retrieveAgencyApplyUrl) | **GET** /webcast/agencies/catalog/{agency_id}/apply_url | 
-*TikTokLiveAgenciesApi* | [**retrieveAgencyByAnchorId**](docs/TikTokLiveAgenciesApi.md#retrieveAgencyByAnchorId) | **GET** /webcast/agencies/catalog/anchors/{numeric_id} | 
-*TikTokLiveAgenciesApi* | [**searchAgencyCatalog**](docs/TikTokLiveAgenciesApi.md#searchAgencyCatalog) | **GET** /webcast/agencies/catalog/search | 
+*TikTokLiveApi* | [**retrieveBulkLiveCheck**](docs/TikTokLiveApi.md#retrieveBulkLiveCheck) | **POST** /tiktok/live/bulk_live_check | 
+*TikTokLiveApi* | [**retrieveHashtagList**](docs/TikTokLiveApi.md#retrieveHashtagList) | **GET** /tiktok/live/hashtags | 
+*TikTokLiveApi* | [**retrieveWebcastActivity**](docs/TikTokLiveApi.md#retrieveWebcastActivity) | **GET** /tiktok/live/activities/{activity_code} | 
+*TikTokLiveApi* | [**retrieveWebcastActivityAnchorRanks**](docs/TikTokLiveApi.md#retrieveWebcastActivityAnchorRanks) | **GET** /tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks | 
+*TikTokLiveApi* | [**retrieveWebcastFeed**](docs/TikTokLiveApi.md#retrieveWebcastFeed) | **GET** /tiktok/live/feed | 
+*TikTokLiveApi* | [**retrieveWebcastRankings**](docs/TikTokLiveApi.md#retrieveWebcastRankings) | **GET** /tiktok/live/rankings | 
+*TikTokLiveAgenciesApi* | [**retrieveAgency**](docs/TikTokLiveAgenciesApi.md#retrieveAgency) | **GET** /tiktok/live/agencies/catalog/{agency_id} | 
+*TikTokLiveAgenciesApi* | [**retrieveAgencyApplyUrl**](docs/TikTokLiveAgenciesApi.md#retrieveAgencyApplyUrl) | **GET** /tiktok/live/agencies/catalog/{agency_id}/apply_url | 
+*TikTokLiveAgenciesApi* | [**retrieveAgencyByAnchorId**](docs/TikTokLiveAgenciesApi.md#retrieveAgencyByAnchorId) | **GET** /tiktok/live/agencies/catalog/anchors/{numeric_id} | 
+*TikTokLiveAgenciesApi* | [**searchAgencyCatalog**](docs/TikTokLiveAgenciesApi.md#searchAgencyCatalog) | **GET** /tiktok/live/agencies/catalog/search | 
 *TikTokLiveAlertTargetsApi* | [**createAlertTarget**](docs/TikTokLiveAlertTargetsApi.md#createAlertTarget) | **PUT** /accounts/{account_id}/alerts/{alert_id}/targets/create | 
 *TikTokLiveAlertTargetsApi* | [**deleteAlertTarget**](docs/TikTokLiveAlertTargetsApi.md#deleteAlertTarget) | **DELETE** /accounts/{account_id}/alerts/{alert_id}/targets/{target_id}/delete | 
 *TikTokLiveAlertTargetsApi* | [**listAlertTargets**](docs/TikTokLiveAlertTargetsApi.md#listAlertTargets) | **GET** /accounts/{account_id}/alerts/{alert_id}/targets/list | 
@@ -160,49 +181,50 @@ Class | Method | HTTP request | Description
 *TikTokLiveAlertsApi* | [**deleteAlert**](docs/TikTokLiveAlertsApi.md#deleteAlert) | **DELETE** /accounts/{account_id}/alerts/{alert_id}/delete | 
 *TikTokLiveAlertsApi* | [**listAlerts**](docs/TikTokLiveAlertsApi.md#listAlerts) | **GET** /accounts/{account_id}/alerts/list | 
 *TikTokLiveAlertsApi* | [**retrieveAlert**](docs/TikTokLiveAlertsApi.md#retrieveAlert) | **GET** /accounts/{account_id}/alerts/{alert_id}/retrieve | 
-*TikTokLiveAnchorsApi* | [**addRoomModerator**](docs/TikTokLiveAnchorsApi.md#addRoomModerator) | **PUT** /webcast/anchors/{numeric_id}/moderation/moderators | 
-*TikTokLiveAnchorsApi* | [**fetchWebcastURLByUniqueId**](docs/TikTokLiveAnchorsApi.md#fetchWebcastURLByUniqueId) | **GET** /webcast/anchors/{unique_id}/connect | 
-*TikTokLiveAnchorsApi* | [**removeRoomModerator**](docs/TikTokLiveAnchorsApi.md#removeRoomModerator) | **DELETE** /webcast/anchors/{numeric_id}/moderation/moderators | 
-*TikTokLiveAnchorsApi* | [**retrieveLiveAnalyticsUserInteractions**](docs/TikTokLiveAnchorsApi.md#retrieveLiveAnalyticsUserInteractions) | **GET** /webcast/anchors/me/rooms/{room_id}/interactions | 
-*TikTokLiveAnchorsApi* | [**retrieveLiveAnalyticsVideoDetail**](docs/TikTokLiveAnchorsApi.md#retrieveLiveAnalyticsVideoDetail) | **GET** /webcast/anchors/me/rooms/{room_id}/details | 
-*TikTokLiveAnchorsApi* | [**retrieveLiveAnalyticsVideoList**](docs/TikTokLiveAnchorsApi.md#retrieveLiveAnalyticsVideoList) | **GET** /webcast/anchors/me/rooms | 
-*TikTokLiveAnchorsApi* | [**retrieveRoomCover**](docs/TikTokLiveAnchorsApi.md#retrieveRoomCover) | **GET** /webcast/anchors/{unique_id}/room_cover | 
-*TikTokLiveAnchorsApi* | [**retrieveRoomId**](docs/TikTokLiveAnchorsApi.md#retrieveRoomId) | **GET** /webcast/anchors/{creator_id}/room_id | 
-*TikTokLiveAnchorsApi* | [**retrieveRoomInfo**](docs/TikTokLiveAnchorsApi.md#retrieveRoomInfo) | **GET** /webcast/anchors/{creator_id}/room_info | 
-*TikTokLiveAnchorsApi* | [**retrieveRoomInfoFromHtml**](docs/TikTokLiveAnchorsApi.md#retrieveRoomInfoFromHtml) | **GET** /webcast/anchors/{unique_id}/room_info/crawled | 
-*TikTokLiveAnchorsApi* | [**retrieveRoomModerators**](docs/TikTokLiveAnchorsApi.md#retrieveRoomModerators) | **GET** /webcast/anchors/{numeric_id}/moderation/moderators | 
-*TikTokLiveAnchorsApi* | [**retrieveWebcastGiftGallery**](docs/TikTokLiveAnchorsApi.md#retrieveWebcastGiftGallery) | **GET** /webcast/anchors/{unique_id}/gift_gallery | 
-*TikTokLiveAnchorsApi* | [**retrieveWebcastUserEarnings**](docs/TikTokLiveAnchorsApi.md#retrieveWebcastUserEarnings) | **GET** /webcast/anchors/{unique_id}/earnings | 
-*TikTokLiveAnchorsApi* | [**retrieveWebcastUserId**](docs/TikTokLiveAnchorsApi.md#retrieveWebcastUserId) | **GET** /webcast/anchors/{unique_id}/user_id | 
-*TikTokLiveEventsApi* | [**retrieveWebcastAnchorEvents**](docs/TikTokLiveEventsApi.md#retrieveWebcastAnchorEvents) | **GET** /webcast/events/anchors/{numeric_id} | 
-*TikTokLiveEventsApi* | [**retrieveWebcastEvent**](docs/TikTokLiveEventsApi.md#retrieveWebcastEvent) | **GET** /webcast/events/{event_id} | 
-*TikTokLiveGiftsApi* | [**listWebcastGifts**](docs/TikTokLiveGiftsApi.md#listWebcastGifts) | **GET** /webcast/gifts/catalog | 
-*TikTokLiveGiftsApi* | [**retrieveWebcastGift**](docs/TikTokLiveGiftsApi.md#retrieveWebcastGift) | **GET** /webcast/gifts/catalog/{gift_id} | 
-*TikTokLiveGiftsApi* | [**retrieveWebcastGifts**](docs/TikTokLiveGiftsApi.md#retrieveWebcastGifts) | **GET** /webcast/gifts | 
-*TikTokLiveGiftsApi* | [**searchWebcastGifts**](docs/TikTokLiveGiftsApi.md#searchWebcastGifts) | **POST** /webcast/gifts/catalog/search | 
-*TikTokLiveModerationApi* | [**addSensitiveWord**](docs/TikTokLiveModerationApi.md#addSensitiveWord) | **POST** /webcast/rooms/{room_id}/moderation/sensitive-words | 
-*TikTokLiveModerationApi* | [**deleteSensitiveWord**](docs/TikTokLiveModerationApi.md#deleteSensitiveWord) | **DELETE** /webcast/rooms/{room_id}/moderation/sensitive-words | 
-*TikTokLiveModerationApi* | [**getSensitiveWords**](docs/TikTokLiveModerationApi.md#getSensitiveWords) | **GET** /webcast/rooms/{room_id}/moderation/sensitive-words | 
-*TikTokLiveModerationApi* | [**kickRoomUser**](docs/TikTokLiveModerationApi.md#kickRoomUser) | **PUT** /webcast/rooms/{room_id}/moderation/bans | 
-*TikTokLiveModerationApi* | [**muteRoomUser**](docs/TikTokLiveModerationApi.md#muteRoomUser) | **PUT** /webcast/rooms/{room_id}/moderation/mutes | 
-*TikTokLiveModerationApi* | [**retrieveRoomBannedUsers**](docs/TikTokLiveModerationApi.md#retrieveRoomBannedUsers) | **GET** /webcast/rooms/{room_id}/moderation/bans | 
-*TikTokLiveModerationApi* | [**retrieveRoomMutedUsers**](docs/TikTokLiveModerationApi.md#retrieveRoomMutedUsers) | **GET** /webcast/rooms/{room_id}/moderation/mutes | 
-*TikTokLiveModerationApi* | [**toggleRoomComments**](docs/TikTokLiveModerationApi.md#toggleRoomComments) | **POST** /webcast/rooms/{room_id}/moderation/toggle_comments | 
-*TikTokLiveModerationApi* | [**unbanRoomUser**](docs/TikTokLiveModerationApi.md#unbanRoomUser) | **DELETE** /webcast/rooms/{room_id}/moderation/bans | 
-*TikTokLiveModerationApi* | [**unmuteRoomUser**](docs/TikTokLiveModerationApi.md#unmuteRoomUser) | **DELETE** /webcast/rooms/{room_id}/moderation/mutes | 
-*TikTokLiveRankingsApi* | [**getAvailableDates**](docs/TikTokLiveRankingsApi.md#getAvailableDates) | **GET** /webcast/rankings/catalog/leaderboards/{region}/{rank_name}/dates | 
-*TikTokLiveRankingsApi* | [**getAvailableRankings**](docs/TikTokLiveRankingsApi.md#getAvailableRankings) | **GET** /webcast/rankings/catalog/leaderboards | 
-*TikTokLiveRankingsApi* | [**getLeaderboard**](docs/TikTokLiveRankingsApi.md#getLeaderboard) | **GET** /webcast/rankings/catalog/leaderboards/{region}/{rank_name} | 
-*TikTokLiveRankingsApi* | [**getUserDayHistory**](docs/TikTokLiveRankingsApi.md#getUserDayHistory) | **GET** /webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date} | 
-*TikTokLiveRankingsApi* | [**getUserHistory**](docs/TikTokLiveRankingsApi.md#getUserHistory) | **GET** /webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history | 
-*TikTokLiveRankingsApi* | [**getUserLeaderboardsOverTimespan**](docs/TikTokLiveRankingsApi.md#getUserLeaderboardsOverTimespan) | **GET** /webcast/rankings/catalog/anchors/{numeric_id}/rank_names | 
-*TikTokLiveRankingsApi* | [**getUserStreams**](docs/TikTokLiveRankingsApi.md#getUserStreams) | **GET** /webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams | 
-*TikTokLiveRankingsApi* | [**searchUser**](docs/TikTokLiveRankingsApi.md#searchUser) | **GET** /webcast/rankings/catalog/anchors/search | 
-*TikTokLiveRoomsApi* | [**fetchWebcastURL**](docs/TikTokLiveRoomsApi.md#fetchWebcastURL) | **GET** /webcast/rooms/{room_id}/connect | 
-*TikTokLiveRoomsApi* | [**retrieveRoomGifts**](docs/TikTokLiveRoomsApi.md#retrieveRoomGifts) | **GET** /webcast/rooms/{room_id}/gifts | 
-*TikTokLiveRoomsApi* | [**retrieveRoomInfoByRoomId**](docs/TikTokLiveRoomsApi.md#retrieveRoomInfoByRoomId) | **GET** /webcast/rooms/{room_id}/room_info | 
-*TikTokLiveRoomsApi* | [**retrieveRoomRankings**](docs/TikTokLiveRoomsApi.md#retrieveRoomRankings) | **GET** /webcast/rooms/{room_id}/rankings | 
-*TikTokLiveRoomsApi* | [**sendRoomChat**](docs/TikTokLiveRoomsApi.md#sendRoomChat) | **POST** /webcast/rooms/{room_id}/chat | 
+*TikTokLiveAnchorsApi* | [**addRoomModerator**](docs/TikTokLiveAnchorsApi.md#addRoomModerator) | **PUT** /tiktok/live/anchors/{numeric_id}/moderation/moderators | 
+*TikTokLiveAnchorsApi* | [**fetchWebcastURLByUniqueId**](docs/TikTokLiveAnchorsApi.md#fetchWebcastURLByUniqueId) | **GET** /tiktok/live/anchors/{unique_id}/connect | 
+*TikTokLiveAnchorsApi* | [**removeRoomModerator**](docs/TikTokLiveAnchorsApi.md#removeRoomModerator) | **DELETE** /tiktok/live/anchors/{numeric_id}/moderation/moderators | 
+*TikTokLiveAnchorsApi* | [**retrieveLiveAnalyticsUserInteractions**](docs/TikTokLiveAnchorsApi.md#retrieveLiveAnalyticsUserInteractions) | **GET** /tiktok/live/anchors/me/rooms/{room_id}/interactions | 
+*TikTokLiveAnchorsApi* | [**retrieveLiveAnalyticsVideoDetail**](docs/TikTokLiveAnchorsApi.md#retrieveLiveAnalyticsVideoDetail) | **GET** /tiktok/live/anchors/me/rooms/{room_id}/details | 
+*TikTokLiveAnchorsApi* | [**retrieveLiveAnalyticsVideoList**](docs/TikTokLiveAnchorsApi.md#retrieveLiveAnalyticsVideoList) | **GET** /tiktok/live/anchors/me/rooms | 
+*TikTokLiveAnchorsApi* | [**retrieveRoomCover**](docs/TikTokLiveAnchorsApi.md#retrieveRoomCover) | **GET** /tiktok/live/anchors/{unique_id}/room_cover | 
+*TikTokLiveAnchorsApi* | [**retrieveRoomId**](docs/TikTokLiveAnchorsApi.md#retrieveRoomId) | **GET** /tiktok/live/anchors/{creator_id}/room_id | 
+*TikTokLiveAnchorsApi* | [**retrieveRoomInfo**](docs/TikTokLiveAnchorsApi.md#retrieveRoomInfo) | **GET** /tiktok/live/anchors/{creator_id}/room_info | 
+*TikTokLiveAnchorsApi* | [**retrieveRoomInfoFromHtml**](docs/TikTokLiveAnchorsApi.md#retrieveRoomInfoFromHtml) | **GET** /tiktok/live/anchors/{unique_id}/room_info/crawled | 
+*TikTokLiveAnchorsApi* | [**retrieveRoomModerators**](docs/TikTokLiveAnchorsApi.md#retrieveRoomModerators) | **GET** /tiktok/live/anchors/{numeric_id}/moderation/moderators | 
+*TikTokLiveAnchorsApi* | [**retrieveWebcastGiftGallery**](docs/TikTokLiveAnchorsApi.md#retrieveWebcastGiftGallery) | **GET** /tiktok/live/anchors/{unique_id}/gift_gallery | 
+*TikTokLiveAnchorsApi* | [**retrieveWebcastUserEarnings**](docs/TikTokLiveAnchorsApi.md#retrieveWebcastUserEarnings) | **GET** /tiktok/live/anchors/{unique_id}/earnings | 
+*TikTokLiveAnchorsApi* | [**retrieveWebcastUserId**](docs/TikTokLiveAnchorsApi.md#retrieveWebcastUserId) | **GET** /tiktok/live/anchors/{unique_id}/user_id | 
+*TikTokLiveEventsApi* | [**retrieveWebcastAnchorEvents**](docs/TikTokLiveEventsApi.md#retrieveWebcastAnchorEvents) | **GET** /tiktok/live/events/anchors/{numeric_id} | 
+*TikTokLiveEventsApi* | [**retrieveWebcastEvent**](docs/TikTokLiveEventsApi.md#retrieveWebcastEvent) | **GET** /tiktok/live/events/{event_id} | 
+*TikTokLiveGiftsApi* | [**listWebcastGifts**](docs/TikTokLiveGiftsApi.md#listWebcastGifts) | **GET** /tiktok/live/gifts/catalog | 
+*TikTokLiveGiftsApi* | [**retrieveWebcastGift**](docs/TikTokLiveGiftsApi.md#retrieveWebcastGift) | **GET** /tiktok/live/gifts/catalog/{gift_id} | 
+*TikTokLiveGiftsApi* | [**retrieveWebcastGifts**](docs/TikTokLiveGiftsApi.md#retrieveWebcastGifts) | **GET** /tiktok/live/gifts | 
+*TikTokLiveGiftsApi* | [**searchWebcastGifts**](docs/TikTokLiveGiftsApi.md#searchWebcastGifts) | **POST** /tiktok/live/gifts/catalog/search | 
+*TikTokLiveModerationApi* | [**addSensitiveWord**](docs/TikTokLiveModerationApi.md#addSensitiveWord) | **POST** /tiktok/live/rooms/{room_id}/moderation/sensitive-words | 
+*TikTokLiveModerationApi* | [**deleteSensitiveWord**](docs/TikTokLiveModerationApi.md#deleteSensitiveWord) | **DELETE** /tiktok/live/rooms/{room_id}/moderation/sensitive-words | 
+*TikTokLiveModerationApi* | [**getSensitiveWords**](docs/TikTokLiveModerationApi.md#getSensitiveWords) | **GET** /tiktok/live/rooms/{room_id}/moderation/sensitive-words | 
+*TikTokLiveModerationApi* | [**kickRoomUser**](docs/TikTokLiveModerationApi.md#kickRoomUser) | **PUT** /tiktok/live/rooms/{room_id}/moderation/bans | 
+*TikTokLiveModerationApi* | [**muteRoomUser**](docs/TikTokLiveModerationApi.md#muteRoomUser) | **PUT** /tiktok/live/rooms/{room_id}/moderation/mutes | 
+*TikTokLiveModerationApi* | [**retrieveRoomBannedUsers**](docs/TikTokLiveModerationApi.md#retrieveRoomBannedUsers) | **GET** /tiktok/live/rooms/{room_id}/moderation/bans | 
+*TikTokLiveModerationApi* | [**retrieveRoomMutedUsers**](docs/TikTokLiveModerationApi.md#retrieveRoomMutedUsers) | **GET** /tiktok/live/rooms/{room_id}/moderation/mutes | 
+*TikTokLiveModerationApi* | [**toggleRoomComments**](docs/TikTokLiveModerationApi.md#toggleRoomComments) | **POST** /tiktok/live/rooms/{room_id}/moderation/toggle_comments | 
+*TikTokLiveModerationApi* | [**unbanRoomUser**](docs/TikTokLiveModerationApi.md#unbanRoomUser) | **DELETE** /tiktok/live/rooms/{room_id}/moderation/bans | 
+*TikTokLiveModerationApi* | [**unmuteRoomUser**](docs/TikTokLiveModerationApi.md#unmuteRoomUser) | **DELETE** /tiktok/live/rooms/{room_id}/moderation/mutes | 
+*TikTokLiveRankingsApi* | [**getAvailableDates**](docs/TikTokLiveRankingsApi.md#getAvailableDates) | **GET** /tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/dates | 
+*TikTokLiveRankingsApi* | [**getAvailableRankings**](docs/TikTokLiveRankingsApi.md#getAvailableRankings) | **GET** /tiktok/live/rankings/catalog/leaderboards | 
+*TikTokLiveRankingsApi* | [**getLeaderboard**](docs/TikTokLiveRankingsApi.md#getLeaderboard) | **GET** /tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name} | 
+*TikTokLiveRankingsApi* | [**getUserDayHistory**](docs/TikTokLiveRankingsApi.md#getUserDayHistory) | **GET** /tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date} | 
+*TikTokLiveRankingsApi* | [**getUserHistory**](docs/TikTokLiveRankingsApi.md#getUserHistory) | **GET** /tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history | 
+*TikTokLiveRankingsApi* | [**getUserLeaderboardsOverTimespan**](docs/TikTokLiveRankingsApi.md#getUserLeaderboardsOverTimespan) | **GET** /tiktok/live/rankings/catalog/anchors/{numeric_id}/rank_names | 
+*TikTokLiveRankingsApi* | [**getUserStreams**](docs/TikTokLiveRankingsApi.md#getUserStreams) | **GET** /tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams | 
+*TikTokLiveRankingsApi* | [**searchUser**](docs/TikTokLiveRankingsApi.md#searchUser) | **GET** /tiktok/live/rankings/catalog/anchors/search | 
+*TikTokLiveRoomsApi* | [**fetchWebcastURL**](docs/TikTokLiveRoomsApi.md#fetchWebcastURL) | **GET** /tiktok/live/rooms/{room_id}/connect | 
+*TikTokLiveRoomsApi* | [**retrieveRoomActivities**](docs/TikTokLiveRoomsApi.md#retrieveRoomActivities) | **GET** /tiktok/live/rooms/{room_id}/activities | 
+*TikTokLiveRoomsApi* | [**retrieveRoomGifts**](docs/TikTokLiveRoomsApi.md#retrieveRoomGifts) | **GET** /tiktok/live/rooms/{room_id}/gifts | 
+*TikTokLiveRoomsApi* | [**retrieveRoomInfoByRoomId**](docs/TikTokLiveRoomsApi.md#retrieveRoomInfoByRoomId) | **GET** /tiktok/live/rooms/{room_id}/room_info | 
+*TikTokLiveRoomsApi* | [**retrieveRoomRankings**](docs/TikTokLiveRoomsApi.md#retrieveRoomRankings) | **GET** /tiktok/live/rooms/{room_id}/rankings | 
+*TikTokLiveRoomsApi* | [**sendRoomChat**](docs/TikTokLiveRoomsApi.md#sendRoomChat) | **POST** /tiktok/live/rooms/{room_id}/chat | 
 *TikTokOAuthApi* | [**exchangeToken**](docs/TikTokOAuthApi.md#exchangeToken) | **POST** /tiktok/oauth/token | 
 *TikTokOAuthApi* | [**getPublicClient**](docs/TikTokOAuthApi.md#getPublicClient) | **GET** /tiktok/oauth/clients/{client_id} | 
 *TikTokOAuthApi* | [**getUserInfo**](docs/TikTokOAuthApi.md#getUserInfo) | **GET** /tiktok/oauth/userinfo | 
@@ -221,15 +243,13 @@ Class | Method | HTTP request | Description
 *TikTokSigningApi* | [**decryptTikTokXDynosaur**](docs/TikTokSigningApi.md#decryptTikTokXDynosaur) | **POST** /tiktok/signing/decrypt/x-dynosaur | 
 *TikTokSigningApi* | [**decryptTikTokXGnarly**](docs/TikTokSigningApi.md#decryptTikTokXGnarly) | **POST** /tiktok/signing/decrypt/x-gnarly | 
 *TikTokSigningApi* | [**signTikTokUrl**](docs/TikTokSigningApi.md#signTikTokUrl) | **POST** /tiktok/signing/encrypt/sign_url | 
-*TikTokSoundsApi* | [**retrieveTikTokSound**](docs/TikTokSoundsApi.md#retrieveTikTokSound) | **GET** /tiktok/sounds/{sound_id} | 
-*TikTokSoundsApi* | [**retrieveTikTokSoundVideos**](docs/TikTokSoundsApi.md#retrieveTikTokSoundVideos) | **GET** /tiktok/sounds/{sound_id}/videos | 
-*TikTokTagsApi* | [**retrieveTikTokTagVideos**](docs/TikTokTagsApi.md#retrieveTikTokTagVideos) | **GET** /tiktok/tags/{hashtag}/videos | 
 *TikTokUsersApi* | [**retrieveTikTokPlaylistVideos**](docs/TikTokUsersApi.md#retrieveTikTokPlaylistVideos) | **GET** /tiktok/users/{unique_id}/profile/playlists/{playlist_id} | 
 *TikTokUsersApi* | [**retrieveTikTokUserBasic**](docs/TikTokUsersApi.md#retrieveTikTokUserBasic) | **GET** /tiktok/users/{unique_id}/profile/basic | 
 *TikTokUsersApi* | [**retrieveTikTokUserInfo**](docs/TikTokUsersApi.md#retrieveTikTokUserInfo) | **GET** /tiktok/users/{numeric_id}/profile/by_numeric_id | 
 *TikTokUsersApi* | [**retrieveTikTokUserPlaylists**](docs/TikTokUsersApi.md#retrieveTikTokUserPlaylists) | **GET** /tiktok/users/{unique_id}/profile/playlists | 
 *TikTokUsersApi* | [**retrieveTikTokUserProfile**](docs/TikTokUsersApi.md#retrieveTikTokUserProfile) | **GET** /tiktok/users/{unique_id}/profile | 
 *TikTokUsersApi* | [**retrieveTikTokUserProfileCrawled**](docs/TikTokUsersApi.md#retrieveTikTokUserProfileCrawled) | **GET** /tiktok/users/{unique_id}/profile/crawled | 
+*TikTokUsersApi* | [**retrieveTikTokUserRegion**](docs/TikTokUsersApi.md#retrieveTikTokUserRegion) | **GET** /tiktok/users/{unique_id}/profile/region | 
 *TikTokUsersApi* | [**retrieveTikTokUserReposts**](docs/TikTokUsersApi.md#retrieveTikTokUserReposts) | **GET** /tiktok/users/{unique_id}/profile/reposts | 
 *TikTokUsersApi* | [**retrieveTikTokUserStories**](docs/TikTokUsersApi.md#retrieveTikTokUserStories) | **GET** /tiktok/users/{unique_id}/profile/stories | 
 *TikTokUsersApi* | [**retrieveTikTokUserVideos**](docs/TikTokUsersApi.md#retrieveTikTokUserVideos) | **GET** /tiktok/users/{unique_id}/videos | 
@@ -241,12 +261,18 @@ Class | Method | HTTP request | Description
 *TikTokVideosApi* | [**retrieveTikTokVideoComments**](docs/TikTokVideosApi.md#retrieveTikTokVideoComments) | **GET** /tiktok/videos/{video_id}/comments | 
 *TikTokVideosApi* | [**retrieveTikTokVideoDetailed**](docs/TikTokVideosApi.md#retrieveTikTokVideoDetailed) | **GET** /tiktok/videos/{video_id} | 
 *TikTokVideosApi* | [**retrieveTikTokVideoThumbnail**](docs/TikTokVideosApi.md#retrieveTikTokVideoThumbnail) | **GET** /tiktok/videos/{video_id}/thumbnail | 
-*TikTokWebSocketApiApi* | [**getWebSockets**](docs/TikTokWebSocketApiApi.md#getWebSockets) | **GET** /webcast/websockets/{account_id} | 
-*TikTokWebSocketApiApi* | [**retrieveWebSocketState**](docs/TikTokWebSocketApiApi.md#retrieveWebSocketState) | **GET** /webcast/websockets/{account_id}/{websocket_id} | 
+*TikTokWebSocketApiApi* | [**getWebSockets**](docs/TikTokWebSocketApiApi.md#getWebSockets) | **GET** /tiktok/live/websockets/{account_id} | 
+*TikTokWebSocketApiApi* | [**retrieveWebSocketState**](docs/TikTokWebSocketApiApi.md#retrieveWebSocketState) | **GET** /tiktok/live/websockets/{account_id}/{websocket_id} | 
+*TwitchLiveApi* | [**retrieveTwitchRoomInfo**](docs/TwitchLiveApi.md#retrieveTwitchRoomInfo) | **GET** /twitch/live/users/{unique_id}/room_info | 
+*WhatnotLiveApi* | [**retrieveWhatnotRoomInfo**](docs/WhatnotLiveApi.md#retrieveWhatnotRoomInfo) | **GET** /whatnot/live/users/{unique_id}/room_info | 
+*YouTubeLiveApi* | [**retrieveYouTubeRoomInfo**](docs/YouTubeLiveApi.md#retrieveYouTubeRoomInfo) | **GET** /youtube/live/users/{unique_id}/room_info | 
 
 
 ## Documentation for Models
 
+ - [AccountCredential](docs/AccountCredential.md)
+ - [AccountCredentialJwt](docs/AccountCredentialJwt.md)
+ - [AccountCredentialType](docs/AccountCredentialType.md)
  - [AccountScopes](docs/AccountScopes.md)
  - [AccountWithPermissionsSafe](docs/AccountWithPermissionsSafe.md)
  - [AccountsTableRequestLimits](docs/AccountsTableRequestLimits.md)
@@ -268,6 +294,7 @@ Class | Method | HTTP request | Description
  - [CreateJWTResponse](docs/CreateJWTResponse.md)
  - [CreateKeyPayload](docs/CreateKeyPayload.md)
  - [CreateKeyResponse](docs/CreateKeyResponse.md)
+ - [CreatedApiKey](docs/CreatedApiKey.md)
  - [CreatorIdType](docs/CreatorIdType.md)
  - [DecryptEDataBody](docs/DecryptEDataBody.md)
  - [DecryptEDataResponse](docs/DecryptEDataResponse.md)
@@ -284,6 +311,12 @@ Class | Method | HTTP request | Description
  - [DeleteAlertResponse](docs/DeleteAlertResponse.md)
  - [DeleteAlertTargetResponse](docs/DeleteAlertTargetResponse.md)
  - [DeleteKeyResponse](docs/DeleteKeyResponse.md)
+ - [EbayLiveEventOptions](docs/EbayLiveEventOptions.md)
+ - [EbayPlaybackEndpoint](docs/EbayPlaybackEndpoint.md)
+ - [EbayRegion](docs/EbayRegion.md)
+ - [EbayRoomCategory](docs/EbayRoomCategory.md)
+ - [EbayRoomInfo](docs/EbayRoomInfo.md)
+ - [EbayUserProfile](docs/EbayUserProfile.md)
  - [ExchangeTokenRequest](docs/ExchangeTokenRequest.md)
  - [GetAvailableDates503Response](docs/GetAvailableDates503Response.md)
  - [GetPublicClientResponse](docs/GetPublicClientResponse.md)
@@ -308,6 +341,18 @@ Class | Method | HTTP request | Description
  - [JWTConfigurationMetadata](docs/JWTConfigurationMetadata.md)
  - [JWTConfigurationMetadataExtraValue](docs/JWTConfigurationMetadataExtraValue.md)
  - [JWTConfigurationWebSocketData](docs/JWTConfigurationWebSocketData.md)
+ - [KickRoomCategory](docs/KickRoomCategory.md)
+ - [KickRoomCategoryParent](docs/KickRoomCategoryParent.md)
+ - [KickRoomCoverUrl](docs/KickRoomCoverUrl.md)
+ - [KickRoomInfo](docs/KickRoomInfo.md)
+ - [KickRoomLeaderboard](docs/KickRoomLeaderboard.md)
+ - [KickRoomLeaderboardBoard](docs/KickRoomLeaderboardBoard.md)
+ - [KickRoomLeaderboardRank](docs/KickRoomLeaderboardRank.md)
+ - [KickRoomLeaderboardUser](docs/KickRoomLeaderboardUser.md)
+ - [KickStreamUrl](docs/KickStreamUrl.md)
+ - [KickSubscriberBadge](docs/KickSubscriberBadge.md)
+ - [KickUserProfile](docs/KickUserProfile.md)
+ - [KickUserSocials](docs/KickUserSocials.md)
  - [LeaderboardEarnings](docs/LeaderboardEarnings.md)
  - [LeaderboardEarningsPeriod](docs/LeaderboardEarningsPeriod.md)
  - [LeaderboardRegion](docs/LeaderboardRegion.md)
@@ -318,6 +363,8 @@ Class | Method | HTTP request | Description
  - [ListAlertTargetsResponse](docs/ListAlertTargetsResponse.md)
  - [ListAlertsResponse](docs/ListAlertsResponse.md)
  - [ListKeysResponse](docs/ListKeysResponse.md)
+ - [ListSpiralConnectionsResponse](docs/ListSpiralConnectionsResponse.md)
+ - [ListSpiralSubscriptionsResponse](docs/ListSpiralSubscriptionsResponse.md)
  - [LiveAnalyticsUserInteractionsAPIResponse](docs/LiveAnalyticsUserInteractionsAPIResponse.md)
  - [LiveAnalyticsVideoDetailAPIResponse](docs/LiveAnalyticsVideoDetailAPIResponse.md)
  - [LiveAnalyticsVideoListAPIResponse](docs/LiveAnalyticsVideoListAPIResponse.md)
@@ -352,10 +399,11 @@ Class | Method | HTTP request | Description
  - [RateLimitInfo](docs/RateLimitInfo.md)
  - [RateLimitType](docs/RateLimitType.md)
  - [RegionOverview](docs/RegionOverview.md)
+ - [ResolveTikTokShortLinkMetadataResponse](docs/ResolveTikTokShortLinkMetadataResponse.md)
  - [ResolveTikTokShortLinkResponse](docs/ResolveTikTokShortLinkResponse.md)
- - [RetrieveAccountResponse](docs/RetrieveAccountResponse.md)
  - [RetrieveAccountSelf429Response](docs/RetrieveAccountSelf429Response.md)
  - [RetrieveAccountSelf500Response](docs/RetrieveAccountSelf500Response.md)
+ - [RetrieveAccountSelfResponse](docs/RetrieveAccountSelfResponse.md)
  - [RetrieveAgentHostsResponse](docs/RetrieveAgentHostsResponse.md)
  - [RetrieveAlertResponse](docs/RetrieveAlertResponse.md)
  - [RetrieveAlertResponseCreator](docs/RetrieveAlertResponseCreator.md)
@@ -363,8 +411,21 @@ Class | Method | HTTP request | Description
  - [RetrieveBulkLiveCheckPayloadV1](docs/RetrieveBulkLiveCheckPayloadV1.md)
  - [RetrieveBulkLiveCheckRequest](docs/RetrieveBulkLiveCheckRequest.md)
  - [RetrieveBulkLiveCheckResponse](docs/RetrieveBulkLiveCheckResponse.md)
+ - [RetrieveEbayRoomInfoResponse](docs/RetrieveEbayRoomInfoResponse.md)
+ - [RetrieveEbayUserIdResponse](docs/RetrieveEbayUserIdResponse.md)
+ - [RetrieveEbayUserRoomInfoResponse](docs/RetrieveEbayUserRoomInfoResponse.md)
  - [RetrieveKeyResponse](docs/RetrieveKeyResponse.md)
+ - [RetrieveKickRoomCoverResponse](docs/RetrieveKickRoomCoverResponse.md)
+ - [RetrieveKickRoomInfoResponse](docs/RetrieveKickRoomInfoResponse.md)
+ - [RetrieveKickRoomLeaderboardResponse](docs/RetrieveKickRoomLeaderboardResponse.md)
+ - [RetrieveKickUserIdResponse](docs/RetrieveKickUserIdResponse.md)
+ - [RetrieveKickUserProfileResponse](docs/RetrieveKickUserProfileResponse.md)
+ - [RetrieveKickViewerCountResponse](docs/RetrieveKickViewerCountResponse.md)
  - [RetrieveRoomCoverResponse](docs/RetrieveRoomCoverResponse.md)
+ - [RetrieveShopeeFeedResponse](docs/RetrieveShopeeFeedResponse.md)
+ - [RetrieveShopeeRoomInfoResponse](docs/RetrieveShopeeRoomInfoResponse.md)
+ - [RetrieveShopeeUserIdResponse](docs/RetrieveShopeeUserIdResponse.md)
+ - [RetrieveSpiralConnectionResponse](docs/RetrieveSpiralConnectionResponse.md)
  - [RetrieveTikTokPlaylistVideosResponse](docs/RetrieveTikTokPlaylistVideosResponse.md)
  - [RetrieveTikTokSoundResponse](docs/RetrieveTikTokSoundResponse.md)
  - [RetrieveTikTokSoundVideosResponse](docs/RetrieveTikTokSoundVideosResponse.md)
@@ -374,6 +435,7 @@ Class | Method | HTTP request | Description
  - [RetrieveTikTokUserPlaylistsResponse](docs/RetrieveTikTokUserPlaylistsResponse.md)
  - [RetrieveTikTokUserProfileCrawledResponse](docs/RetrieveTikTokUserProfileCrawledResponse.md)
  - [RetrieveTikTokUserProfileResponse](docs/RetrieveTikTokUserProfileResponse.md)
+ - [RetrieveTikTokUserRegionResponse](docs/RetrieveTikTokUserRegionResponse.md)
  - [RetrieveTikTokUserRepostsResponse](docs/RetrieveTikTokUserRepostsResponse.md)
  - [RetrieveTikTokUserStoriesResponse](docs/RetrieveTikTokUserStoriesResponse.md)
  - [RetrieveTikTokUserVideosResponse](docs/RetrieveTikTokUserVideosResponse.md)
@@ -384,10 +446,13 @@ Class | Method | HTTP request | Description
  - [RetrieveTikTokVideoCommentsResponse](docs/RetrieveTikTokVideoCommentsResponse.md)
  - [RetrieveTikTokVideoDetailedResponse](docs/RetrieveTikTokVideoDetailedResponse.md)
  - [RetrieveTikTokVideoThumbnailResponse](docs/RetrieveTikTokVideoThumbnailResponse.md)
+ - [RetrieveTwitchRoomInfoResponse](docs/RetrieveTwitchRoomInfoResponse.md)
  - [RetrieveWebSocketRouteResponse](docs/RetrieveWebSocketRouteResponse.md)
  - [RetrieveWebSocketsRouteResponse](docs/RetrieveWebSocketsRouteResponse.md)
  - [RetrieveWebcastAnchorEventsResponse](docs/RetrieveWebcastAnchorEventsResponse.md)
  - [RetrieveWebcastEventResponse](docs/RetrieveWebcastEventResponse.md)
+ - [RetrieveWhatnotRoomInfoResponse](docs/RetrieveWhatnotRoomInfoResponse.md)
+ - [RetrieveYouTubeRoomInfoResponse](docs/RetrieveYouTubeRoomInfoResponse.md)
  - [RevokeRequestBody](docs/RevokeRequestBody.md)
  - [RoomAddSensitiveWordAPIResponse](docs/RoomAddSensitiveWordAPIResponse.md)
  - [RoomAdminUpdateAPIResponse](docs/RoomAdminUpdateAPIResponse.md)
@@ -418,10 +483,28 @@ Class | Method | HTTP request | Description
  - [SendRoomChatRequest](docs/SendRoomChatRequest.md)
  - [ShapesCaptchaResponse](docs/ShapesCaptchaResponse.md)
  - [ShapesResult](docs/ShapesResult.md)
+ - [ShopeeFeedItem](docs/ShopeeFeedItem.md)
+ - [ShopeeFeedOutput](docs/ShopeeFeedOutput.md)
+ - [ShopeeFeedUser](docs/ShopeeFeedUser.md)
+ - [ShopeeRegion](docs/ShopeeRegion.md)
+ - [ShopeeRoomInfo](docs/ShopeeRoomInfo.md)
+ - [ShopeeStreamUrl](docs/ShopeeStreamUrl.md)
+ - [ShopeeUserProfile](docs/ShopeeUserProfile.md)
  - [SignTikTokUrlBody](docs/SignTikTokUrlBody.md)
  - [SignTikTokUrlResponse](docs/SignTikTokUrlResponse.md)
  - [SignedJWTConfiguration](docs/SignedJWTConfiguration.md)
+ - [SignedJWTConfigurationApi](docs/SignedJWTConfigurationApi.md)
+ - [SignedJWTConfigurationCdn](docs/SignedJWTConfigurationCdn.md)
+ - [SignedJWTConfigurationMetadata](docs/SignedJWTConfigurationMetadata.md)
  - [SignedJWTConfigurationWebSocketData](docs/SignedJWTConfigurationWebSocketData.md)
+ - [SignedJWTConfigurationWebSockets](docs/SignedJWTConfigurationWebSockets.md)
+ - [SpiralConnection](docs/SpiralConnection.md)
+ - [SpiralConnectionWithRooms](docs/SpiralConnectionWithRooms.md)
+ - [SpiralPlatform](docs/SpiralPlatform.md)
+ - [SpiralQueryPage](docs/SpiralQueryPage.md)
+ - [SpiralRoom](docs/SpiralRoom.md)
+ - [SpiralSubscription](docs/SpiralSubscription.md)
+ - [SpiralTransport](docs/SpiralTransport.md)
  - [StableStreamQuality](docs/StableStreamQuality.md)
  - [StableStreamType](docs/StableStreamType.md)
  - [StableStreamUrl](docs/StableStreamUrl.md)
@@ -441,10 +524,13 @@ Class | Method | HTTP request | Description
  - [TikTokImageSet](docs/TikTokImageSet.md)
  - [TikTokOAuthUserInfo](docs/TikTokOAuthUserInfo.md)
  - [TikTokPlaylist](docs/TikTokPlaylist.md)
+ - [TikTokRegionGroup](docs/TikTokRegionGroup.md)
  - [TikTokSearchResult](docs/TikTokSearchResult.md)
  - [TikTokSearchResultType](docs/TikTokSearchResultType.md)
  - [TikTokSearchSuggestion](docs/TikTokSearchSuggestion.md)
  - [TikTokSearchUser](docs/TikTokSearchUser.md)
+ - [TikTokShareUser](docs/TikTokShareUser.md)
+ - [TikTokShortLinkDetail](docs/TikTokShortLinkDetail.md)
  - [TikTokSignLiveClient](docs/TikTokSignLiveClient.md)
  - [TikTokSound](docs/TikTokSound.md)
  - [TikTokSoundDetail](docs/TikTokSoundDetail.md)
@@ -470,6 +556,9 @@ Class | Method | HTTP request | Description
  - [TikTokVideoSubtitle](docs/TikTokVideoSubtitle.md)
  - [TokenErrorResponse](docs/TokenErrorResponse.md)
  - [TokenResponse](docs/TokenResponse.md)
+ - [TwitchRoomCategory](docs/TwitchRoomCategory.md)
+ - [TwitchRoomInfo](docs/TwitchRoomInfo.md)
+ - [TwitchUserProfile](docs/TwitchUserProfile.md)
  - [UpdateKeyPayload](docs/UpdateKeyPayload.md)
  - [UpdateKeyResponse](docs/UpdateKeyResponse.md)
  - [UserCatalogSearchMatch](docs/UserCatalogSearchMatch.md)
@@ -484,6 +573,14 @@ Class | Method | HTTP request | Description
  - [ValidateRefreshRequest](docs/ValidateRefreshRequest.md)
  - [ValidateRefreshResponse](docs/ValidateRefreshResponse.md)
  - [WebSocketState](docs/WebSocketState.md)
+ - [WebcastActivityAnchorRanksResponse](docs/WebcastActivityAnchorRanksResponse.md)
+ - [WebcastActivityBoard](docs/WebcastActivityBoard.md)
+ - [WebcastActivityInfoOutput](docs/WebcastActivityInfoOutput.md)
+ - [WebcastActivityPhase](docs/WebcastActivityPhase.md)
+ - [WebcastActivityRank](docs/WebcastActivityRank.md)
+ - [WebcastActivityRankComparison](docs/WebcastActivityRankComparison.md)
+ - [WebcastActivityRanksOutput](docs/WebcastActivityRanksOutput.md)
+ - [WebcastActivityResponse](docs/WebcastActivityResponse.md)
  - [WebcastEvent](docs/WebcastEvent.md)
  - [WebcastEventHost](docs/WebcastEventHost.md)
  - [WebcastEventImage](docs/WebcastEventImage.md)
@@ -580,6 +677,9 @@ Class | Method | HTTP request | Description
  - [WebcastLiveAnalyticsVideoListRouteOutput](docs/WebcastLiveAnalyticsVideoListRouteOutput.md)
  - [WebcastRegionRankingsOutput](docs/WebcastRegionRankingsOutput.md)
  - [WebcastRegionRankingsResponse](docs/WebcastRegionRankingsResponse.md)
+ - [WebcastRoomActivitiesOutput](docs/WebcastRoomActivitiesOutput.md)
+ - [WebcastRoomActivitiesResponse](docs/WebcastRoomActivitiesResponse.md)
+ - [WebcastRoomActivity](docs/WebcastRoomActivity.md)
  - [WebcastRoomAddSensitiveWordResponse](docs/WebcastRoomAddSensitiveWordResponse.md)
  - [WebcastRoomAddSensitiveWordRouteOutput](docs/WebcastRoomAddSensitiveWordRouteOutput.md)
  - [WebcastRoomAdminListResponse](docs/WebcastRoomAdminListResponse.md)
@@ -590,6 +690,7 @@ Class | Method | HTTP request | Description
  - [WebcastRoomAdminUpdateResponse](docs/WebcastRoomAdminUpdateResponse.md)
  - [WebcastRoomAdminUpdateResponseExtra](docs/WebcastRoomAdminUpdateResponseExtra.md)
  - [WebcastRoomAdminUpdateRouteOutput](docs/WebcastRoomAdminUpdateRouteOutput.md)
+ - [WebcastRoomBannerSlot](docs/WebcastRoomBannerSlot.md)
  - [WebcastRoomChatPayload](docs/WebcastRoomChatPayload.md)
  - [WebcastRoomChatPayloadV1](docs/WebcastRoomChatPayloadV1.md)
  - [WebcastRoomChatRouteResponse](docs/WebcastRoomChatRouteResponse.md)
@@ -645,11 +746,17 @@ Class | Method | HTTP request | Description
  - [WebcastUserEarningsOutputPeriod](docs/WebcastUserEarningsOutputPeriod.md)
  - [WebcastUserEarningsResponse](docs/WebcastUserEarningsResponse.md)
  - [WebcastUserIdResponse](docs/WebcastUserIdResponse.md)
+ - [WhatnotCategory](docs/WhatnotCategory.md)
+ - [WhatnotRoomInfo](docs/WhatnotRoomInfo.md)
+ - [WhatnotSellerRating](docs/WhatnotSellerRating.md)
+ - [WhatnotTag](docs/WhatnotTag.md)
+ - [WhatnotUserProfile](docs/WhatnotUserProfile.md)
  - [WhirlCaptchaResponse](docs/WhirlCaptchaResponse.md)
  - [WhirlResult](docs/WhirlResult.md)
  - [XDynosaurHeader](docs/XDynosaurHeader.md)
  - [XDynosaurScriptVersion](docs/XDynosaurScriptVersion.md)
  - [XGnarlyScriptVersion](docs/XGnarlyScriptVersion.md)
+ - [YouTubeRoomInfo](docs/YouTubeRoomInfo.md)
 
 
 <a id="documentation-for-authorization"></a>

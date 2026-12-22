@@ -14,7 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
-import com.eulerstream.model.ApiKey;
+import com.eulerstream.model.CreatedApiKey;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -49,7 +49,7 @@ import com.eulerstream.JSON;
 /**
  * CreateKeyResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class CreateKeyResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -64,7 +64,7 @@ public class CreateKeyResponse {
   public static final String SERIALIZED_NAME_KEY = "key";
   @SerializedName(SERIALIZED_NAME_KEY)
   @javax.annotation.Nullable
-  private ApiKey key;
+  private CreatedApiKey key;
 
   public CreateKeyResponse() {
   }
@@ -107,7 +107,7 @@ public class CreateKeyResponse {
   }
 
 
-  public CreateKeyResponse key(@javax.annotation.Nullable ApiKey key) {
+  public CreateKeyResponse key(@javax.annotation.Nullable CreatedApiKey key) {
     this.key = key;
     return this;
   }
@@ -117,11 +117,11 @@ public class CreateKeyResponse {
    * @return key
    */
   @javax.annotation.Nullable
-  public ApiKey getKey() {
+  public CreatedApiKey getKey() {
     return key;
   }
 
-  public void setKey(@javax.annotation.Nullable ApiKey key) {
+  public void setKey(@javax.annotation.Nullable CreatedApiKey key) {
     this.key = key;
   }
 
@@ -210,7 +210,7 @@ public class CreateKeyResponse {
       }
       // validate the optional field `key`
       if (jsonObj.get("key") != null && !jsonObj.get("key").isJsonNull()) {
-        ApiKey.validateJsonElement(jsonObj.get("key"));
+        CreatedApiKey.validateJsonElement(jsonObj.get("key"));
       }
   }
 

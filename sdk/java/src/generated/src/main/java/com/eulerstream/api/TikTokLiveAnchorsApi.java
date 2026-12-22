@@ -127,7 +127,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{numeric_id}/moderation/moderators"
+        String localVarPath = "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -301,7 +301,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/connect"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/connect"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -495,7 +495,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{numeric_id}/moderation/moderators"
+        String localVarPath = "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -666,7 +666,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/me/rooms/{room_id}/interactions"
+        String localVarPath = "/tiktok/live/anchors/me/rooms/{room_id}/interactions"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -844,7 +844,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/me/rooms/{room_id}/details"
+        String localVarPath = "/tiktok/live/anchors/me/rooms/{room_id}/details"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1011,7 +1011,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/me/rooms";
+        String localVarPath = "/tiktok/live/anchors/me/rooms";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1181,7 +1181,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/room_cover"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/room_cover"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1336,7 +1336,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{creator_id}/room_id"
+        String localVarPath = "/tiktok/live/anchors/{creator_id}/room_id"
             .replace("{" + "creator_id" + "}", localVarApiClient.escapeString(creatorId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1484,7 +1484,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{creator_id}/room_info"
+        String localVarPath = "/tiktok/live/anchors/{creator_id}/room_info"
             .replace("{" + "creator_id" + "}", localVarApiClient.escapeString(creatorId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1639,7 +1639,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/room_info/crawled"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/room_info/crawled"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1789,7 +1789,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{numeric_id}/moderation/moderators"
+        String localVarPath = "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1956,7 +1956,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/gift_gallery"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/gift_gallery"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -2132,7 +2132,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/earnings"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/earnings"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -2316,7 +2316,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/user_id"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/user_id"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();

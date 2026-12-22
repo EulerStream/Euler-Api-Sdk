@@ -1,11 +1,19 @@
-"""Guard the READMEs of the split TypeScript and Python SDKs.
+"""Guard the READMEs of the SDKs.
 
-Each language publishes two packages, one with only TikTok LIVE and one with
-everything: tiktok-live-api-sdk and tiktok-api-sdk on npm, TikTokLiveApiSdk and
-TikTokApiSdk on PyPI. Their READMEs are what the registries show,
-so each must name its own package, show its own client, avoid the deprecated
-names in examples, and, for the LIVE package, never show a call that the
-package no longer contains.
+TypeScript and Python each publish three packages:
+
+                      npm                         PyPI
+  everything          @eulerstream/euler-api-sdk  EulerApiSdk
+  TikTok, no LIVE     tiktok-api-sdk              TikTokApiSdk
+  TikTok LIVE only    tiktok-live-api-sdk         TikTokLiveApiSdk
+
+Their READMEs are what the registries show, so each must name its own package,
+show its own client, avoid the deprecated names in examples, point to the other
+packages, and never show a call that the package does not contain.
+
+Go publishes two modules, the full SDK (sdk/go/euler) and TikTok LIVE only
+(sdk/go). C# and Java publish the full SDK alone. Every full SDK's README has a
+subsection for each platform.
 
 The Python READMEs are Jinja templates rendered by the generator; the two
 placeholders they use are filled in from the package's sdk.json before
@@ -17,14 +25,23 @@ Run with: python3 -m unittest discover -s .github/scripts -p 'test_readmes.py' -
 import json
 import os
 import re
+import sys
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 
+sys.path.insert(0, HERE)
+
+import filter_spec  # noqa: E402
+
 UNOFFICIAL = (
     "Unofficial: this project is not affiliated with, endorsed by, or connected to "
     "TikTok or ByteDance."
+)
+UNOFFICIAL_ALL_PLATFORMS = (
+    "Unofficial: this project is not affiliated with, endorsed by, or connected to "
+    "TikTok, ByteDance, Kick, Twitch, YouTube, Shopee, eBay or Whatnot."
 )
 
 # Calls and client groups that exist only in the full package, plus the gift
@@ -43,26 +60,47 @@ NOT_IN_LIVE = [
     "list_webcast_gifts",
 ]
 
-DEPRECATED_IN_CODE = ["EulerStreamApiClient", "import EulerApiSdk", "from EulerApiSdk"]
+DEPRECATED_IN_CODE = ["EulerStreamApiClient"]
 
 READMES = {
+    "typescript-euler": {
+        "path": "sdk/typescript/euler/README.md",
+        "typescript_sdk_json": "sdk/typescript/euler/sdk.json",
+        "live": False,
+        "heading": "# Euler Stream API SDK for Node.js & TypeScript",
+        "install": "npm install @eulerstream/euler-api-sdk",
+        "client": "EulerApiSdk",
+        "other_packages": ["npmjs.com/package/tiktok-api-sdk", "npmjs.com/package/tiktok-live-api-sdk"],
+        "unofficial": UNOFFICIAL_ALL_PLATFORMS,
+    },
     "typescript-live": {
         "path": "sdk/typescript/live/README.md",
+        "typescript_sdk_json": "sdk/typescript/live/sdk.json",
         "live": True,
         "heading": "# TikTok LIVE API SDK for Node.js & TypeScript",
         "install": "npm install tiktok-live-api-sdk",
         "client": "TikTokLiveApiSdk",
-        "other_package": "tiktok-api-sdk",
-        "migration_heading": "## Migrating from 0.x",
+        "other_packages": ["npmjs.com/package/@eulerstream/euler-api-sdk", "npmjs.com/package/tiktok-api-sdk"],
+        "migration_heading": "## Migrating from 0.8 or earlier",
     },
     "typescript-api": {
         "path": "sdk/typescript/api/README.md",
+        "typescript_sdk_json": "sdk/typescript/api/sdk.json",
         "live": False,
         "heading": "# TikTok API SDK for Node.js & TypeScript",
         "install": "npm install tiktok-api-sdk",
         "client": "TikTokApiSdk",
-        "other_package": "tiktok-live-api-sdk",
-        "migration_heading": "## Migrating",
+        "other_packages": ["npmjs.com/package/@eulerstream/euler-api-sdk", "npmjs.com/package/tiktok-live-api-sdk"],
+    },
+    "python-euler": {
+        "path": "sdk/python/euler/templates/README.md.jinja",
+        "sdk_json": "sdk/python/euler/sdk.json",
+        "live": False,
+        "heading": "# Euler Stream API SDK for Python",
+        "install": "pip install EulerApiSdk",
+        "client": "EulerApiSdk",
+        "other_packages": ["pypi.org/project/TikTokApiSdk/", "pypi.org/project/TikTokLiveApiSdk/"],
+        "unofficial": UNOFFICIAL_ALL_PLATFORMS,
     },
     "python-live": {
         "path": "sdk/python/live/templates/README.md.jinja",
@@ -71,8 +109,7 @@ READMES = {
         "heading": "# TikTok LIVE API SDK for Python",
         "install": "pip install TikTokLiveApiSdk",
         "client": "TikTokLiveApiSdk",
-        "other_package": "TikTokApiSdk",
-        "migration_heading": "## Migrating from EulerApiSdk",
+        "other_packages": ["pypi.org/project/EulerApiSdk/", "pypi.org/project/TikTokApiSdk/"],
     },
     "python-api": {
         "path": "sdk/python/api/templates/README.md.jinja",
@@ -81,8 +118,7 @@ READMES = {
         "heading": "# TikTok API SDK for Python",
         "install": "pip install TikTokApiSdk",
         "client": "TikTokApiSdk",
-        "other_package": "TikTokLiveApiSdk",
-        "migration_heading": "## Migrating",
+        "other_packages": ["pypi.org/project/EulerApiSdk/", "pypi.org/project/TikTokLiveApiSdk/"],
     },
 }
 
@@ -91,7 +127,6 @@ CROSS_LINKING = [
     "README.md",
     "sdk/csharp/README.md",
     "sdk/java/README.md",
-    "sdk/go/README.md",
 ]
 
 
@@ -126,7 +161,9 @@ class ReadmeTests(unittest.TestCase):
         self.check_each(lambda spec, text: self.assertNotIn("{{", text))
 
     def test_unofficial_line(self):
-        self.check_each(lambda spec, text: self.assertIn(UNOFFICIAL, text))
+        self.check_each(
+            lambda spec, text: self.assertIn(spec.get("unofficial", UNOFFICIAL), text)
+        )
 
     def test_first_heading(self):
         def check(spec, text):
@@ -158,13 +195,285 @@ class ReadmeTests(unittest.TestCase):
 
         self.check_each(check)
 
-    def test_mentions_the_other_package(self):
-        self.check_each(lambda spec, text: self.assertIn(spec["other_package"], text))
+    def test_points_to_the_other_packages(self):
+        def check(spec, text):
+            for other in spec["other_packages"]:
+                self.assertIn(other, text)
+
+        self.check_each(check)
 
     def test_migration_section(self):
-        self.check_each(
-            lambda spec, text: self.assertIn(spec["migration_heading"], text.splitlines())
-        )
+        def check(spec, text):
+            if "migration_heading" in spec:
+                self.assertIn(spec["migration_heading"], text.splitlines())
+
+        self.check_each(check)
+
+
+def snippet_groups(config_path):
+    """{tag: name} from the apiClassMap of a docs snippet config."""
+    section = re.search(r"^apiClassMap:\n((?:  .+\n)+)", read(config_path), flags=re.MULTILINE).group(1)
+    return {
+        tag.strip().strip('"'): name.strip()
+        for tag, name in (line.rsplit(":", 1) for line in section.splitlines())
+    }
+
+
+def python_name(name):
+    """A tag or operationId as openapi-python-client spells it: split at capitals."""
+    words = re.findall(r"[A-Z]+(?=[A-Z][a-z]|\b|\d)|[A-Z]?[a-z]+|\d+", name)
+    return "_".join(word.lower() for word in words)
+
+
+def python_surface(rules=None):
+    """{api module: {function, ...}} of a Python package, from the committed spec."""
+    respelled = json.loads(read("sdk/python/common/tag_names.json"))
+    surface = {}
+    for item in json.loads(read("spec/openapi.json"))["paths"].values():
+        for operation in item.values():
+            if not isinstance(operation, dict) or not operation.get("tags"):
+                continue
+            tag = operation["tags"][0]
+            if rules is None or filter_spec.matches(tag, rules):
+                module = python_name(respelled.get(tag, tag))
+                surface.setdefault(module, set()).add(python_name(operation["operationId"]))
+    return surface
+
+
+def typescript_surface(rules=None):
+    """{client property: {method, ...}} of a TypeScript package, from the committed spec.
+
+    Worked out the way the generator and render-template.ts do it, so it needs
+    no generated code. `rules` are the package's entry in spec/packages.json.
+    """
+    overrides = json.loads(read("sdk/typescript/common/overrides.json"))
+    spec = json.loads(read("spec/openapi.json"))
+    surface = {}
+    for item in spec["paths"].values():
+        for operation in item.values():
+            if not isinstance(operation, dict) or not operation.get("tags"):
+                continue
+            tag = operation["tags"][0]
+            if rules is not None and not filter_spec.matches(tag, rules):
+                continue
+            name = "".join(word[0].upper() + word[1:] for word in tag.split())
+            plain = name.replace("LIVE", "Live")
+            prop = overrides.get(f"{name}Api", plain[0].lower() + plain[1:])
+            method = operation["operationId"]
+            surface.setdefault(prop, set()).add(method[0].lower() + method[1:])
+    return surface
+
+
+class TypeScriptSurfaceTests(unittest.TestCase):
+    """What the TypeScript READMEs and docs snippets call must exist."""
+
+    def test_readmes_name_only_what_their_package_has(self):
+        packages = json.loads(read("spec/packages.json"))
+        for name, spec in READMES.items():
+            if "typescript_sdk_json" not in spec:
+                continue
+            package = json.loads(read(spec["typescript_sdk_json"])).get("specPackage")
+            surface = typescript_surface(packages[package] if package else None)
+            text = load(spec)
+            with self.subTest(readme=name):
+                for prop in re.findall(r"\bclient\.(\w+)", text):
+                    self.assertIn(prop, surface)
+                for prop, method in re.findall(r"\bclient\.(\w+)\.(\w+)\(", text):
+                    self.assertIn(method, surface[prop])
+                # Table rows: | ... | `client.x` | `methodA`, `methodB` |
+                for line in text.splitlines():
+                    props = re.findall(r"`client\.(\w+)`", line)
+                    methods = set().union(*(surface[prop] for prop in props))
+                    for method in re.findall(r"`([a-z]+[A-Z]\w+)`", line) if props else []:
+                        self.assertIn(method, methods, line)
+
+    def test_full_readme_names_every_group(self):
+        text = load(READMES["typescript-euler"])
+        for prop in typescript_surface():
+            with self.subTest(group=prop):
+                self.assertIn(f"`client.{prop}`", text)
+
+    def test_docs_snippets_use_the_real_property_names(self):
+        mapped = snippet_groups("sdk-examples/configs/typescript.config.yml")
+        surface = typescript_surface()
+        spec = json.loads(read("spec/openapi.json"))
+        for item in spec["paths"].values():
+            for operation in item.values():
+                if not isinstance(operation, dict):
+                    continue
+                tag, method = operation["tags"][0], operation["operationId"]
+                with self.subTest(operation=method, tag=tag):
+                    self.assertIn(tag, mapped)
+                    self.assertIn(method[0].lower() + method[1:], surface[mapped[tag]])
+
+
+class PythonSurfaceTests(unittest.TestCase):
+    """What the Python READMEs and docs snippets import must exist."""
+
+    def surface_of(self, spec):
+        packages = json.loads(read("spec/packages.json"))
+        package = json.loads(read(spec["sdk_json"])).get("specPackage")
+        return python_surface(packages[package] if package else None)
+
+    def test_derived_names_match_the_generated_code(self):
+        # python_name() copies the generator's rule; this catches a drift.
+        manifest = json.loads(read("sdk/python/euler/test/sdk_manifest.json"))
+        self.assertEqual(sorted(python_surface()), sorted(manifest["api_modules"]))
+
+    def test_readmes_name_only_what_their_package_has(self):
+        for name, spec in READMES.items():
+            if "sdk_json" not in spec:
+                continue
+            surface = self.surface_of(spec)
+            text = load(spec)
+            with self.subTest(readme=name):
+                for module in re.findall(r"`api\.(\w+)`", text):
+                    self.assertIn(module, surface)
+                for package, module, functions in re.findall(r"from (\w+)\.api\.(\w+) import (.+)", text):
+                    self.assertEqual(package, spec["client"])
+                    self.assertIn(module, surface)
+                    for function in functions.split(","):
+                        self.assertIn(function.strip(), surface[module])
+                # Table rows: | ... | `api.x` | `function_a`, `function_b` |
+                for line in text.splitlines():
+                    modules = re.findall(r"`api\.(\w+)`", line)
+                    functions = set().union(*(surface[module] for module in modules))
+                    for function in re.findall(r"`([a-z]+(?:_[a-z]+)+)`", line) if modules else []:
+                        self.assertIn(function, functions, line)
+
+    def test_full_readme_names_every_group(self):
+        text = load(READMES["python-euler"])
+        for module in python_surface():
+            with self.subTest(group=module):
+                self.assertIn(f"`api.{module}`", text)
+
+    def test_docs_snippets_use_the_real_module_names(self):
+        mapped = snippet_groups("sdk-examples/configs/python.config.yml")
+        surface = python_surface()
+        for item in json.loads(read("spec/openapi.json"))["paths"].values():
+            for operation in item.values():
+                if not isinstance(operation, dict):
+                    continue
+                tag, function = operation["tags"][0], python_name(operation["operationId"])
+                with self.subTest(operation=function, tag=tag):
+                    self.assertIn(tag, mapped)
+                    self.assertIn(function, surface[mapped[tag]])
+
+
+def wrapper_surface(language, rules=None):
+    """{client member: {method, ...}} of the C#, Java or Go client, from the committed spec."""
+    overrides = json.loads(read(f"sdk/{'go/common' if language == 'go' else language}/overrides.json"))
+    surface = {}
+    for item in json.loads(read("spec/openapi.json"))["paths"].values():
+        for operation in item.values():
+            if not isinstance(operation, dict) or not operation.get("tags"):
+                continue
+            tag, method = operation["tags"][0], operation["operationId"]
+            if rules is not None and not filter_spec.matches(tag, rules):
+                continue
+            name = "".join(word[0].upper() + word[1:] for word in tag.split())
+            plain = name.replace("LIVE", "Live")
+            if language == "java":
+                plain = plain.replace("API", "Api")
+                member = overrides.get(f"{plain}Api", plain[0].lower() + plain[1:])
+                method = method[0].lower() + method[1:]
+            elif language == "csharp":
+                member = overrides.get(f"{name}Api", plain)
+                method = f"{method}Async"
+            else:
+                member = overrides.get(f"{name}API", plain)
+            surface.setdefault(member, set()).add(method)
+    return surface
+
+
+WRAPPER_READMES = {
+    "csharp": {"path": "sdk/csharp/README.md", "language": "csharp"},
+    "java": {"path": "sdk/java/README.md", "language": "java"},
+    "go-euler": {"path": "sdk/go/euler/README.md", "language": "go"},
+    "go-live": {"path": "sdk/go/README.md", "language": "go", "package": "live"},
+}
+
+# Members of the client wrappers that are not API groups.
+NOT_GROUPS = {"Raw", "getApiClient"}
+
+
+class WrapperSurfaceTests(unittest.TestCase):
+    """What the C#, Java and Go READMEs and docs snippets call must exist."""
+
+    def test_readmes_name_only_what_their_package_has(self):
+        packages = json.loads(read("spec/packages.json"))
+        for name, spec in WRAPPER_READMES.items():
+            surface = wrapper_surface(spec["language"], packages[spec["package"]] if "package" in spec else None)
+            text = read(spec["path"])
+            with self.subTest(readme=name):
+                for member in re.findall(r"\bclient\.(\w+)", text):
+                    if member not in NOT_GROUPS:
+                        self.assertIn(member, surface)
+                for member, method in re.findall(r"\bclient\.(\w+)(?:\(\))?\.(\w+)\(", text):
+                    self.assertIn(method, surface[member])
+
+    def test_method_tables_name_real_methods(self):
+        for name, spec in WRAPPER_READMES.items():
+            methods = set().union(*wrapper_surface(spec["language"]).values())
+            with self.subTest(readme=name):
+                for method in re.findall(r"^\| `([Rr]etrieve\w+)` \|", read(spec["path"]), flags=re.MULTILINE):
+                    self.assertIn(method, methods)
+
+    def test_full_readmes_name_every_group(self):
+        for name, spec in WRAPPER_READMES.items():
+            if "package" in spec:
+                continue
+            text = read(spec["path"])
+            for member in wrapper_surface(spec["language"]):
+                with self.subTest(readme=name, group=member):
+                    self.assertRegex(text, rf"`client\.{member}(\(\))?`")
+
+    def test_docs_snippets_use_the_real_names(self):
+        for language in ("csharp", "java", "go"):
+            mapped = snippet_groups(f"sdk-examples/configs/{language}.config.yml")
+            surface = wrapper_surface(language)
+            tags = {
+                operation["tags"][0]
+                for item in json.loads(read("spec/openapi.json"))["paths"].values()
+                for operation in item.values()
+                if isinstance(operation, dict)
+            }
+            with self.subTest(language=language):
+                self.assertEqual(set(mapped), tags)
+                self.assertEqual(set(mapped.values()), set(surface))
+
+
+class PlatformSectionTests(unittest.TestCase):
+    """Every full SDK covers every platform, each in a subsection of its own."""
+
+    FULL_READMES = [
+        "sdk/typescript/euler/README.md",
+        "sdk/python/euler/templates/README.md.jinja",
+        "sdk/csharp/README.md",
+        "sdk/java/README.md",
+        "sdk/go/euler/README.md",
+    ]
+
+    def test_a_subsection_per_platform(self):
+        tags = {
+            operation["tags"][0]
+            for item in json.loads(read("spec/openapi.json"))["paths"].values()
+            for operation in item.values()
+            if isinstance(operation, dict)
+        }
+        # "Kick LIVE" and so on: a platform added to the spec needs a subsection.
+        platforms = {tag for tag in tags if tag.endswith(" LIVE")}
+        self.assertIn("Kick LIVE", platforms)
+        for path in self.FULL_READMES:
+            lines = read(path).splitlines()
+            for platform in sorted(platforms) + ["TikTok"]:
+                with self.subTest(readme=path, platform=platform):
+                    self.assertIn(f"### {platform} API", lines)
+
+    def test_unofficial_line_names_every_platform(self):
+        for path in self.FULL_READMES:
+            with self.subTest(readme=path):
+                self.assertIn(UNOFFICIAL_ALL_PLATFORMS, read(path))
 
 
 class OAuthGroupNameTests(unittest.TestCase):
@@ -206,20 +515,15 @@ class OAuthGroupNameTests(unittest.TestCase):
 
 
 class CrossLinkTests(unittest.TestCase):
-    def test_no_links_to_the_retired_python_package(self):
-        for path in CROSS_LINKING:
-            with self.subTest(readme=path):
-                text = read(path)
-                self.assertNotIn("pypi.org/project/EulerApiSdk", text)
-                self.assertNotIn("pip install EulerApiSdk", text)
-
-    def test_both_packages_are_listed(self):
+    def test_every_package_is_listed(self):
         for path in CROSS_LINKING:
             with self.subTest(readme=path):
                 text = read(path)
                 for url in (
+                    "npmjs.com/package/@eulerstream/euler-api-sdk",
                     "npmjs.com/package/tiktok-api-sdk",
                     "npmjs.com/package/tiktok-live-api-sdk",
+                    "pypi.org/project/EulerApiSdk",
                     "pypi.org/project/TikTokApiSdk",
                     "pypi.org/project/TikTokLiveApiSdk",
                 ):

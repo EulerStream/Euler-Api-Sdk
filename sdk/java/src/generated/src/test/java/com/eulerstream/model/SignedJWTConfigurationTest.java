@@ -13,10 +13,10 @@
 
 package com.eulerstream.model;
 
-import com.eulerstream.model.AccountsTableRequestLimits;
-import com.eulerstream.model.JWTConfigurationMetadataExtraValue;
-import com.eulerstream.model.PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean;
-import com.eulerstream.model.SignedJWTConfigurationWebSocketData;
+import com.eulerstream.model.SignedJWTConfigurationApi;
+import com.eulerstream.model.SignedJWTConfigurationCdn;
+import com.eulerstream.model.SignedJWTConfigurationMetadata;
+import com.eulerstream.model.SignedJWTConfigurationWebSockets;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -24,8 +24,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -44,75 +42,27 @@ public class SignedJWTConfigurationTest {
     }
 
     /**
-     * Test the property 'id'
+     * Test the property 'metadata'
      */
     @Test
-    public void idTest() {
-        // TODO: test id
+    public void metadataTest() {
+        // TODO: test metadata
     }
 
     /**
-     * Test the property 'expiresAt'
+     * Test the property 'api'
      */
     @Test
-    public void expiresAtTest() {
-        // TODO: test expiresAt
+    public void apiTest() {
+        // TODO: test api
     }
 
     /**
-     * Test the property 'ttl'
+     * Test the property 'websockets'
      */
     @Test
-    public void ttlTest() {
-        // TODO: test ttl
-    }
-
-    /**
-     * Test the property 'accountId'
-     */
-    @Test
-    public void accountIdTest() {
-        // TODO: test accountId
-    }
-
-    /**
-     * Test the property 'apiKeyId'
-     */
-    @Test
-    public void apiKeyIdTest() {
-        // TODO: test apiKeyId
-    }
-
-    /**
-     * Test the property 'name'
-     */
-    @Test
-    public void nameTest() {
-        // TODO: test name
-    }
-
-    /**
-     * Test the property 'extra'
-     */
-    @Test
-    public void extraTest() {
-        // TODO: test extra
-    }
-
-    /**
-     * Test the property 'limits'
-     */
-    @Test
-    public void limitsTest() {
-        // TODO: test limits
-    }
-
-    /**
-     * Test the property 'webSocketData'
-     */
-    @Test
-    public void webSocketDataTest() {
-        // TODO: test webSocketData
+    public void websocketsTest() {
+        // TODO: test websockets
     }
 
     /**

@@ -3,8 +3,12 @@ package com.eulerstream;
 import com.eulerstream.api.AccountsApi;
 import com.eulerstream.api.AnalyticsApi;
 import com.eulerstream.api.AuthenticationApi;
+import com.eulerstream.api.EBayLiveApi;
+import com.eulerstream.api.KickLiveApi;
+import com.eulerstream.api.ShopeeLiveApi;
+import com.eulerstream.api.SpiralApi;
+import com.eulerstream.api.TikTokApi;
 import com.eulerstream.api.TikTokCaptchasApi;
-import com.eulerstream.api.TikTokLinksApi;
 import com.eulerstream.api.TikTokLiveAgenciesApi;
 import com.eulerstream.api.TikTokLiveAlertTargetsApi;
 import com.eulerstream.api.TikTokLiveAlertsApi;
@@ -18,11 +22,12 @@ import com.eulerstream.api.TikTokLiveRoomsApi;
 import com.eulerstream.api.TikTokOAuthApi;
 import com.eulerstream.api.TikTokSearchApi;
 import com.eulerstream.api.TikTokSigningApi;
-import com.eulerstream.api.TikTokSoundsApi;
-import com.eulerstream.api.TikTokTagsApi;
 import com.eulerstream.api.TikTokUsersApi;
 import com.eulerstream.api.TikTokVideosApi;
 import com.eulerstream.api.TikTokWebSocketApiApi;
+import com.eulerstream.api.TwitchLiveApi;
+import com.eulerstream.api.WhatnotLiveApi;
+import com.eulerstream.api.YouTubeLiveApi;
 
 /**
  * EulerStream API Client
@@ -36,7 +41,8 @@ import com.eulerstream.api.TikTokWebSocketApiApi;
  *     .build();
  *
  * // Use the client
- * client.webcast().signWebcastUrl(...);
+ * client.tikTokUsers().retrieveTikTokUserBasic("tv_asahi_news", null);
+ * client.kickLive().retrieveKickRoomInfo("xqc");
  * }</pre>
  */
 public class EulerStreamApiClient {
@@ -46,8 +52,12 @@ public class EulerStreamApiClient {
     private final AccountsApi accounts;
     private final AnalyticsApi analytics;
     private final AuthenticationApi authentication;
+    private final EBayLiveApi eBayLive;
+    private final KickLiveApi kickLive;
+    private final ShopeeLiveApi shopeeLive;
+    private final SpiralApi spiral;
+    private final TikTokApi tikTok;
     private final TikTokCaptchasApi captchas;
-    private final TikTokLinksApi tikTokLinks;
     private final TikTokLiveAgenciesApi tikTokLiveAgencies;
     private final TikTokLiveAlertTargetsApi alertTargets;
     private final TikTokLiveAlertsApi alerts;
@@ -61,11 +71,12 @@ public class EulerStreamApiClient {
     private final TikTokOAuthApi tikTokOAuth;
     private final TikTokSearchApi tikTokSearch;
     private final TikTokSigningApi tikTokSigning;
-    private final TikTokSoundsApi tikTokSounds;
-    private final TikTokTagsApi tikTokTags;
     private final TikTokUsersApi tikTokUsers;
     private final TikTokVideosApi tikTokVideos;
     private final TikTokWebSocketApiApi tikTokWebSocketApi;
+    private final TwitchLiveApi twitchLive;
+    private final WhatnotLiveApi whatnotLive;
+    private final YouTubeLiveApi youTubeLive;
 
     private EulerStreamApiClient(ApiClient apiClient) {
         this.apiClient = apiClient;
@@ -74,8 +85,12 @@ public class EulerStreamApiClient {
         this.accounts = new AccountsApi(apiClient);
         this.analytics = new AnalyticsApi(apiClient);
         this.authentication = new AuthenticationApi(apiClient);
+        this.eBayLive = new EBayLiveApi(apiClient);
+        this.kickLive = new KickLiveApi(apiClient);
+        this.shopeeLive = new ShopeeLiveApi(apiClient);
+        this.spiral = new SpiralApi(apiClient);
+        this.tikTok = new TikTokApi(apiClient);
         this.captchas = new TikTokCaptchasApi(apiClient);
-        this.tikTokLinks = new TikTokLinksApi(apiClient);
         this.tikTokLiveAgencies = new TikTokLiveAgenciesApi(apiClient);
         this.alertTargets = new TikTokLiveAlertTargetsApi(apiClient);
         this.alerts = new TikTokLiveAlertsApi(apiClient);
@@ -89,11 +104,12 @@ public class EulerStreamApiClient {
         this.tikTokOAuth = new TikTokOAuthApi(apiClient);
         this.tikTokSearch = new TikTokSearchApi(apiClient);
         this.tikTokSigning = new TikTokSigningApi(apiClient);
-        this.tikTokSounds = new TikTokSoundsApi(apiClient);
-        this.tikTokTags = new TikTokTagsApi(apiClient);
         this.tikTokUsers = new TikTokUsersApi(apiClient);
         this.tikTokVideos = new TikTokVideosApi(apiClient);
         this.tikTokWebSocketApi = new TikTokWebSocketApiApi(apiClient);
+        this.twitchLive = new TwitchLiveApi(apiClient);
+        this.whatnotLive = new WhatnotLiveApi(apiClient);
+        this.youTubeLive = new YouTubeLiveApi(apiClient);
     }
 
     /**
@@ -133,21 +149,57 @@ public class EulerStreamApiClient {
     }
 
     /**
+     * Get the EBayLiveApi instance.
+     *
+     * @return the EBayLiveApi
+     */
+    public EBayLiveApi eBayLive() {
+        return eBayLive;
+    }
+
+    /**
+     * Get the KickLiveApi instance.
+     *
+     * @return the KickLiveApi
+     */
+    public KickLiveApi kickLive() {
+        return kickLive;
+    }
+
+    /**
+     * Get the ShopeeLiveApi instance.
+     *
+     * @return the ShopeeLiveApi
+     */
+    public ShopeeLiveApi shopeeLive() {
+        return shopeeLive;
+    }
+
+    /**
+     * Get the SpiralApi instance.
+     *
+     * @return the SpiralApi
+     */
+    public SpiralApi spiral() {
+        return spiral;
+    }
+
+    /**
+     * Get the TikTokApi instance.
+     *
+     * @return the TikTokApi
+     */
+    public TikTokApi tikTok() {
+        return tikTok;
+    }
+
+    /**
      * Get the TikTokCaptchasApi instance.
      *
      * @return the TikTokCaptchasApi
      */
     public TikTokCaptchasApi captchas() {
         return captchas;
-    }
-
-    /**
-     * Get the TikTokLinksApi instance.
-     *
-     * @return the TikTokLinksApi
-     */
-    public TikTokLinksApi tikTokLinks() {
-        return tikTokLinks;
     }
 
     /**
@@ -268,24 +320,6 @@ public class EulerStreamApiClient {
     }
 
     /**
-     * Get the TikTokSoundsApi instance.
-     *
-     * @return the TikTokSoundsApi
-     */
-    public TikTokSoundsApi tikTokSounds() {
-        return tikTokSounds;
-    }
-
-    /**
-     * Get the TikTokTagsApi instance.
-     *
-     * @return the TikTokTagsApi
-     */
-    public TikTokTagsApi tikTokTags() {
-        return tikTokTags;
-    }
-
-    /**
      * Get the TikTokUsersApi instance.
      *
      * @return the TikTokUsersApi
@@ -310,6 +344,33 @@ public class EulerStreamApiClient {
      */
     public TikTokWebSocketApiApi tikTokWebSocketApi() {
         return tikTokWebSocketApi;
+    }
+
+    /**
+     * Get the TwitchLiveApi instance.
+     *
+     * @return the TwitchLiveApi
+     */
+    public TwitchLiveApi twitchLive() {
+        return twitchLive;
+    }
+
+    /**
+     * Get the WhatnotLiveApi instance.
+     *
+     * @return the WhatnotLiveApi
+     */
+    public WhatnotLiveApi whatnotLive() {
+        return whatnotLive;
+    }
+
+    /**
+     * Get the YouTubeLiveApi instance.
+     *
+     * @return the YouTubeLiveApi
+     */
+    public YouTubeLiveApi youTubeLive() {
+        return youTubeLive;
     }
 
     /**

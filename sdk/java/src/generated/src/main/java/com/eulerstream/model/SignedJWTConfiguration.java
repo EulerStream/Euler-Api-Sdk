@@ -14,10 +14,10 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
-import com.eulerstream.model.AccountsTableRequestLimits;
-import com.eulerstream.model.JWTConfigurationMetadataExtraValue;
-import com.eulerstream.model.PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean;
-import com.eulerstream.model.SignedJWTConfigurationWebSocketData;
+import com.eulerstream.model.SignedJWTConfigurationApi;
+import com.eulerstream.model.SignedJWTConfigurationCdn;
+import com.eulerstream.model.SignedJWTConfigurationMetadata;
+import com.eulerstream.model.SignedJWTConfigurationWebSockets;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -25,8 +25,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,241 +52,89 @@ import com.eulerstream.JSON;
 /**
  * SignedJWTConfiguration
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class SignedJWTConfiguration {
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
+  public static final String SERIALIZED_NAME_METADATA = "metadata";
+  @SerializedName(SERIALIZED_NAME_METADATA)
   @javax.annotation.Nonnull
-  private String id;
+  private SignedJWTConfigurationMetadata metadata;
 
-  public static final String SERIALIZED_NAME_EXPIRES_AT = "expiresAt";
-  @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
+  public static final String SERIALIZED_NAME_API = "api";
+  @SerializedName(SERIALIZED_NAME_API)
   @javax.annotation.Nonnull
-  private Double expiresAt;
+  private SignedJWTConfigurationApi api;
 
-  public static final String SERIALIZED_NAME_TTL = "ttl";
-  @SerializedName(SERIALIZED_NAME_TTL)
+  public static final String SERIALIZED_NAME_WEBSOCKETS = "websockets";
+  @SerializedName(SERIALIZED_NAME_WEBSOCKETS)
   @javax.annotation.Nonnull
-  private Double ttl;
-
-  public static final String SERIALIZED_NAME_ACCOUNT_ID = "accountId";
-  @SerializedName(SERIALIZED_NAME_ACCOUNT_ID)
-  @javax.annotation.Nonnull
-  private Double accountId;
-
-  public static final String SERIALIZED_NAME_API_KEY_ID = "apiKeyId";
-  @SerializedName(SERIALIZED_NAME_API_KEY_ID)
-  @javax.annotation.Nonnull
-  private Double apiKeyId;
-
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  @javax.annotation.Nullable
-  private String name;
-
-  public static final String SERIALIZED_NAME_EXTRA = "extra";
-  @SerializedName(SERIALIZED_NAME_EXTRA)
-  @javax.annotation.Nonnull
-  private Map<String, JWTConfigurationMetadataExtraValue> extra = new HashMap<>();
-
-  public static final String SERIALIZED_NAME_LIMITS = "limits";
-  @SerializedName(SERIALIZED_NAME_LIMITS)
-  @javax.annotation.Nullable
-  private AccountsTableRequestLimits limits;
-
-  public static final String SERIALIZED_NAME_WEB_SOCKET_DATA = "webSocketData";
-  @SerializedName(SERIALIZED_NAME_WEB_SOCKET_DATA)
-  @javax.annotation.Nullable
-  private SignedJWTConfigurationWebSocketData webSocketData;
+  private SignedJWTConfigurationWebSockets websockets;
 
   public static final String SERIALIZED_NAME_CDN = "cdn";
   @SerializedName(SERIALIZED_NAME_CDN)
-  @javax.annotation.Nullable
-  private PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean cdn;
+  @javax.annotation.Nonnull
+  private SignedJWTConfigurationCdn cdn;
 
   public SignedJWTConfiguration() {
   }
 
-  public SignedJWTConfiguration id(@javax.annotation.Nonnull String id) {
-    this.id = id;
+  public SignedJWTConfiguration metadata(@javax.annotation.Nonnull SignedJWTConfigurationMetadata metadata) {
+    this.metadata = metadata;
     return this;
   }
 
   /**
-   * Get id
-   * @return id
+   * Get metadata
+   * @return metadata
    */
   @javax.annotation.Nonnull
-  public String getId() {
-    return id;
+  public SignedJWTConfigurationMetadata getMetadata() {
+    return metadata;
   }
 
-  public void setId(@javax.annotation.Nonnull String id) {
-    this.id = id;
+  public void setMetadata(@javax.annotation.Nonnull SignedJWTConfigurationMetadata metadata) {
+    this.metadata = metadata;
   }
 
 
-  public SignedJWTConfiguration expiresAt(@javax.annotation.Nonnull Double expiresAt) {
-    this.expiresAt = expiresAt;
+  public SignedJWTConfiguration api(@javax.annotation.Nonnull SignedJWTConfigurationApi api) {
+    this.api = api;
     return this;
   }
 
   /**
-   * Get expiresAt
-   * @return expiresAt
+   * Get api
+   * @return api
    */
   @javax.annotation.Nonnull
-  public Double getExpiresAt() {
-    return expiresAt;
+  public SignedJWTConfigurationApi getApi() {
+    return api;
   }
 
-  public void setExpiresAt(@javax.annotation.Nonnull Double expiresAt) {
-    this.expiresAt = expiresAt;
+  public void setApi(@javax.annotation.Nonnull SignedJWTConfigurationApi api) {
+    this.api = api;
   }
 
 
-  public SignedJWTConfiguration ttl(@javax.annotation.Nonnull Double ttl) {
-    this.ttl = ttl;
+  public SignedJWTConfiguration websockets(@javax.annotation.Nonnull SignedJWTConfigurationWebSockets websockets) {
+    this.websockets = websockets;
     return this;
   }
 
   /**
-   * Get ttl
-   * @return ttl
+   * Get websockets
+   * @return websockets
    */
   @javax.annotation.Nonnull
-  public Double getTtl() {
-    return ttl;
+  public SignedJWTConfigurationWebSockets getWebsockets() {
+    return websockets;
   }
 
-  public void setTtl(@javax.annotation.Nonnull Double ttl) {
-    this.ttl = ttl;
-  }
-
-
-  public SignedJWTConfiguration accountId(@javax.annotation.Nonnull Double accountId) {
-    this.accountId = accountId;
-    return this;
-  }
-
-  /**
-   * Get accountId
-   * @return accountId
-   */
-  @javax.annotation.Nonnull
-  public Double getAccountId() {
-    return accountId;
-  }
-
-  public void setAccountId(@javax.annotation.Nonnull Double accountId) {
-    this.accountId = accountId;
+  public void setWebsockets(@javax.annotation.Nonnull SignedJWTConfigurationWebSockets websockets) {
+    this.websockets = websockets;
   }
 
 
-  public SignedJWTConfiguration apiKeyId(@javax.annotation.Nonnull Double apiKeyId) {
-    this.apiKeyId = apiKeyId;
-    return this;
-  }
-
-  /**
-   * Get apiKeyId
-   * @return apiKeyId
-   */
-  @javax.annotation.Nonnull
-  public Double getApiKeyId() {
-    return apiKeyId;
-  }
-
-  public void setApiKeyId(@javax.annotation.Nonnull Double apiKeyId) {
-    this.apiKeyId = apiKeyId;
-  }
-
-
-  public SignedJWTConfiguration name(@javax.annotation.Nullable String name) {
-    this.name = name;
-    return this;
-  }
-
-  /**
-   * Get name
-   * @return name
-   */
-  @javax.annotation.Nullable
-  public String getName() {
-    return name;
-  }
-
-  public void setName(@javax.annotation.Nullable String name) {
-    this.name = name;
-  }
-
-
-  public SignedJWTConfiguration extra(@javax.annotation.Nonnull Map<String, JWTConfigurationMetadataExtraValue> extra) {
-    this.extra = extra;
-    return this;
-  }
-
-  public SignedJWTConfiguration putExtraItem(String key, JWTConfigurationMetadataExtraValue extraItem) {
-    if (this.extra == null) {
-      this.extra = new HashMap<>();
-    }
-    this.extra.put(key, extraItem);
-    return this;
-  }
-
-  /**
-   * Get extra
-   * @return extra
-   */
-  @javax.annotation.Nonnull
-  public Map<String, JWTConfigurationMetadataExtraValue> getExtra() {
-    return extra;
-  }
-
-  public void setExtra(@javax.annotation.Nonnull Map<String, JWTConfigurationMetadataExtraValue> extra) {
-    this.extra = extra;
-  }
-
-
-  public SignedJWTConfiguration limits(@javax.annotation.Nullable AccountsTableRequestLimits limits) {
-    this.limits = limits;
-    return this;
-  }
-
-  /**
-   * Get limits
-   * @return limits
-   */
-  @javax.annotation.Nullable
-  public AccountsTableRequestLimits getLimits() {
-    return limits;
-  }
-
-  public void setLimits(@javax.annotation.Nullable AccountsTableRequestLimits limits) {
-    this.limits = limits;
-  }
-
-
-  public SignedJWTConfiguration webSocketData(@javax.annotation.Nullable SignedJWTConfigurationWebSocketData webSocketData) {
-    this.webSocketData = webSocketData;
-    return this;
-  }
-
-  /**
-   * Get webSocketData
-   * @return webSocketData
-   */
-  @javax.annotation.Nullable
-  public SignedJWTConfigurationWebSocketData getWebSocketData() {
-    return webSocketData;
-  }
-
-  public void setWebSocketData(@javax.annotation.Nullable SignedJWTConfigurationWebSocketData webSocketData) {
-    this.webSocketData = webSocketData;
-  }
-
-
-  public SignedJWTConfiguration cdn(@javax.annotation.Nullable PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean cdn) {
+  public SignedJWTConfiguration cdn(@javax.annotation.Nonnull SignedJWTConfigurationCdn cdn) {
     this.cdn = cdn;
     return this;
   }
@@ -297,12 +143,12 @@ public class SignedJWTConfiguration {
    * Get cdn
    * @return cdn
    */
-  @javax.annotation.Nullable
-  public PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean getCdn() {
+  @javax.annotation.Nonnull
+  public SignedJWTConfigurationCdn getCdn() {
     return cdn;
   }
 
-  public void setCdn(@javax.annotation.Nullable PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean cdn) {
+  public void setCdn(@javax.annotation.Nonnull SignedJWTConfigurationCdn cdn) {
     this.cdn = cdn;
   }
 
@@ -317,36 +163,24 @@ public class SignedJWTConfiguration {
       return false;
     }
     SignedJWTConfiguration signedJWTConfiguration = (SignedJWTConfiguration) o;
-    return Objects.equals(this.id, signedJWTConfiguration.id) &&
-        Objects.equals(this.expiresAt, signedJWTConfiguration.expiresAt) &&
-        Objects.equals(this.ttl, signedJWTConfiguration.ttl) &&
-        Objects.equals(this.accountId, signedJWTConfiguration.accountId) &&
-        Objects.equals(this.apiKeyId, signedJWTConfiguration.apiKeyId) &&
-        Objects.equals(this.name, signedJWTConfiguration.name) &&
-        Objects.equals(this.extra, signedJWTConfiguration.extra) &&
-        Objects.equals(this.limits, signedJWTConfiguration.limits) &&
-        Objects.equals(this.webSocketData, signedJWTConfiguration.webSocketData) &&
+    return Objects.equals(this.metadata, signedJWTConfiguration.metadata) &&
+        Objects.equals(this.api, signedJWTConfiguration.api) &&
+        Objects.equals(this.websockets, signedJWTConfiguration.websockets) &&
         Objects.equals(this.cdn, signedJWTConfiguration.cdn);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, expiresAt, ttl, accountId, apiKeyId, name, extra, limits, webSocketData, cdn);
+    return Objects.hash(metadata, api, websockets, cdn);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SignedJWTConfiguration {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
-    sb.append("    ttl: ").append(toIndentedString(ttl)).append("\n");
-    sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
-    sb.append("    apiKeyId: ").append(toIndentedString(apiKeyId)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    extra: ").append(toIndentedString(extra)).append("\n");
-    sb.append("    limits: ").append(toIndentedString(limits)).append("\n");
-    sb.append("    webSocketData: ").append(toIndentedString(webSocketData)).append("\n");
+    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append("    api: ").append(toIndentedString(api)).append("\n");
+    sb.append("    websockets: ").append(toIndentedString(websockets)).append("\n");
     sb.append("    cdn: ").append(toIndentedString(cdn)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -366,10 +200,10 @@ public class SignedJWTConfiguration {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "expiresAt", "ttl", "accountId", "apiKeyId", "name", "extra", "limits", "webSocketData", "cdn"));
+    openapiFields = new HashSet<String>(Arrays.asList("metadata", "api", "websockets", "cdn"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "expiresAt", "ttl", "accountId", "apiKeyId", "name", "extra"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("metadata", "api", "websockets", "cdn"));
   }
 
   /**
@@ -400,24 +234,14 @@ public class SignedJWTConfiguration {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
-      }
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
-      }
-      // validate the optional field `limits`
-      if (jsonObj.get("limits") != null && !jsonObj.get("limits").isJsonNull()) {
-        AccountsTableRequestLimits.validateJsonElement(jsonObj.get("limits"));
-      }
-      // validate the optional field `webSocketData`
-      if (jsonObj.get("webSocketData") != null && !jsonObj.get("webSocketData").isJsonNull()) {
-        SignedJWTConfigurationWebSocketData.validateJsonElement(jsonObj.get("webSocketData"));
-      }
-      // validate the optional field `cdn`
-      if (jsonObj.get("cdn") != null && !jsonObj.get("cdn").isJsonNull()) {
-        PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean.validateJsonElement(jsonObj.get("cdn"));
-      }
+      // validate the required field `metadata`
+      SignedJWTConfigurationMetadata.validateJsonElement(jsonObj.get("metadata"));
+      // validate the required field `api`
+      SignedJWTConfigurationApi.validateJsonElement(jsonObj.get("api"));
+      // validate the required field `websockets`
+      SignedJWTConfigurationWebSockets.validateJsonElement(jsonObj.get("websockets"));
+      // validate the required field `cdn`
+      SignedJWTConfigurationCdn.validateJsonElement(jsonObj.get("cdn"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

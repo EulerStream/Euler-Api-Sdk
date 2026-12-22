@@ -156,7 +156,7 @@ public class TikTokOAuthApi {
 
     /**
      * 
-     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
      * @param exchangeTokenRequest Token request parameters (required)
      * @return OAuthTokenResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -176,7 +176,7 @@ public class TikTokOAuthApi {
 
     /**
      * 
-     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
      * @param exchangeTokenRequest Token request parameters (required)
      * @return ApiResponse&lt;OAuthTokenResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -197,7 +197,7 @@ public class TikTokOAuthApi {
 
     /**
      *  (asynchronously)
-     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
      * @param exchangeTokenRequest Token request parameters (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

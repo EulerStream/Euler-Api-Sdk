@@ -28,7 +28,7 @@ const VERSION_PATH = path.resolve(__dirname, '..', 'version.txt');
 
 const GROUP_ID = 'com.eulerstream';
 const ARTIFACT_ID = 'euler-api-sdk';
-const REPO_URL = 'https://github.com/EulerStream/TikTok-Live-Api';
+const REPO_URL = 'https://github.com/EulerStream/TikTok-Api-Sdk';
 const HOMEPAGE_URL = 'https://www.eulerstream.com';
 
 const version = fs.readFileSync(VERSION_PATH, 'utf-8').trim();
@@ -47,7 +47,7 @@ replaceFirst(/<groupId>[^<]*<\/groupId>/, `<groupId>${GROUP_ID}</groupId>`, 'pro
 replaceFirst(/<version>[^<]*<\/version>/, `<version>${version}</version>`, 'project version');
 
 // Project metadata required by Maven Central.
-replaceFirst(/<name>[^<]*<\/name>/, '<name>TikTok LIVE API SDK for Java</name>', 'project name');
+replaceFirst(/<name>[^<]*<\/name>/, '<name>Euler Stream API SDK for Java: TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot</name>', 'project name');
 replaceFirst(
     /<url>[^<]*<\/url>/,
     `<url>${HOMEPAGE_URL}</url>`,
@@ -55,7 +55,7 @@ replaceFirst(
 );
 replaceFirst(
     /<description>[^<]*<\/description>/,
-    '<description>TikTok LIVE API SDK for Java. Real-time TikTok LIVE chat, gifts, likes, follows, viewer counts and PK battles via the EulerStream managed TikTok LIVE API, with a typed client for webcast signing, rooms, gifts, rankings, LIVE alerts, moderation, captchas and analytics. Free tier at https://www.eulerstream.com</description>',
+    '<description>Euler Stream API SDK for Java. One typed client for TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot: real-time TikTok LIVE chat, gifts and viewer counts, live status and room info on every platform, user profiles, videos, search, rankings, LIVE alerts, moderation, OAuth and request signing. Free tier at https://www.eulerstream.com</description>',
     'project description',
 );
 replaceFirst(

@@ -6,13 +6,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`TikTokApiSdk` is the official Python client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client, sync or async, to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**. The complete TikTok LIVE API is included as well, so the same client can read real-time LIVE chat, gifts and viewer counts.
+`TikTokApiSdk` is the official Python client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client, sync or async, to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
 
-The TikTok API behind this SDK is hosted by EulerStream, the managed TikTok backend behind [TikTokLive](https://github.com/isaackogan/TikTokLive), the most popular Python library for TikTok LIVE. Request signing, captcha solving and the LIVE connection layer are maintained for you, so your integration keeps working when TikTok changes.
+The TikTok API behind this SDK is hosted by EulerStream, the managed TikTok backend behind [TikTokLive](https://github.com/isaackogan/TikTokLive), the most popular Python library for TikTok LIVE. Request signing and captcha solving are maintained for you, so your integration keeps working when TikTok changes.
 
 > Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok or ByteDance.
 
-Only need TikTok LIVE? [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/) is the same client with just the LIVE groups.
+**Looking for the full SDK?** This package covers TikTok without TikTok LIVE. [`EulerApiSdk`](https://pypi.org/project/EulerApiSdk/) is the full, unsplit SDK: everything here, plus TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot. Only need TikTok LIVE? Install [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/).
 
 ## Installation
 
@@ -30,8 +30,8 @@ Requires Python 3.11+. Built on [httpx](https://www.python-httpx.org/) and [attr
 
 ```python
 from TikTokApiSdk import AuthenticatedClient
+from TikTokApiSdk.api.tik_tok import resolve_tik_tok_short_link
 from TikTokApiSdk.api.tik_tok_users import retrieve_tik_tok_user_basic, retrieve_tik_tok_user_videos
-from TikTokApiSdk.api.tik_tok_live import retrieve_hashtag_list
 
 client = AuthenticatedClient(base_url="https://api.eulerstream.com", token="YOUR_API_KEY")
 
@@ -44,9 +44,9 @@ with client as c:
     videos = retrieve_tik_tok_user_videos.sync(unique_id="tv_asahi_news", client=c)
     print(len(videos.videos))
 
-    # TikTok LIVE API (included): list the hashtags LIVE streams are grouped under
-    hashtags = retrieve_hashtag_list.sync(client=c)
-    print(hashtags.message)
+    # TikTok short links: resolve a share link to the full TikTok URL
+    link = resolve_tik_tok_short_link.sync(url_query="https://vm.tiktok.com/YOUR_LINK/", client=c)
+    print(link.url)
 ```
 
 The same TikTok API calls with asyncio:
@@ -72,12 +72,12 @@ Every path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/
 
 | TikTok API | Module | Functions |
 |---|---|---|
-| **TikTok users API** | `api.tik_tok_users` | `retrieve_tik_tok_user_basic`, `retrieve_tik_tok_user_profile`, `retrieve_tik_tok_user_videos`, `retrieve_tik_tok_user_reposts`, `retrieve_tik_tok_user_stories`, `retrieve_tik_tok_user_playlists`, `retrieve_tik_tok_playlist_videos`, `retrieve_tik_tok_user_info`, plus the users catalog (`search_tik_tok_users_catalog`, `retrieve_tik_tok_users_catalog_username`, `retrieve_tik_tok_users_catalog_numeric_id`) |
+| **TikTok users API** | `api.tik_tok_users` | `retrieve_tik_tok_user_basic`, `retrieve_tik_tok_user_profile`, `retrieve_tik_tok_user_region`, `retrieve_tik_tok_user_videos`, `retrieve_tik_tok_user_reposts`, `retrieve_tik_tok_user_stories`, `retrieve_tik_tok_user_playlists`, `retrieve_tik_tok_playlist_videos`, `retrieve_tik_tok_user_info`, plus the users catalog (`search_tik_tok_users_catalog`, `retrieve_tik_tok_users_catalog_username`, `retrieve_tik_tok_users_catalog_numeric_id`) |
 | **TikTok videos API** | `api.tik_tok_videos` | `retrieve_tik_tok_video_detailed`, `retrieve_tik_tok_video_comments`, `retrieve_tik_tok_video_comment_replies`, `retrieve_tik_tok_video_captions`, `retrieve_tik_tok_video_thumbnail` |
 | **TikTok search API** | `api.tik_tok_search` | `search_tik_tok_general`, `search_tik_tok_videos`, `search_tik_tok_users`, `search_tik_tok_photos`, `search_tik_tok_autocomplete` |
-| **TikTok sounds API** | `api.tik_tok_sounds` | `retrieve_tik_tok_sound`, `retrieve_tik_tok_sound_videos` |
-| **TikTok hashtags API** | `api.tik_tok_tags` | `retrieve_tik_tok_tag_videos` |
-| **TikTok short links** | `api.tik_tok_links` | `resolve_tik_tok_short_link` |
+| **TikTok sounds API** | `api.tik_tok` | `retrieve_tik_tok_sound`, `retrieve_tik_tok_sound_videos` |
+| **TikTok hashtags API** | `api.tik_tok` | `retrieve_tik_tok_tag_videos` |
+| **TikTok short links** | `api.tik_tok` | `resolve_tik_tok_short_link`, `resolve_tik_tok_short_link_metadata` |
 | **TikTok OAuth** | `api.tik_tok_oauth` | `exchange_token`, `introspect_token`, `revoke_token`, `validate_refresh_token`, `get_user_info`, `get_public_client` |
 | **TikTok request signing** | `api.tik_tok_signing` | `sign_tik_tok_url`, plus decryptors for TikTok's encrypted payloads |
 | **TikTok captcha solving** | `api.tik_tok_captchas` | `complete_puzzle_captcha`, `complete_shapes_captcha`, `complete_icon_captcha`, `complete_whirl_captcha` |
@@ -85,22 +85,15 @@ Every path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/
 
 Per-endpoint Python examples for every TikTok API operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
 
-## TikTok LIVE API included
+## TikTok LIVE and other platforms
 
-Everything in [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/) is part of this package too:
-
-| Module | TikTok LIVE API group |
+| Package | What it has |
 |---|---|
-| `api.tik_tok_live` | Core TikTok LIVE: bulk live checks, webcast feed, hashtag lists, rankings |
-| `api.tik_tok_live_anchors` | LIVE creators: webcast URL by `@username`, room info / ID / cover, gift gallery, earnings, moderators, LIVE analytics |
-| `api.tik_tok_live_rooms` | LIVE rooms: webcast URL by room ID, room info, room gifts, send chat |
-| `api.tik_tok_live_events` | TikTok LIVE event history for a creator |
-| `api.tik_tok_live_gifts` | TikTok LIVE gifts: the gift list, the gift catalog, search and single-gift lookup |
-| `api.tik_tok_live_rankings` | LIVE creator leaderboards, rankings and ranking history |
-| `api.tik_tok_live_agencies` | TikTok LIVE agency catalog |
-| `api.tik_tok_live_alerts` / `api.tik_tok_live_alert_targets` | TikTok LIVE start/end alerts and webhook targets |
-| `api.tik_tok_live_moderation` | LIVE kicks, bans, mutes, sensitive words and comment toggles |
-| `api.tik_tok_web_socket_api` | Your cloud WebSocket connections and their state |
+| **`TikTokApiSdk`** | TikTok only, without TikTok LIVE |
+| [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/) | TikTok LIVE only: rooms, creators, gifts, rankings, alerts and moderation |
+| [`EulerApiSdk`](https://pypi.org/project/EulerApiSdk/) | The full SDK: both of the above, plus Kick, Twitch, YouTube, Shopee, eBay and Whatnot |
+
+All three work the same way and use the same module and function names, so you can switch by changing the package name in your imports. They share no files, so they can be installed side by side.
 
 ## What you can build with the TikTok API
 
@@ -110,7 +103,6 @@ Everything in [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/) i
 - **"Sign in with TikTok" flows** using the OAuth token, introspection and revocation routes
 - **Scrapers and data pipelines** that sign TikTok web requests through the API instead of maintaining signature code
 - **Captcha handling** for your own TikTok automation: puzzle, shapes, icon and whirl solvers
-- **Everything TikTok LIVE**: stream overlays, gift alerts, chat bots, moderation tools and LIVE monitoring
 
 ## Advanced usage
 
@@ -130,18 +122,9 @@ client = AuthenticatedClient(
 
 See the docstrings on `Client` and `AuthenticatedClient` for every option, including `verify_ssl`, `raise_on_unexpected_status` and `follow_redirects`.
 
-## Migrating
-
-Coming from `EulerApiSdk`? This package is the same client with everything it had, under a new name. Install it, then change `EulerApiSdk` to `TikTokApiSdk` in your imports. The modules inside keep the names they had in `EulerApiSdk` 0.6.
-
-```bash
-pip install TikTokApiSdk
-```
-
-The old package can stay installed while you switch, because the two share no files. Remove it with `pip uninstall EulerApiSdk` once nothing imports it.
 ## Other languages
 
-The TikTok API SDK is also available for [Node.js / TypeScript](https://www.npmjs.com/package/tiktok-api-sdk), [C# / .NET](https://www.nuget.org/packages/EulerApiSdk), [Java](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) and [Go](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go), and anything else can call the TikTok API over plain HTTP.
+The TikTok API SDK is also available for [Node.js / TypeScript](https://www.npmjs.com/package/tiktok-api-sdk), [C# / .NET](https://www.nuget.org/packages/EulerApiSdk), [Java](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) and [Go](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler), and anything else can call the TikTok API over plain HTTP.
 
 ## Links
 

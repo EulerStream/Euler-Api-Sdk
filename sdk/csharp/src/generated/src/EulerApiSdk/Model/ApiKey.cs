@@ -34,20 +34,22 @@ namespace EulerApiSdk.Model
         /// Initializes a new instance of the <see cref="ApiKey" /> class.
         /// </summary>
         /// <param name="name">name</param>
-        /// <param name="value">value</param>
+        /// <param name="suffix">suffix</param>
         /// <param name="accountId">accountId</param>
         /// <param name="updatedAt">updatedAt</param>
         /// <param name="createdAt">createdAt</param>
         /// <param name="id">id</param>
+        /// <param name="prefix">prefix</param>
         [JsonConstructor]
-        public ApiKey(string name, string value, double accountId, DateTime updatedAt, DateTime createdAt, double id)
+        public ApiKey(string name, string suffix, double accountId, DateTime updatedAt, DateTime createdAt, double id, string? prefix = default)
         {
             Name = name;
-            Value = value;
+            Suffix = suffix;
             AccountId = accountId;
             UpdatedAt = updatedAt;
             CreatedAt = createdAt;
             Id = id;
+            Prefix = prefix;
             OnCreated();
         }
 
@@ -60,10 +62,10 @@ namespace EulerApiSdk.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or Sets Value
+        /// Gets or Sets Suffix
         /// </summary>
-        [JsonPropertyName("value")]
-        public string Value { get; set; }
+        [JsonPropertyName("suffix")]
+        public string Suffix { get; set; }
 
         /// <summary>
         /// Gets or Sets AccountId
@@ -90,6 +92,12 @@ namespace EulerApiSdk.Model
         public double Id { get; set; }
 
         /// <summary>
+        /// Gets or Sets Prefix
+        /// </summary>
+        [JsonPropertyName("prefix")]
+        public string? Prefix { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -98,11 +106,12 @@ namespace EulerApiSdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ApiKey {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
-            sb.Append("  Value: ").Append(Value).Append("\n");
+            sb.Append("  Suffix: ").Append(Suffix).Append("\n");
             sb.Append("  AccountId: ").Append(AccountId).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Prefix: ").Append(Prefix).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -161,11 +170,12 @@ namespace EulerApiSdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> name = default;
-            Option<string?> value = default;
+            Option<string?> suffix = default;
             Option<double?> accountId = default;
             Option<DateTime?> updatedAt = default;
             Option<DateTime?> createdAt = default;
             Option<double?> id = default;
+            Option<string?> prefix = default;
 
             while (utf8JsonReader.Read())
             {
@@ -185,8 +195,8 @@ namespace EulerApiSdk.Model
                         case "name":
                             name = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
-                        case "value":
-                            value = new Option<string?>(utf8JsonReader.GetString()!);
+                        case "suffix":
+                            suffix = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "account_id":
                             accountId = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
@@ -200,6 +210,9 @@ namespace EulerApiSdk.Model
                         case "id":
                             id = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
+                        case "prefix":
+                            prefix = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         default:
                             break;
                     }
@@ -209,8 +222,8 @@ namespace EulerApiSdk.Model
             if (!name.IsSet)
                 throw new ArgumentException("Property is required for class ApiKey.", nameof(name));
 
-            if (!value.IsSet)
-                throw new ArgumentException("Property is required for class ApiKey.", nameof(value));
+            if (!suffix.IsSet)
+                throw new ArgumentException("Property is required for class ApiKey.", nameof(suffix));
 
             if (!accountId.IsSet)
                 throw new ArgumentException("Property is required for class ApiKey.", nameof(accountId));
@@ -224,11 +237,14 @@ namespace EulerApiSdk.Model
             if (!id.IsSet)
                 throw new ArgumentException("Property is required for class ApiKey.", nameof(id));
 
+            if (!prefix.IsSet)
+                throw new ArgumentException("Property is required for class ApiKey.", nameof(prefix));
+
             if (name.IsSet && name.Value == null)
                 throw new ArgumentNullException(nameof(name), "Property is not nullable for class ApiKey.");
 
-            if (value.IsSet && value.Value == null)
-                throw new ArgumentNullException(nameof(value), "Property is not nullable for class ApiKey.");
+            if (suffix.IsSet && suffix.Value == null)
+                throw new ArgumentNullException(nameof(suffix), "Property is not nullable for class ApiKey.");
 
             if (accountId.IsSet && accountId.Value == null)
                 throw new ArgumentNullException(nameof(accountId), "Property is not nullable for class ApiKey.");
@@ -242,7 +258,7 @@ namespace EulerApiSdk.Model
             if (id.IsSet && id.Value == null)
                 throw new ArgumentNullException(nameof(id), "Property is not nullable for class ApiKey.");
 
-            return new ApiKey(name.Value!, value.Value!, accountId.Value!.Value!, updatedAt.Value!.Value!, createdAt.Value!.Value!, id.Value!.Value!);
+            return new ApiKey(name.Value!, suffix.Value!, accountId.Value!.Value!, updatedAt.Value!.Value!, createdAt.Value!.Value!, id.Value!.Value!, prefix.Value!);
         }
 
         /// <summary>
@@ -272,12 +288,12 @@ namespace EulerApiSdk.Model
             if (apiKey.Name == null)
                 throw new ArgumentNullException(nameof(apiKey.Name), "Property is required for class ApiKey.");
 
-            if (apiKey.Value == null)
-                throw new ArgumentNullException(nameof(apiKey.Value), "Property is required for class ApiKey.");
+            if (apiKey.Suffix == null)
+                throw new ArgumentNullException(nameof(apiKey.Suffix), "Property is required for class ApiKey.");
 
             writer.WriteString("name", apiKey.Name);
 
-            writer.WriteString("value", apiKey.Value);
+            writer.WriteString("suffix", apiKey.Suffix);
 
             writer.WriteNumber("account_id", apiKey.AccountId);
 
@@ -286,6 +302,11 @@ namespace EulerApiSdk.Model
             writer.WriteString("created_at", apiKey.CreatedAt.ToString(CreatedAtFormat));
 
             writer.WriteNumber("id", apiKey.Id);
+
+            if (apiKey.Prefix != null)
+                writer.WriteString("prefix", apiKey.Prefix);
+            else
+                writer.WriteNull("prefix");
         }
     }
 }

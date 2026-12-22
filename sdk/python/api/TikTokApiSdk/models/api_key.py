@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,7 +15,8 @@ class ApiKey:
     """
     Attributes:
         name (str):
-        value (str):
+        prefix (None | str):
+        suffix (str):
         account_id (float):
         updated_at (datetime.datetime):
         created_at (datetime.datetime):
@@ -23,7 +24,8 @@ class ApiKey:
     """
 
     name: str
-    value: str
+    prefix: None | str
+    suffix: str
     account_id: float
     updated_at: datetime.datetime
     created_at: datetime.datetime
@@ -33,7 +35,10 @@ class ApiKey:
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        value = self.value
+        prefix: None | str
+        prefix = self.prefix
+
+        suffix = self.suffix
 
         account_id = self.account_id
 
@@ -48,7 +53,8 @@ class ApiKey:
         field_dict.update(
             {
                 "name": name,
-                "value": value,
+                "prefix": prefix,
+                "suffix": suffix,
                 "account_id": account_id,
                 "updated_at": updated_at,
                 "created_at": created_at,
@@ -63,7 +69,14 @@ class ApiKey:
         d = dict(src_dict)
         name = d.pop("name")
 
-        value = d.pop("value")
+        def _parse_prefix(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        prefix = _parse_prefix(d.pop("prefix"))
+
+        suffix = d.pop("suffix")
 
         account_id = d.pop("account_id")
 
@@ -75,7 +88,8 @@ class ApiKey:
 
         api_key = cls(
             name=name,
-            value=value,
+            prefix=prefix,
+            suffix=suffix,
             account_id=account_id,
             updated_at=updated_at,
             created_at=created_at,

@@ -122,7 +122,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/dates"
+        String localVarPath = "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/dates"
             .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
             .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()));
 
@@ -276,7 +276,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards";
+        String localVarPath = "/tiktok/live/rankings/catalog/leaderboards";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -409,7 +409,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}"
+        String localVarPath = "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}"
             .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
             .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()));
 
@@ -574,7 +574,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}"
+        String localVarPath = "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}"
             .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
             .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()))
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()))
@@ -744,7 +744,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history"
+        String localVarPath = "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history"
             .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
             .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()))
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
@@ -927,7 +927,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/anchors/{numeric_id}/rank_names"
+        String localVarPath = "/tiktok/live/rankings/catalog/anchors/{numeric_id}/rank_names"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1094,7 +1094,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams"
+        String localVarPath = "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams"
             .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
             .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()))
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
@@ -1276,7 +1276,7 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/anchors/search";
+        String localVarPath = "/tiktok/live/rankings/catalog/anchors/search";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

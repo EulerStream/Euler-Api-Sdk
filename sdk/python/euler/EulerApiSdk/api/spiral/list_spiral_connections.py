@@ -1,0 +1,239 @@
+import datetime
+from http import HTTPStatus
+from typing import Any
+from urllib.parse import quote
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.list_spiral_connections_response import ListSpiralConnectionsResponse
+from ...models.list_spiral_connections_response_429 import ListSpiralConnectionsResponse429
+from ...models.list_spiral_connections_response_500 import ListSpiralConnectionsResponse500
+from ...types import UNSET, Response, Unset
+
+
+def _get_kwargs(
+    account_id: float,
+    *,
+    jwt_id: str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    page: int | Unset = 1,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+
+    params["jwt_id"] = jwt_id
+
+    json_created_after: str | Unset = UNSET
+    if not isinstance(created_after, Unset):
+        json_created_after = created_after.isoformat()
+    params["created_after"] = json_created_after
+
+    json_created_before: str | Unset = UNSET
+    if not isinstance(created_before, Unset):
+        json_created_before = created_before.isoformat()
+    params["created_before"] = json_created_before
+
+    params["page"] = page
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/accounts/{account_id}/spiral/connections".format(
+            account_id=quote(str(account_id), safe=""),
+        ),
+        "params": params,
+    }
+
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500 | None:
+    if response.status_code == 200:
+        response_200 = ListSpiralConnectionsResponse.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 429:
+        response_429 = ListSpiralConnectionsResponse429.from_dict(response.json())
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = ListSpiralConnectionsResponse500.from_dict(response.json())
+
+        return response_500
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    account_id: float,
+    *,
+    client: AuthenticatedClient,
+    jwt_id: str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    page: int | Unset = 1,
+) -> Response[ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500]:
+    """List the Spiral connections open on your account, oldest first, 100 to a page.
+
+    Args:
+        account_id (float):
+        jwt_id (str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        page (int | Unset):  Default: 1.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500]
+    """
+
+    kwargs = _get_kwargs(
+        account_id=account_id,
+        jwt_id=jwt_id,
+        created_after=created_after,
+        created_before=created_before,
+        page=page,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    account_id: float,
+    *,
+    client: AuthenticatedClient,
+    jwt_id: str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    page: int | Unset = 1,
+) -> ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500 | None:
+    """List the Spiral connections open on your account, oldest first, 100 to a page.
+
+    Args:
+        account_id (float):
+        jwt_id (str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        page (int | Unset):  Default: 1.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500
+    """
+
+    return sync_detailed(
+        account_id=account_id,
+        client=client,
+        jwt_id=jwt_id,
+        created_after=created_after,
+        created_before=created_before,
+        page=page,
+    ).parsed
+
+
+async def asyncio_detailed(
+    account_id: float,
+    *,
+    client: AuthenticatedClient,
+    jwt_id: str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    page: int | Unset = 1,
+) -> Response[ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500]:
+    """List the Spiral connections open on your account, oldest first, 100 to a page.
+
+    Args:
+        account_id (float):
+        jwt_id (str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        page (int | Unset):  Default: 1.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500]
+    """
+
+    kwargs = _get_kwargs(
+        account_id=account_id,
+        jwt_id=jwt_id,
+        created_after=created_after,
+        created_before=created_before,
+        page=page,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    account_id: float,
+    *,
+    client: AuthenticatedClient,
+    jwt_id: str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    page: int | Unset = 1,
+) -> ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500 | None:
+    """List the Spiral connections open on your account, oldest first, 100 to a page.
+
+    Args:
+        account_id (float):
+        jwt_id (str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        page (int | Unset):  Default: 1.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ListSpiralConnectionsResponse | ListSpiralConnectionsResponse429 | ListSpiralConnectionsResponse500
+    """
+
+    return (
+        await asyncio_detailed(
+            account_id=account_id,
+            client=client,
+            jwt_id=jwt_id,
+            created_after=created_after,
+            created_before=created_before,
+            page=page,
+        )
+    ).parsed

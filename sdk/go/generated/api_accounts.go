@@ -185,7 +185,7 @@ type ApiRetrieveAccountSelfRequest struct {
 	ApiService *AccountsAPIService
 }
 
-func (r ApiRetrieveAccountSelfRequest) Execute() (*RetrieveAccountResponse, *http.Response, error) {
+func (r ApiRetrieveAccountSelfRequest) Execute() (*RetrieveAccountSelfResponse, *http.Response, error) {
 	return r.ApiService.RetrieveAccountSelfExecute(r)
 }
 
@@ -205,13 +205,13 @@ func (a *AccountsAPIService) RetrieveAccountSelf(ctx context.Context) ApiRetriev
 }
 
 // Execute executes the request
-//  @return RetrieveAccountResponse
-func (a *AccountsAPIService) RetrieveAccountSelfExecute(r ApiRetrieveAccountSelfRequest) (*RetrieveAccountResponse, *http.Response, error) {
+//  @return RetrieveAccountSelfResponse
+func (a *AccountsAPIService) RetrieveAccountSelfExecute(r ApiRetrieveAccountSelfRequest) (*RetrieveAccountSelfResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *RetrieveAccountResponse
+		localVarReturnValue  *RetrieveAccountSelfResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountsAPIService.RetrieveAccountSelf")
@@ -253,6 +253,20 @@ func (a *AccountsAPIService) RetrieveAccountSelfExecute(r ApiRetrieveAccountSelf
 					key = apiKey.Key
 				}
 				localVarQueryParams.Add("apiKey", key)
+			}
+		}
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["jwt_key_header"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-jwt-key"] = key
 			}
 		}
 	}
