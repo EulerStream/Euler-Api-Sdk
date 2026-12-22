@@ -1,7 +1,7 @@
 # Euler Stream API SDK for Go
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler.svg)](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
 `github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler` is the official Go client for the whole [Euler Stream API](https://www.eulerstream.com). One API key and one typed client cover **TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot**: check who is live, read room info and viewer counts, look up creators and sellers, search TikTok, and manage LIVE alerts and moderation.
@@ -258,8 +258,8 @@ Euler Stream also has full SDKs for Node.js / TypeScript ([`@eulerstream/euler-a
 - OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
-- Source and issues: [github.com/EulerStream/TikTok-Api-Sdk](https://github.com/EulerStream/TikTok-Api-Sdk)
+- Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
 ## License
 
-[MIT](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE) © EulerStream
+[MIT](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE) © EulerStream

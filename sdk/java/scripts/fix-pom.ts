@@ -28,7 +28,7 @@ const VERSION_PATH = path.resolve(__dirname, '..', 'version.txt');
 
 const GROUP_ID = 'com.eulerstream';
 const ARTIFACT_ID = 'euler-api-sdk';
-const REPO_URL = 'https://github.com/EulerStream/TikTok-Api-Sdk';
+const REPO_URL = 'https://github.com/EulerStream/Euler-Api-Sdk';
 const HOMEPAGE_URL = 'https://www.eulerstream.com';
 
 const version = fs.readFileSync(VERSION_PATH, 'utf-8').trim();

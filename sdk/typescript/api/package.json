@@ -20,11 +20,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EulerStream/TikTok-Api-Sdk.git",
+    "url": "git+https://github.com/EulerStream/Euler-Api-Sdk.git",
     "directory": "sdk/typescript/api"
   },
   "bugs": {
-    "url": "https://github.com/EulerStream/TikTok-Api-Sdk/issues"
+    "url": "https://github.com/EulerStream/Euler-Api-Sdk/issues"
   },
   "keywords": [
     "tiktok",

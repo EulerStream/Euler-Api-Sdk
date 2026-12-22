@@ -1,7 +1,7 @@
 # Euler Stream API SDK for Java: TikTok, TikTok LIVE, Kick, Twitch, YouTube & More
 
 [![Maven Central](https://img.shields.io/maven-central/v/com.eulerstream/euler-api-sdk?color=0274b5)](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
 `com.eulerstream:euler-api-sdk` is the official Java client for the whole [Euler Stream API](https://www.eulerstream.com). One API key and one typed client cover the complete **TikTok API** and **TikTok LIVE API**, plus **Kick, Twitch, YouTube, Shopee, eBay and Whatnot**.
@@ -228,8 +228,8 @@ Euler Stream also has full SDKs for Node.js / TypeScript ([`@eulerstream/euler-a
 - OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
-- Source and issues: [github.com/EulerStream/TikTok-Api-Sdk](https://github.com/EulerStream/TikTok-Api-Sdk)
+- Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
 ## License
 
-[MIT](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE) © EulerStream
+[MIT](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE) © EulerStream

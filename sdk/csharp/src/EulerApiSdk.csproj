@@ -15,12 +15,12 @@
     <RootNamespace>EulerApiSdk</RootNamespace>
     <Version>1.6.0</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\EulerApiSdk.xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/EulerStream/TikTok-Api-Sdk.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/EulerStream/Euler-Api-Sdk.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://www.eulerstream.com</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReleaseNotes>https://github.com/EulerStream/TikTok-Api-Sdk/commits/master</PackageReleaseNotes>
+    <PackageReleaseNotes>https://github.com/EulerStream/Euler-Api-Sdk/commits/master</PackageReleaseNotes>
     <PackageTags>eulerstream;euler-stream;euler-api;tiktok;tiktok-api;tiktok-live;tiktoklive;tiktok-live-api;tiktok-live-sdk;kick;kick-api;twitch;twitch-api;youtube;youtube-live;shopee;shopee-live;ebay;ebay-live;whatnot;livestream;live-stream;live-shopping;webcast;websocket;chat;gifts;api;sdk;client;dotnet;csharp</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Nullable>enable</Nullable>

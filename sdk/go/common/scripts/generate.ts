@@ -12,8 +12,9 @@ import { renderTemplate } from './render-template';
  *   sdk/go/euler   github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler    everything
  *
  * A module's import path is the repository's address plus the folder it sits in,
- * so neither folder can move. Both repository names are earlier names of this
- * repository, which GitHub redirects here. The path is read from go.mod.
+ * so neither folder can move. Euler-Api-Sdk is this repository. TikTok-Live-Api is
+ * an earlier name of it, which GitHub redirects here for as long as nobody creates
+ * another repository under that name. The path is read from go.mod.
  *
  * The folder's sdk.json may name a `specPackage`: a key in spec/packages.json.
  * The spec is then cut down to that package's tags before generation. Without

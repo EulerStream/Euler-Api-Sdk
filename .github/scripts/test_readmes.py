@@ -25,6 +25,7 @@ Run with: python3 -m unittest discover -s .github/scripts -p 'test_readmes.py' -
 import json
 import os
 import re
+import subprocess
 import sys
 import unittest
 
@@ -443,10 +444,66 @@ class WrapperSurfaceTests(unittest.TestCase):
                 self.assertEqual(set(mapped.values()), set(surface))
 
 
+class RepositoryNameTests(unittest.TestCase):
+    """Links and package metadata name the repository as it is called now.
+
+    npm refuses a provenance publish whose package.json names another repository,
+    and GitHub's redirect from an old name does not change that. The old name
+    TikTok-Live-Api stays only where it is a Go import path.
+    """
+
+    def tracked_text(self):
+        listed = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True, check=True)
+        for path in listed.stdout.splitlines():
+            if os.path.basename(path) == "test_readmes.py" or not os.path.isfile(os.path.join(REPO, path)):
+                continue
+            try:
+                yield path, read(path)
+            except UnicodeDecodeError:
+                continue
+
+    def test_no_earlier_repository_name(self):
+        for path, text in self.tracked_text():
+            with self.subTest(file=path):
+                self.assertNotIn("EulerStream/TikTok-Api-Sdk", text)
+                self.assertNotRegex(text, r"EulerStream/TikTok-Live-Api(?!/sdk/go)")
+
+    def test_npm_packages_name_this_repository(self):
+        for package in ("euler", "api", "live"):
+            manifest = json.loads(read(f"sdk/typescript/{package}/package.json"))
+            with self.subTest(package=package):
+                self.assertEqual(
+                    manifest["repository"]["url"], "git+https://github.com/EulerStream/Euler-Api-Sdk.git"
+                )
+
+
+class RootReadmeTests(unittest.TestCase):
+    def test_routes_exist_in_the_spec(self):
+        paths = json.loads(read("spec/openapi.json"))["paths"]
+        routes = re.findall(r"`GET (/[^`]+)`", read("README.md"))
+        self.assertTrue(routes)
+        for route in routes:
+            with self.subTest(route=route):
+                self.assertIn("get", paths.get(route, {}))
+
+    def test_every_other_platform_route_is_listed(self):
+        text = read("README.md")
+        for path, item in json.loads(read("spec/openapi.json"))["paths"].items():
+            for operation in item.values():
+                if not isinstance(operation, dict):
+                    continue
+                tag = operation["tags"][0]
+                if tag.endswith(" LIVE") and not tag.startswith("TikTok"):
+                    with self.subTest(route=path):
+                        self.assertIn(f"`GET {path}`", text)
+
+
 class PlatformSectionTests(unittest.TestCase):
-    """Every full SDK covers every platform, each in a subsection of its own."""
+    """The repository README and every full SDK's cover every platform, each in a
+    subsection of its own."""
 
     FULL_READMES = [
+        "README.md",
         "sdk/typescript/euler/README.md",
         "sdk/python/euler/templates/README.md.jinja",
         "sdk/csharp/README.md",

@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/TikTokApiSdk?color=0274b5)](https://pypi.org/project/TikTokApiSdk/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/TikTokApiSdk)](https://pypi.org/project/TikTokApiSdk/)
 [![Python versions](https://img.shields.io/pypi/pyversions/TikTokApiSdk)](https://pypi.org/project/TikTokApiSdk/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
 `TikTokApiSdk` is the official Python client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client, sync or async, to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
@@ -133,8 +133,8 @@ The TikTok API SDK is also available for [Node.js / TypeScript](https://www.npmj
 - OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
-- Source and issues: [github.com/EulerStream/TikTok-Api-Sdk](https://github.com/EulerStream/TikTok-Api-Sdk)
+- Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
 ## License
 
-[MIT](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE) © EulerStream
+[MIT](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE) © EulerStream

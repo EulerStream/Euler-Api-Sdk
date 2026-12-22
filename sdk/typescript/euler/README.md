@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@eulerstream/euler-api-sdk?color=0274b5)](https://www.npmjs.com/package/@eulerstream/euler-api-sdk)
 [![npm downloads](https://img.shields.io/npm/dm/@eulerstream/euler-api-sdk)](https://www.npmjs.com/package/@eulerstream/euler-api-sdk)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
 `@eulerstream/euler-api-sdk` is the official Node.js / TypeScript client for the whole [Euler Stream API](https://www.eulerstream.com). One API key and one typed client cover **TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot**: check who is live, read room info and viewer counts, look up creators and sellers, search TikTok, and manage LIVE alerts and moderation.
@@ -219,8 +219,8 @@ Euler Stream also has SDKs for [Python](https://pypi.org/project/EulerApiSdk/), 
 - OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
-- Source and issues: [github.com/EulerStream/TikTok-Api-Sdk](https://github.com/EulerStream/TikTok-Api-Sdk)
+- Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
 ## License
 
-[MIT](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE) © EulerStream
+[MIT](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE) © EulerStream
