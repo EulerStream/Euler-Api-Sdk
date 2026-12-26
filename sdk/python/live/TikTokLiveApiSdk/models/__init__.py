@@ -25,6 +25,9 @@ from .available_dates_response import AvailableDatesResponse
 from .available_rankings_response import AvailableRankingsResponse
 from .available_rankings_response_regions import AvailableRankingsResponseRegions
 from .available_webcast_rank_name import AvailableWebcastRankName
+from .connect_refusal_detail import ConnectRefusalDetail
+from .connect_refusal_reason import ConnectRefusalReason
+from .connect_refusal_response import ConnectRefusalResponse
 from .create_alert_body import CreateAlertBody
 from .create_alert_response import CreateAlertResponse
 from .create_alert_response_429 import CreateAlertResponse429
@@ -666,6 +669,9 @@ __all__ = (
     "AvailableRankingsResponse",
     "AvailableRankingsResponseRegions",
     "AvailableWebcastRankName",
+    "ConnectRefusalDetail",
+    "ConnectRefusalReason",
+    "ConnectRefusalResponse",
     "CreateAlertBody",
     "CreateAlertResponse",
     "CreateAlertResponse429",

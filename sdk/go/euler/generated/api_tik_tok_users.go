@@ -2079,7 +2079,7 @@ SearchTikTokUsersCatalog Method for SearchTikTokUsersCatalog
 
 Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.
 
-The match is a case-insensitive substring match served by the catalog's trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.
+The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.
 
 This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
 

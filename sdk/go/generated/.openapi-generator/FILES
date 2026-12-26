@@ -36,6 +36,9 @@ docs/AuthenticationAPI.md
 docs/AvailableDatesResponse.md
 docs/AvailableRankingsResponse.md
 docs/AvailableWebcastRankName.md
+docs/ConnectRefusalDetail.md
+docs/ConnectRefusalReason.md
+docs/ConnectRefusalResponse.md
 docs/CreateAlertRequest.md
 docs/CreateAlertResponse.md
 docs/CreateAlertTargetPayload.md
@@ -361,6 +364,9 @@ model_api_key.go
 model_available_dates_response.go
 model_available_rankings_response.go
 model_available_webcast_rank_name.go
+model_connect_refusal_detail.go
+model_connect_refusal_reason.go
+model_connect_refusal_response.go
 model_create_alert_request.go
 model_create_alert_response.go
 model_create_alert_target_payload.go

@@ -69,9 +69,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[RetrieveEbayUserIdResponse | RetrieveEbayUserIdResponse429 | RetrieveEbayUserIdResponse500]:
-    """Retrieve the live eBay Live event id (the room id) of an eBay seller's currently live event in a
-    marketplace by their username. Scans that marketplace's live events, so it answers 404 when the
-    seller has no live event (whether offline or unknown).
+    """Retrieve eBay room ID by seller
+
+     Find a seller's current eBay LIVE event by username and return its ID as `room_id`. Returns 404 if
+    the seller has no live event in this marketplace.
 
     Args:
         region (EbayRegion):
@@ -103,9 +104,10 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> RetrieveEbayUserIdResponse | RetrieveEbayUserIdResponse429 | RetrieveEbayUserIdResponse500 | None:
-    """Retrieve the live eBay Live event id (the room id) of an eBay seller's currently live event in a
-    marketplace by their username. Scans that marketplace's live events, so it answers 404 when the
-    seller has no live event (whether offline or unknown).
+    """Retrieve eBay room ID by seller
+
+     Find a seller's current eBay LIVE event by username and return its ID as `room_id`. Returns 404 if
+    the seller has no live event in this marketplace.
 
     Args:
         region (EbayRegion):
@@ -132,9 +134,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[RetrieveEbayUserIdResponse | RetrieveEbayUserIdResponse429 | RetrieveEbayUserIdResponse500]:
-    """Retrieve the live eBay Live event id (the room id) of an eBay seller's currently live event in a
-    marketplace by their username. Scans that marketplace's live events, so it answers 404 when the
-    seller has no live event (whether offline or unknown).
+    """Retrieve eBay room ID by seller
+
+     Find a seller's current eBay LIVE event by username and return its ID as `room_id`. Returns 404 if
+    the seller has no live event in this marketplace.
 
     Args:
         region (EbayRegion):
@@ -164,9 +167,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> RetrieveEbayUserIdResponse | RetrieveEbayUserIdResponse429 | RetrieveEbayUserIdResponse500 | None:
-    """Retrieve the live eBay Live event id (the room id) of an eBay seller's currently live event in a
-    marketplace by their username. Scans that marketplace's live events, so it answers 404 when the
-    seller has no live event (whether offline or unknown).
+    """Retrieve eBay room ID by seller
+
+     Find a seller's current eBay LIVE event by username and return its ID as `room_id`. Returns 404 if
+    the seller has no live event in this marketplace.
 
     Args:
         region (EbayRegion):

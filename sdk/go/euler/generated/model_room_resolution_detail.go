@@ -21,7 +21,7 @@ var _ MappedNullable = &RoomResolutionDetail{}
 
 // RoomResolutionDetail struct for RoomResolutionDetail
 type RoomResolutionDetail struct {
-	// Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.
+	// Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. `live_restricted`: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; `message` says which. More reasons may be added; treat one you do not recognize as informational.
 	Reason RoomResolutionReason `json:"reason"`
 }
 

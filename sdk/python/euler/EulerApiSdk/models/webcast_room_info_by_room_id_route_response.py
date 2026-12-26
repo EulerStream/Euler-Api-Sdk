@@ -10,6 +10,7 @@ from ..models.room_info_fetch_api_route import RoomInfoFetchApiRoute
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.connect_refusal_detail import ConnectRefusalDetail
     from ..models.stable_tik_tok_live_user import StableTikTokLiveUser
 
 
@@ -26,6 +27,7 @@ class WebcastRoomInfoByRoomIdRouteResponse:
         source (None | RoomInfoFetchApiRoute): Which source produced `data`. `CACHE` means the room came from the cache.
         data (StableTikTokLiveUser):
         message (str | Unset):
+        detail (ConnectRefusalDetail | Unset):
     """
 
     code: float
@@ -34,6 +36,7 @@ class WebcastRoomInfoByRoomIdRouteResponse:
     source: None | RoomInfoFetchApiRoute
     data: StableTikTokLiveUser
     message: str | Unset = UNSET
+    detail: ConnectRefusalDetail | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,6 +56,10 @@ class WebcastRoomInfoByRoomIdRouteResponse:
 
         message = self.message
 
+        detail: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.detail, Unset):
+            detail = self.detail.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -66,11 +73,14 @@ class WebcastRoomInfoByRoomIdRouteResponse:
         )
         if message is not UNSET:
             field_dict["message"] = message
+        if detail is not UNSET:
+            field_dict["detail"] = detail
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.connect_refusal_detail import ConnectRefusalDetail  # noqa: PLC0415
         from ..models.stable_tik_tok_live_user import StableTikTokLiveUser  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -99,6 +109,13 @@ class WebcastRoomInfoByRoomIdRouteResponse:
 
         message = d.pop("message", UNSET)
 
+        _detail = d.pop("detail", UNSET)
+        detail: ConnectRefusalDetail | Unset
+        if isinstance(_detail, Unset):
+            detail = UNSET
+        else:
+            detail = ConnectRefusalDetail.from_dict(_detail)
+
         webcast_room_info_by_room_id_route_response = cls(
             code=code,
             ok=ok,
@@ -106,6 +123,7 @@ class WebcastRoomInfoByRoomIdRouteResponse:
             source=source,
             data=data,
             message=message,
+            detail=detail,
         )
 
         webcast_room_info_by_room_id_route_response.additional_properties = d

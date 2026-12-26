@@ -26,6 +26,9 @@ docs/AvailableDatesResponse.md
 docs/AvailableRankingsResponse.md
 docs/AvailableWebcastRankName.md
 docs/Caption.md
+docs/ConnectRefusalDetail.md
+docs/ConnectRefusalReason.md
+docs/ConnectRefusalResponse.md
 docs/CreateAlertRequest.md
 docs/CreateAlertResponse.md
 docs/CreateAlertTargetPayload.md
@@ -257,6 +260,8 @@ docs/StableTikTokRoom.md
 docs/StableTikTokRoomUser.md
 docs/StableWebcastUserEarningsOutput.md
 docs/TestAlertTargetResponse.md
+docs/TikTokAccountRestrictionDetail.md
+docs/TikTokAccountRestrictionReason.md
 docs/TikTokApi.md
 docs/TikTokCaptchasApi.md
 docs/TikTokCatalogUser.md
@@ -593,6 +598,9 @@ src/main/java/com/eulerstream/model/AvailableDatesResponse.java
 src/main/java/com/eulerstream/model/AvailableRankingsResponse.java
 src/main/java/com/eulerstream/model/AvailableWebcastRankName.java
 src/main/java/com/eulerstream/model/Caption.java
+src/main/java/com/eulerstream/model/ConnectRefusalDetail.java
+src/main/java/com/eulerstream/model/ConnectRefusalReason.java
+src/main/java/com/eulerstream/model/ConnectRefusalResponse.java
 src/main/java/com/eulerstream/model/CreateAlertRequest.java
 src/main/java/com/eulerstream/model/CreateAlertResponse.java
 src/main/java/com/eulerstream/model/CreateAlertTargetPayload.java
@@ -820,6 +828,8 @@ src/main/java/com/eulerstream/model/StableTikTokRoom.java
 src/main/java/com/eulerstream/model/StableTikTokRoomUser.java
 src/main/java/com/eulerstream/model/StableWebcastUserEarningsOutput.java
 src/main/java/com/eulerstream/model/TestAlertTargetResponse.java
+src/main/java/com/eulerstream/model/TikTokAccountRestrictionDetail.java
+src/main/java/com/eulerstream/model/TikTokAccountRestrictionReason.java
 src/main/java/com/eulerstream/model/TikTokCatalogUser.java
 src/main/java/com/eulerstream/model/TikTokComment.java
 src/main/java/com/eulerstream/model/TikTokCommentReplyTo.java
@@ -1108,6 +1118,9 @@ src/test/java/com/eulerstream/model/AvailableDatesResponseTest.java
 src/test/java/com/eulerstream/model/AvailableRankingsResponseTest.java
 src/test/java/com/eulerstream/model/AvailableWebcastRankNameTest.java
 src/test/java/com/eulerstream/model/CaptionTest.java
+src/test/java/com/eulerstream/model/ConnectRefusalDetailTest.java
+src/test/java/com/eulerstream/model/ConnectRefusalReasonTest.java
+src/test/java/com/eulerstream/model/ConnectRefusalResponseTest.java
 src/test/java/com/eulerstream/model/CreateAlertRequestTest.java
 src/test/java/com/eulerstream/model/CreateAlertResponseTest.java
 src/test/java/com/eulerstream/model/CreateAlertTargetPayloadTest.java
@@ -1335,6 +1348,8 @@ src/test/java/com/eulerstream/model/StableTikTokRoomTest.java
 src/test/java/com/eulerstream/model/StableTikTokRoomUserTest.java
 src/test/java/com/eulerstream/model/StableWebcastUserEarningsOutputTest.java
 src/test/java/com/eulerstream/model/TestAlertTargetResponseTest.java
+src/test/java/com/eulerstream/model/TikTokAccountRestrictionDetailTest.java
+src/test/java/com/eulerstream/model/TikTokAccountRestrictionReasonTest.java
 src/test/java/com/eulerstream/model/TikTokCatalogUserTest.java
 src/test/java/com/eulerstream/model/TikTokCommentReplyToTest.java
 src/test/java/com/eulerstream/model/TikTokCommentTest.java

@@ -51,7 +51,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastRoomIdRouteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:32:15.821655-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class WebcastRoomIdRouteResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -267,7 +267,7 @@ public class WebcastRoomIdRouteResponse {
   }
 
   /**
-   * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+   * Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
    * @return detail
    */
   @javax.annotation.Nullable

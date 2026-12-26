@@ -76,8 +76,8 @@ tags:
 - description: "A Whatnot seller's room by username: whether it is live, its title,\
     \ viewers and categories."
   name: Whatnot LIVE
-- description: "eBay Live events by event id or seller username: room info and the\
-    \ STOMP realtime connection to an event."
+- description: "Look up an eBay LIVE event by its ID or URL, or find a seller's current\
+    \ room and event ID by username. Choose the marketplace where the event is listed."
   name: eBay LIVE
 - description: "Manage, create, update, and retrieve information about Euler Stream\
     \ API Accounts."
@@ -3845,7 +3845,7 @@ paths:
       description: |-
         Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.
 
-        The match is a case-insensitive substring match served by the catalog's trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.
+        The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.
 
         This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
       operationId: SearchTikTokUsersCatalog
@@ -4741,12 +4741,35 @@ paths:
                 - $ref: "#/components/schemas/Uint8Array"
                 nullable: true
           description: Ok
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectRefusalResponse"
+          description: |-
+            The JWT was not created with this capability enabled.
+
+            The LIVE is on, but it is not open to this viewer. `detail.reason` says why.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectRefusalResponse"
+          description: "The room has ended, or TikTok gave no stream for it and did\
+            \ not say why in time. `detail.reason` says which."
         "429":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/RetrieveAccountSelf_429_response"
           description: Too Many Requests
+        "451":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectRefusalResponse"
+          description: "The LIVE is on, but it is not available in the region it was\
+            \ requested from."
         "500":
           content:
             application/json:
@@ -4860,12 +4883,35 @@ paths:
                 - $ref: "#/components/schemas/Uint8Array"
                 nullable: true
           description: Ok
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectRefusalResponse"
+          description: |-
+            The JWT was not created with this capability enabled.
+
+            The LIVE is on, but it is not open to this viewer. `detail.reason` says why.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectRefusalResponse"
+          description: "The room has ended, or TikTok gave no stream for it and did\
+            \ not say why in time. `detail.reason` says which."
         "429":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/RetrieveAccountSelf_429_response"
           description: Too Many Requests
+        "451":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectRefusalResponse"
+          description: "The LIVE is on, but it is not available in the region it was\
+            \ requested from."
         "500":
           content:
             application/json:
@@ -7306,12 +7352,28 @@ paths:
               schema:
                 $ref: "#/components/schemas/WebcastRoomInfoByRoomIdRouteResponse"
           description: Ok
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebcastRoomInfoByRoomIdRouteResponse"
+          description: |-
+            The JWT was not created with this capability enabled.
+
+            The LIVE is on, but it is not open to this viewer. `detail.reason` says why.
         "429":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/RetrieveAccountSelf_429_response"
           description: Too Many Requests
+        "451":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebcastRoomInfoByRoomIdRouteResponse"
+          description: "The LIVE is on, but it is not available in the region it was\
+            \ requested from."
         "500":
           content:
             application/json:
@@ -8209,10 +8271,8 @@ paths:
       x-docs-platform: ebay
   /ebay/{region}/live/users/{unique_id}/room_id:
     get:
-      description: "Retrieve the live eBay Live event id (the room id) of an eBay\
-        \ seller's currently live event in a marketplace by their username. Scans\
-        \ that marketplace's live events, so it answers 404 when the seller has no\
-        \ live event (whether offline or unknown)."
+      description: Find a seller's current eBay LIVE event by username and return
+        its ID as `room_id`. Returns 404 if the seller has no live event in this marketplace.
       operationId: RetrieveEbayUserId
       parameters:
       - description: "The eBay marketplace region to query. One of US, GB, CA, AU,\
@@ -8256,6 +8316,7 @@ paths:
         - BUSINESS
       - api_key_header:
         - BUSINESS
+      summary: Retrieve eBay room ID by seller
       tags:
       - eBay LIVE
       x-docs-platform: ebay
@@ -10392,6 +10453,7 @@ components:
           region: region
           unique_id: unique_id
           extra_info: ""
+        detail: ""
       properties:
         code:
           format: double
@@ -10400,6 +10462,11 @@ components:
           type: string
         user:
           $ref: "#/components/schemas/TikTokUserBasicUser"
+        detail:
+          allOf:
+          - $ref: "#/components/schemas/TikTokAccountRestrictionDetail"
+          description: "Why TikTok withholds the account, present only when it does.\
+            \ The answer's `code` stays 401 or 403."
       required:
       - code
       type: object
@@ -10475,6 +10542,7 @@ components:
           is_seller: true
           is_commerce: true
           room_id: room_id
+        detail: ""
       properties:
         code:
           format: double
@@ -10483,6 +10551,11 @@ components:
           type: string
         user:
           $ref: "#/components/schemas/TikTokUserProfile"
+        detail:
+          allOf:
+          - $ref: "#/components/schemas/TikTokAccountRestrictionDetail"
+          description: "Why TikTok withholds the account, present only when it does.\
+            \ The answer's `code` stays 401 or 403."
       required:
       - code
       type: object
@@ -10514,6 +10587,7 @@ components:
           is_seller: true
           is_commerce: true
           room_id: room_id
+        detail: ""
       properties:
         code:
           format: double
@@ -10522,6 +10596,11 @@ components:
           type: string
         user:
           $ref: "#/components/schemas/TikTokUserProfile"
+        detail:
+          allOf:
+          - $ref: "#/components/schemas/TikTokAccountRestrictionDetail"
+          description: "Why TikTok withholds the account, present only when it does.\
+            \ The answer's `code` stays 401 or 403."
       required:
       - code
       type: object
@@ -11919,6 +11998,7 @@ components:
           sec_uid: sec_uid
           follower_count: 6.027456183070403
           following_count: 1.4658129805029452
+          country: country
           has_avatar: true
           avatar_updated_at: avatar_updated_at
           updated_at: updated_at
@@ -11929,6 +12009,7 @@ components:
           sec_uid: sec_uid
           follower_count: 6.027456183070403
           following_count: 1.4658129805029452
+          country: country
           has_avatar: true
           avatar_updated_at: avatar_updated_at
           updated_at: updated_at
@@ -11958,6 +12039,7 @@ components:
           sec_uid: sec_uid
           follower_count: 6.027456183070403
           following_count: 1.4658129805029452
+          country: country
           has_avatar: true
           avatar_updated_at: avatar_updated_at
           updated_at: updated_at
@@ -11984,6 +12066,7 @@ components:
           sec_uid: sec_uid
           follower_count: 6.027456183070403
           following_count: 1.4658129805029452
+          country: country
           has_avatar: true
           avatar_updated_at: avatar_updated_at
           updated_at: updated_at
@@ -12507,6 +12590,25 @@ components:
         initialized to 0. If the requested number of bytes could not be allocated
         an exception is raised.
       properties: {}
+      type: object
+    ConnectRefusalResponse:
+      example:
+        code: 0.8008281904610115
+        message: message
+        detail: ""
+      properties:
+        code:
+          format: double
+          type: number
+        message:
+          type: string
+        detail:
+          allOf:
+          - $ref: "#/components/schemas/ConnectRefusalDetail"
+          description: Why TikTok gave no stream for the room.
+      required:
+      - code
+      - detail
       type: object
     WebcastActivityResponse:
       example:
@@ -15602,7 +15704,7 @@ components:
           allOf:
           - $ref: "#/components/schemas/RoomResolutionDetail"
           description: "Why the answer came out as it did, or null when there is nothing\
-            \ to add. Only a 404 carries it today; read it on any answer."
+            \ to add. Read it on any answer, a 200 included."
           nullable: true
           type: object
       required:
@@ -15650,7 +15752,7 @@ components:
           allOf:
           - $ref: "#/components/schemas/RoomResolutionDetail"
           description: "Why the answer came out as it did, or null when there is nothing\
-            \ to add. Only a 404 carries it today; read it on any answer."
+            \ to add. Read it on any answer, a 200 included."
           nullable: true
           type: object
       required:
@@ -15671,6 +15773,7 @@ components:
         - routes_attempted
         source: ""
         data: "{}"
+        detail: ""
       properties:
         code:
           format: double
@@ -15694,6 +15797,12 @@ components:
           - $ref: "#/components/schemas/StableTikTokLiveUser"
           nullable: true
           type: object
+        detail:
+          allOf:
+          - $ref: "#/components/schemas/ConnectRefusalDetail"
+          description: "Why TikTok withholds the room, present only when the LIVE\
+            \ is on but not open to this viewer. The answer's `code` is then 403,\
+            \ or 451 where the region is the cause."
       required:
       - code
       - data
@@ -16794,8 +16903,8 @@ components:
           format: double
           type: number
         max_daily_rooms:
-          description: Distinct TikTok LIVE rooms the account may connect to per UTC
-            day; null is unlimited.
+          description: "Distinct LIVE rooms the account may connect to per UTC day,\
+            \ across every platform; null is unlimited."
           format: double
           nullable: true
           type: number
@@ -17998,6 +18107,21 @@ components:
       - region
       - unique_id
       type: object
+    TikTokAccountRestrictionDetail:
+      properties:
+        reason:
+          allOf:
+          - $ref: "#/components/schemas/TikTokAccountRestrictionReason"
+          description: "Why TikTok withholds the account. `audience_controls`: the\
+            \ account limits its audience with TikTok's audience controls, for example\
+            \ to adults, so TikTok does not show it to a signed-out viewer (TikTok\
+            \ code 209002). `ftc`: TikTok withholds the account under its rules for\
+            \ children's accounts (TikTok code 10223, USER_FTC). Either is the account's\
+            \ own setting or standing, and every request for it gets the same answer.\
+            \ More reasons may be added; treat one you do not recognize as informational."
+      required:
+      - reason
+      type: object
     TikTokUserInfoById:
       additionalProperties: {}
       description: "Cleaned user profile (deprecated/null/empty fields + author_stats\
@@ -18915,6 +19039,7 @@ components:
         sec_uid: sec_uid
         follower_count: 6.027456183070403
         following_count: 1.4658129805029452
+        country: country
         has_avatar: true
         avatar_updated_at: avatar_updated_at
         updated_at: updated_at
@@ -18946,6 +19071,10 @@ components:
           format: double
           nullable: true
           type: number
+        country:
+          description: "The user's country as a two-letter ISO 3166-1 code, when known."
+          nullable: true
+          type: string
         has_avatar:
           description: Whether the catalog holds a copy of the user's avatar.
           type: boolean
@@ -18962,6 +19091,7 @@ components:
           type: string
       required:
       - avatar_updated_at
+      - country
       - follower_count
       - following_count
       - has_avatar
@@ -19113,6 +19243,16 @@ components:
       - mode
       - prefix
       - signType
+      type: object
+    ConnectRefusalDetail:
+      properties:
+        reason:
+          allOf:
+          - $ref: "#/components/schemas/ConnectRefusalReason"
+          description: "Why TikTok gave no stream for the room. The value is stable:\
+            \ branch on it, not on the message."
+      required:
+      - reason
       type: object
     WebcastActivityInfoOutput:
       example:
@@ -21837,7 +21977,9 @@ components:
           - $ref: "#/components/schemas/RoomResolutionReason"
           description: "Why the answer came out as it did. `no_live_profile`: TikTok\
             \ has no LIVE profile for the handle; it does not exist, or has never\
-            \ gone LIVE. More reasons may be added; treat one you do not recognize\
+            \ gone LIVE. `live_restricted`: the creator is LIVE, but only to a limited\
+            \ audience or to subscribers, so the LIVE cannot be connected to; `message`\
+            \ says which. More reasons may be added; treat one you do not recognize\
             \ as informational."
       required:
       - reason
@@ -21846,7 +21988,7 @@ components:
       description: |-
         Every value `source` and `routes_attempted` can carry.
 
-        `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is "offline" and no room was fetched; `HTML` is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
+        `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is "offline" and no room was fetched; `HTML` is the room the LIVE page server-renders; `LATEST_ROOM` is the creator's latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.
       enum:
       - CACHE
       - PRELOAD_ROOM
@@ -21854,6 +21996,7 @@ components:
       - ROOM_INFO_BY_ID
       - ALERTS
       - HTML
+      - LATEST_ROOM
       type: string
     StableTikTokLiveUser:
       example:
@@ -23098,6 +23241,7 @@ components:
       - 11
       - 8
       - 6
+      - 25
       - 7
       - 12
       - 13
@@ -23493,6 +23637,11 @@ components:
           description: The account's permanent numeric user ID.
           type: string
       type: object
+    TikTokAccountRestrictionReason:
+      enum:
+      - audience_controls
+      - ftc
+      type: string
     TikTokUserInfoByIdImage:
       additionalProperties: {}
       description: "Resolve a TikTok LIVE user's profile card from their numeric `target_uid`\
@@ -24013,6 +24162,20 @@ components:
       enum:
       - video
       - users
+      type: string
+    ConnectRefusalReason:
+      enum:
+      - limited_audience
+      - age_restricted
+      - viewer_kicked
+      - subscribers_only
+      - gated
+      - content_classification
+      - region_blocked
+      - restricted_mode
+      - live_restricted
+      - room_ended
+      - room_ended_or_restricted
       type: string
     WebcastActivityPhase:
       example:
@@ -26553,6 +26716,7 @@ components:
     RoomResolutionReason:
       enum:
       - no_live_profile
+      - live_restricted
       type: string
     StableTikTokRoomUser:
       example:

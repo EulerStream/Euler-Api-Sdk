@@ -255,6 +255,8 @@ from .signed_jwt_configuration_web_socket_data_allowed_channels_type_0 import (
     SignedJWTConfigurationWebSocketDataAllowedChannelsType0,
 )
 from .signed_jwt_configuration_web_sockets import SignedJWTConfigurationWebSockets
+from .tik_tok_account_restriction_detail import TikTokAccountRestrictionDetail
+from .tik_tok_account_restriction_reason import TikTokAccountRestrictionReason
 from .tik_tok_catalog_user import TikTokCatalogUser
 from .tik_tok_comment import TikTokComment
 from .tik_tok_comment_reply_to import TikTokCommentReplyTo
@@ -562,6 +564,8 @@ __all__ = (
     "SignTikTokUrlResponse",
     "SignTikTokUrlResponse429",
     "SignTikTokUrlResponse500",
+    "TikTokAccountRestrictionDetail",
+    "TikTokAccountRestrictionReason",
     "TikTokCatalogUser",
     "TikTokComment",
     "TikTokCommentReplyTo",

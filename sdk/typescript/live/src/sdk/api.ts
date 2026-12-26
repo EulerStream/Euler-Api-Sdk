@@ -68,6 +68,7 @@ export const AccountScopes = {
     NUMBER_11: 11,
     NUMBER_8: 8,
     NUMBER_6: 6,
+    NUMBER_25: 25,
     NUMBER_7: 7,
     NUMBER_12: 12,
     NUMBER_13: 13,
@@ -93,7 +94,7 @@ export interface AccountWithPermissionsSafe {
     'max_alerts': number;
     'max_websockets': number;
     /**
-     * Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+     * Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.
      */
     'max_daily_rooms': number | null;
     /**
@@ -255,6 +256,40 @@ export const AvailableWebcastRankName = {
 export type AvailableWebcastRankName = typeof AvailableWebcastRankName[keyof typeof AvailableWebcastRankName];
 
 
+export interface ConnectRefusalDetail {
+    /**
+     * Why TikTok gave no stream for the room. The value is stable: branch on it, not on the message.
+     */
+    'reason': ConnectRefusalReason;
+}
+
+
+
+export const ConnectRefusalReason = {
+    LimitedAudience: 'limited_audience',
+    AgeRestricted: 'age_restricted',
+    ViewerKicked: 'viewer_kicked',
+    SubscribersOnly: 'subscribers_only',
+    Gated: 'gated',
+    ContentClassification: 'content_classification',
+    RegionBlocked: 'region_blocked',
+    RestrictedMode: 'restricted_mode',
+    LiveRestricted: 'live_restricted',
+    RoomEnded: 'room_ended',
+    RoomEndedOrRestricted: 'room_ended_or_restricted',
+} as const;
+
+export type ConnectRefusalReason = typeof ConnectRefusalReason[keyof typeof ConnectRefusalReason];
+
+
+export interface ConnectRefusalResponse {
+    'code': number;
+    'message'?: string;
+    /**
+     * Why TikTok gave no stream for the room.
+     */
+    'detail': ConnectRefusalDetail;
+}
 export interface CreateAlertRequest {
     'unique_id': string;
 }
@@ -1272,7 +1307,7 @@ export interface RoomGiftsResult {
     'panel_refresh_data'?: { [key: string]: any; };
 }
 /**
- * Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
+ * Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders; `LATEST_ROOM` is the creator\'s latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.
  */
 
 export const RoomInfoFetchApiRoute = {
@@ -1282,6 +1317,7 @@ export const RoomInfoFetchApiRoute = {
     RoomInfoById: 'ROOM_INFO_BY_ID',
     Alerts: 'ALERTS',
     Html: 'HTML',
+    LatestRoom: 'LATEST_ROOM',
 } as const;
 
 export type RoomInfoFetchApiRoute = typeof RoomInfoFetchApiRoute[keyof typeof RoomInfoFetchApiRoute];
@@ -1314,7 +1350,7 @@ export interface RoomMutedUsersAPIResponse {
 }
 export interface RoomResolutionDetail {
     /**
-     * Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.
+     * Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. `live_restricted`: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; `message` says which. More reasons may be added; treat one you do not recognize as informational.
      */
     'reason': RoomResolutionReason;
 }
@@ -1323,6 +1359,7 @@ export interface RoomResolutionDetail {
 
 export const RoomResolutionReason = {
     NoLiveProfile: 'no_live_profile',
+    LiveRestricted: 'live_restricted',
 } as const;
 
 export type RoomResolutionReason = typeof RoomResolutionReason[keyof typeof RoomResolutionReason];
@@ -2883,7 +2920,7 @@ export interface WebcastRoomIdRouteResponse {
     'room_status'?: number;
     'source'?: string;
     /**
-     * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+     * Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
      */
     'detail': RoomResolutionDetail | null;
 }
@@ -2897,6 +2934,10 @@ export interface WebcastRoomInfoByRoomIdRouteResponse {
      */
     'source': RoomInfoFetchApiRoute | null;
     'data': StableTikTokLiveUser | null;
+    /**
+     * Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer\'s `code` is then 403, or 451 where the region is the cause.
+     */
+    'detail'?: ConnectRefusalDetail;
 }
 
 
@@ -2928,7 +2969,7 @@ export interface WebcastRoomInfoRouteResponse {
     'source': RoomInfoFetchApiRoute | null;
     'data': StableTikTokLiveUser | null;
     /**
-     * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+     * Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
      */
     'detail': RoomResolutionDetail | null;
 }

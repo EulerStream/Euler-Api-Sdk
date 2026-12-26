@@ -33,7 +33,7 @@ namespace EulerApiSdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RoomResolutionDetail" /> class.
         /// </summary>
-        /// <param name="reason">Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.</param>
+        /// <param name="reason">Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. &#x60;live_restricted&#x60;: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; &#x60;message&#x60; says which. More reasons may be added; treat one you do not recognize as informational.</param>
         [JsonConstructor]
         public RoomResolutionDetail(RoomResolutionReason reason)
         {
@@ -44,9 +44,9 @@ namespace EulerApiSdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.
+        /// Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. &#x60;live_restricted&#x60;: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; &#x60;message&#x60; says which. More reasons may be added; treat one you do not recognize as informational.
         /// </summary>
-        /// <value>Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.</value>
+        /// <value>Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. &#x60;live_restricted&#x60;: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; &#x60;message&#x60; says which. More reasons may be added; treat one you do not recognize as informational.</value>
         [JsonPropertyName("reason")]
         public RoomResolutionReason Reason { get; set; }
 

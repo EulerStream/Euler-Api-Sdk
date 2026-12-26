@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.TikTokAccountRestrictionDetail;
 import com.eulerstream.model.TikTokUserBasicUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -49,7 +50,7 @@ import com.eulerstream.JSON;
 /**
  * RetrieveTikTokUserBasicResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:32:15.821655-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class RetrieveTikTokUserBasicResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -65,6 +66,11 @@ public class RetrieveTikTokUserBasicResponse {
   @SerializedName(SERIALIZED_NAME_USER)
   @javax.annotation.Nullable
   private TikTokUserBasicUser user;
+
+  public static final String SERIALIZED_NAME_DETAIL = "detail";
+  @SerializedName(SERIALIZED_NAME_DETAIL)
+  @javax.annotation.Nullable
+  private TikTokAccountRestrictionDetail detail;
 
   public RetrieveTikTokUserBasicResponse() {
   }
@@ -126,6 +132,25 @@ public class RetrieveTikTokUserBasicResponse {
   }
 
 
+  public RetrieveTikTokUserBasicResponse detail(@javax.annotation.Nullable TikTokAccountRestrictionDetail detail) {
+    this.detail = detail;
+    return this;
+  }
+
+  /**
+   * Why TikTok withholds the account, present only when it does. The answer&#39;s &#x60;code&#x60; stays 401 or 403.
+   * @return detail
+   */
+  @javax.annotation.Nullable
+  public TikTokAccountRestrictionDetail getDetail() {
+    return detail;
+  }
+
+  public void setDetail(@javax.annotation.Nullable TikTokAccountRestrictionDetail detail) {
+    this.detail = detail;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -138,12 +163,13 @@ public class RetrieveTikTokUserBasicResponse {
     RetrieveTikTokUserBasicResponse retrieveTikTokUserBasicResponse = (RetrieveTikTokUserBasicResponse) o;
     return Objects.equals(this.code, retrieveTikTokUserBasicResponse.code) &&
         Objects.equals(this.message, retrieveTikTokUserBasicResponse.message) &&
-        Objects.equals(this.user, retrieveTikTokUserBasicResponse.user);
+        Objects.equals(this.user, retrieveTikTokUserBasicResponse.user) &&
+        Objects.equals(this.detail, retrieveTikTokUserBasicResponse.detail);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, user);
+    return Objects.hash(code, message, user, detail);
   }
 
   @Override
@@ -153,6 +179,7 @@ public class RetrieveTikTokUserBasicResponse {
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    user: ").append(toIndentedString(user)).append("\n");
+    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -171,7 +198,7 @@ public class RetrieveTikTokUserBasicResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "user"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "user", "detail"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code"));
@@ -211,6 +238,10 @@ public class RetrieveTikTokUserBasicResponse {
       // validate the optional field `user`
       if (jsonObj.get("user") != null && !jsonObj.get("user").isJsonNull()) {
         TikTokUserBasicUser.validateJsonElement(jsonObj.get("user"));
+      }
+      // validate the optional field `detail`
+      if (jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull()) {
+        TikTokAccountRestrictionDetail.validateJsonElement(jsonObj.get("detail"));
       }
   }
 

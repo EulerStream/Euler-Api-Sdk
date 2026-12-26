@@ -24,6 +24,8 @@ type RetrieveTikTokUserBasicResponse struct {
 	Code float64 `json:"code"`
 	Message *string `json:"message,omitempty"`
 	User *TikTokUserBasicUser `json:"user,omitempty"`
+	// Why TikTok withholds the account, present only when it does. The answer's `code` stays 401 or 403.
+	Detail *TikTokAccountRestrictionDetail `json:"detail,omitempty"`
 }
 
 type _RetrieveTikTokUserBasicResponse RetrieveTikTokUserBasicResponse
@@ -134,6 +136,38 @@ func (o *RetrieveTikTokUserBasicResponse) SetUser(v TikTokUserBasicUser) {
 	o.User = &v
 }
 
+// GetDetail returns the Detail field value if set, zero value otherwise.
+func (o *RetrieveTikTokUserBasicResponse) GetDetail() TikTokAccountRestrictionDetail {
+	if o == nil || IsNil(o.Detail) {
+		var ret TikTokAccountRestrictionDetail
+		return ret
+	}
+	return *o.Detail
+}
+
+// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RetrieveTikTokUserBasicResponse) GetDetailOk() (*TikTokAccountRestrictionDetail, bool) {
+	if o == nil || IsNil(o.Detail) {
+		return nil, false
+	}
+	return o.Detail, true
+}
+
+// HasDetail returns a boolean if a field has been set.
+func (o *RetrieveTikTokUserBasicResponse) HasDetail() bool {
+	if o != nil && !IsNil(o.Detail) {
+		return true
+	}
+
+	return false
+}
+
+// SetDetail gets a reference to the given TikTokAccountRestrictionDetail and assigns it to the Detail field.
+func (o *RetrieveTikTokUserBasicResponse) SetDetail(v TikTokAccountRestrictionDetail) {
+	o.Detail = &v
+}
+
 func (o RetrieveTikTokUserBasicResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -150,6 +184,9 @@ func (o RetrieveTikTokUserBasicResponse) ToMap() (map[string]interface{}, error)
 	}
 	if !IsNil(o.User) {
 		toSerialize["user"] = o.User
+	}
+	if !IsNil(o.Detail) {
+		toSerialize["detail"] = o.Detail
 	}
 	return toSerialize, nil
 }

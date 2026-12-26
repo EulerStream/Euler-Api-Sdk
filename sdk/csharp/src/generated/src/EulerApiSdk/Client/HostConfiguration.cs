@@ -63,6 +63,10 @@ namespace EulerApiSdk.Client
             _jsonOptions.Converters.Add(new AvailableWebcastRankNameJsonConverter());
             _jsonOptions.Converters.Add(new AvailableWebcastRankNameNullableJsonConverter());
             _jsonOptions.Converters.Add(new CaptionJsonConverter());
+            _jsonOptions.Converters.Add(new ConnectRefusalDetailJsonConverter());
+            _jsonOptions.Converters.Add(new ConnectRefusalReasonJsonConverter());
+            _jsonOptions.Converters.Add(new ConnectRefusalReasonNullableJsonConverter());
+            _jsonOptions.Converters.Add(new ConnectRefusalResponseJsonConverter());
             _jsonOptions.Converters.Add(new CreateAlertRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateAlertResponseJsonConverter());
             _jsonOptions.Converters.Add(new CreateAlertTargetPayloadJsonConverter());
@@ -313,6 +317,9 @@ namespace EulerApiSdk.Client
             _jsonOptions.Converters.Add(new StableTikTokRoomUserJsonConverter());
             _jsonOptions.Converters.Add(new StableWebcastUserEarningsOutputJsonConverter());
             _jsonOptions.Converters.Add(new TestAlertTargetResponseJsonConverter());
+            _jsonOptions.Converters.Add(new TikTokAccountRestrictionDetailJsonConverter());
+            _jsonOptions.Converters.Add(new TikTokAccountRestrictionReasonJsonConverter());
+            _jsonOptions.Converters.Add(new TikTokAccountRestrictionReasonNullableJsonConverter());
             _jsonOptions.Converters.Add(new TikTokCatalogUserJsonConverter());
             _jsonOptions.Converters.Add(new TikTokCommentJsonConverter());
             _jsonOptions.Converters.Add(new TikTokCommentReplyToJsonConverter());

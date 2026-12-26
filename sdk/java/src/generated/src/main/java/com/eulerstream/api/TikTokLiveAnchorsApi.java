@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.eulerstream.model.ConnectRefusalResponse;
 import com.eulerstream.model.CreatorIdType;
 import com.eulerstream.model.GetAvailableDates503Response;
 import com.eulerstream.model.LiveAnalyticsUserInteractionsAPIResponse;
@@ -279,7 +280,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -389,7 +393,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -417,7 +424,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -447,7 +457,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>

@@ -2,7 +2,7 @@
 
 Euler Stream API
 - API version: dev
-  - Build date: 2026-12-21T23:06:46.246327-05:00[America/Toronto]
+  - Build date: 2026-12-25T22:32:15.821655-05:00[America/Toronto]
   - Generator version: 7.24.0
 
 Euler Stream API Documentation
@@ -140,7 +140,7 @@ Class | Method | HTTP request | Description
 *AuthenticationApi* | [**listKeys**](docs/AuthenticationApi.md#listKeys) | **GET** /accounts/{account_id}/api_keys/list | 
 *AuthenticationApi* | [**updateKey**](docs/AuthenticationApi.md#updateKey) | **PATCH** /accounts/{account_id}/api_keys/update | 
 *EBayLiveApi* | [**retrieveEbayRoomInfo**](docs/EBayLiveApi.md#retrieveEbayRoomInfo) | **GET** /ebay/{region}/live/rooms/{room_id}/room_info | 
-*EBayLiveApi* | [**retrieveEbayUserId**](docs/EBayLiveApi.md#retrieveEbayUserId) | **GET** /ebay/{region}/live/users/{unique_id}/room_id | 
+*EBayLiveApi* | [**retrieveEbayUserId**](docs/EBayLiveApi.md#retrieveEbayUserId) | **GET** /ebay/{region}/live/users/{unique_id}/room_id | Retrieve eBay room ID by seller
 *EBayLiveApi* | [**retrieveEbayUserRoomInfo**](docs/EBayLiveApi.md#retrieveEbayUserRoomInfo) | **GET** /ebay/{region}/live/users/{unique_id}/room_info | 
 *KickLiveApi* | [**retrieveKickRoomCover**](docs/KickLiveApi.md#retrieveKickRoomCover) | **GET** /kick/live/users/{unique_id}/room_cover | 
 *KickLiveApi* | [**retrieveKickRoomInfo**](docs/KickLiveApi.md#retrieveKickRoomInfo) | **GET** /kick/live/users/{unique_id}/room_info | 
@@ -287,6 +287,9 @@ Class | Method | HTTP request | Description
  - [AvailableRankingsResponse](docs/AvailableRankingsResponse.md)
  - [AvailableWebcastRankName](docs/AvailableWebcastRankName.md)
  - [Caption](docs/Caption.md)
+ - [ConnectRefusalDetail](docs/ConnectRefusalDetail.md)
+ - [ConnectRefusalReason](docs/ConnectRefusalReason.md)
+ - [ConnectRefusalResponse](docs/ConnectRefusalResponse.md)
  - [CreateAlertRequest](docs/CreateAlertRequest.md)
  - [CreateAlertResponse](docs/CreateAlertResponse.md)
  - [CreateAlertTargetPayload](docs/CreateAlertTargetPayload.md)
@@ -514,6 +517,8 @@ Class | Method | HTTP request | Description
  - [StableTikTokRoomUser](docs/StableTikTokRoomUser.md)
  - [StableWebcastUserEarningsOutput](docs/StableWebcastUserEarningsOutput.md)
  - [TestAlertTargetResponse](docs/TestAlertTargetResponse.md)
+ - [TikTokAccountRestrictionDetail](docs/TikTokAccountRestrictionDetail.md)
+ - [TikTokAccountRestrictionReason](docs/TikTokAccountRestrictionReason.md)
  - [TikTokCatalogUser](docs/TikTokCatalogUser.md)
  - [TikTokComment](docs/TikTokComment.md)
  - [TikTokCommentReplyTo](docs/TikTokCommentReplyTo.md)

@@ -83,7 +83,7 @@ Class | Method | HTTP request | Description
 *AuthenticationAPI* | [**ListKeys**](docs/AuthenticationAPI.md#listkeys) | **Get** /accounts/{account_id}/api_keys/list | 
 *AuthenticationAPI* | [**UpdateKey**](docs/AuthenticationAPI.md#updatekey) | **Patch** /accounts/{account_id}/api_keys/update | 
 *EBayLIVEAPI* | [**RetrieveEbayRoomInfo**](docs/EBayLIVEAPI.md#retrieveebayroominfo) | **Get** /ebay/{region}/live/rooms/{room_id}/room_info | 
-*EBayLIVEAPI* | [**RetrieveEbayUserId**](docs/EBayLIVEAPI.md#retrieveebayuserid) | **Get** /ebay/{region}/live/users/{unique_id}/room_id | 
+*EBayLIVEAPI* | [**RetrieveEbayUserId**](docs/EBayLIVEAPI.md#retrieveebayuserid) | **Get** /ebay/{region}/live/users/{unique_id}/room_id | Retrieve eBay room ID by seller
 *EBayLIVEAPI* | [**RetrieveEbayUserRoomInfo**](docs/EBayLIVEAPI.md#retrieveebayuserroominfo) | **Get** /ebay/{region}/live/users/{unique_id}/room_info | 
 *KickLIVEAPI* | [**RetrieveKickRoomCover**](docs/KickLIVEAPI.md#retrievekickroomcover) | **Get** /kick/live/users/{unique_id}/room_cover | 
 *KickLIVEAPI* | [**RetrieveKickRoomInfo**](docs/KickLIVEAPI.md#retrievekickroominfo) | **Get** /kick/live/users/{unique_id}/room_info | 
@@ -230,6 +230,9 @@ Class | Method | HTTP request | Description
  - [AvailableRankingsResponse](docs/AvailableRankingsResponse.md)
  - [AvailableWebcastRankName](docs/AvailableWebcastRankName.md)
  - [Caption](docs/Caption.md)
+ - [ConnectRefusalDetail](docs/ConnectRefusalDetail.md)
+ - [ConnectRefusalReason](docs/ConnectRefusalReason.md)
+ - [ConnectRefusalResponse](docs/ConnectRefusalResponse.md)
  - [CreateAlertRequest](docs/CreateAlertRequest.md)
  - [CreateAlertResponse](docs/CreateAlertResponse.md)
  - [CreateAlertTargetPayload](docs/CreateAlertTargetPayload.md)
@@ -457,6 +460,8 @@ Class | Method | HTTP request | Description
  - [StableTikTokRoomUser](docs/StableTikTokRoomUser.md)
  - [StableWebcastUserEarningsOutput](docs/StableWebcastUserEarningsOutput.md)
  - [TestAlertTargetResponse](docs/TestAlertTargetResponse.md)
+ - [TikTokAccountRestrictionDetail](docs/TikTokAccountRestrictionDetail.md)
+ - [TikTokAccountRestrictionReason](docs/TikTokAccountRestrictionReason.md)
  - [TikTokCatalogUser](docs/TikTokCatalogUser.md)
  - [TikTokComment](docs/TikTokComment.md)
  - [TikTokCommentReplyTo](docs/TikTokCommentReplyTo.md)

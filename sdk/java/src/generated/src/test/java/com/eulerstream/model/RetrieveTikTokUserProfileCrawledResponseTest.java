@@ -13,6 +13,7 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.TikTokAccountRestrictionDetail;
 import com.eulerstream.model.TikTokUserProfile;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -60,6 +61,14 @@ public class RetrieveTikTokUserProfileCrawledResponseTest {
     @Test
     public void userTest() {
         // TODO: test user
+    }
+
+    /**
+     * Test the property 'detail'
+     */
+    @Test
+    public void detailTest() {
+        // TODO: test detail
     }
 
 }

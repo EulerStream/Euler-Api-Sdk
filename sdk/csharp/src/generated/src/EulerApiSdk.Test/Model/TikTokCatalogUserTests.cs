@@ -135,6 +135,15 @@ namespace EulerApiSdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Country'
+        /// </summary>
+        [Fact]
+        public void CountryTest()
+        {
+            // TODO unit test for the property 'Country'
+        }
+
+        /// <summary>
         /// Test the property 'AvatarUpdatedAt'
         /// </summary>
         [Fact]

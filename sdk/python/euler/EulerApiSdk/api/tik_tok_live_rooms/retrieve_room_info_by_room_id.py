@@ -48,10 +48,20 @@ def _parse_response(
 
         return response_200
 
+    if response.status_code == 403:
+        response_403 = WebcastRoomInfoByRoomIdRouteResponse.from_dict(response.json())
+
+        return response_403
+
     if response.status_code == 429:
         response_429 = RetrieveRoomInfoByRoomIdResponse429.from_dict(response.json())
 
         return response_429
+
+    if response.status_code == 451:
+        response_451 = WebcastRoomInfoByRoomIdRouteResponse.from_dict(response.json())
+
+        return response_451
 
     if response.status_code == 500:
         response_500 = RetrieveRoomInfoByRoomIdResponse500.from_dict(response.json())

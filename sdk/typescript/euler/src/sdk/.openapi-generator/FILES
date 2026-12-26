@@ -25,6 +25,9 @@ docs/AvailableDatesResponse.md
 docs/AvailableRankingsResponse.md
 docs/AvailableWebcastRankName.md
 docs/Caption.md
+docs/ConnectRefusalDetail.md
+docs/ConnectRefusalReason.md
+docs/ConnectRefusalResponse.md
 docs/CreateAlertRequest.md
 docs/CreateAlertResponse.md
 docs/CreateAlertTargetPayload.md
@@ -256,6 +259,8 @@ docs/StableTikTokRoom.md
 docs/StableTikTokRoomUser.md
 docs/StableWebcastUserEarningsOutput.md
 docs/TestAlertTargetResponse.md
+docs/TikTokAccountRestrictionDetail.md
+docs/TikTokAccountRestrictionReason.md
 docs/TikTokApi.md
 docs/TikTokCaptchasApi.md
 docs/TikTokCatalogUser.md

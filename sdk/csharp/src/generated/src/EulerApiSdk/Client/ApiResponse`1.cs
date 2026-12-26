@@ -221,6 +221,26 @@ namespace EulerApiSdk.Client
     /// An interface for responses of type 
     /// </summary>
     /// <typeparam name="TType"></typeparam>
+    public interface IForbidden<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is Forbidden
+        /// </summary>
+        /// <returns></returns>
+        TType Forbidden();
+
+        /// <summary>
+        /// Returns true if the response is Forbidden and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryForbidden([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
     public interface IServiceUnavailable<TType> : IApiResponse
     {
         /// <summary>
@@ -261,6 +281,26 @@ namespace EulerApiSdk.Client
     /// An interface for responses of type 
     /// </summary>
     /// <typeparam name="TType"></typeparam>
+    public interface IUnavailableForLegalReasons<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is UnavailableForLegalReasons
+        /// </summary>
+        /// <returns></returns>
+        TType UnavailableForLegalReasons();
+
+        /// <summary>
+        /// Returns true if the response is UnavailableForLegalReasons and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryUnavailableForLegalReasons([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
     public interface IInternalServerError<TType> : IApiResponse
     {
         /// <summary>
@@ -275,5 +315,25 @@ namespace EulerApiSdk.Client
         /// <param name="result"></param>
         /// <returns></returns>
         bool TryInternalServerError([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface INotFound<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is NotFound
+        /// </summary>
+        /// <returns></returns>
+        TType NotFound();
+
+        /// <summary>
+        /// Returns true if the response is NotFound and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryNotFound([NotNullWhen(true)]out TType? result);
     }
 }

@@ -21,11 +21,13 @@ type RoomResolutionReason string
 // List of RoomResolutionReason
 const (
 	ROOM_RESOLUTION_REASON_NO_LIVE_PROFILE RoomResolutionReason = "no_live_profile"
+	ROOM_RESOLUTION_REASON_LIVE_RESTRICTED RoomResolutionReason = "live_restricted"
 )
 
 // All allowed values of RoomResolutionReason enum
 var AllowedRoomResolutionReasonEnumValues = []RoomResolutionReason{
 	"no_live_profile",
+	"live_restricted",
 }
 
 func (v *RoomResolutionReason) UnmarshalJSON(src []byte) error {

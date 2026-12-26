@@ -111,6 +111,8 @@ docs/SignedJWTConfigurationCdn.md
 docs/SignedJWTConfigurationMetadata.md
 docs/SignedJWTConfigurationWebSocketData.md
 docs/SignedJWTConfigurationWebSockets.md
+docs/TikTokAccountRestrictionDetail.md
+docs/TikTokAccountRestrictionReason.md
 docs/TikTokApi.md
 docs/TikTokCaptchasApi.md
 docs/TikTokCatalogUser.md

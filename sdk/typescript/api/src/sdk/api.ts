@@ -68,6 +68,7 @@ export const AccountScopes = {
     NUMBER_11: 11,
     NUMBER_8: 8,
     NUMBER_6: 6,
+    NUMBER_25: 25,
     NUMBER_7: 7,
     NUMBER_12: 12,
     NUMBER_13: 13,
@@ -93,7 +94,7 @@ export interface AccountWithPermissionsSafe {
     'max_alerts': number;
     'max_websockets': number;
     /**
-     * Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+     * Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.
      */
     'max_daily_rooms': number | null;
     /**
@@ -710,6 +711,10 @@ export interface RetrieveTikTokUserBasicResponse {
     'code': number;
     'message'?: string;
     'user'?: TikTokUserBasicUser;
+    /**
+     * Why TikTok withholds the account, present only when it does. The answer\'s `code` stays 401 or 403.
+     */
+    'detail'?: TikTokAccountRestrictionDetail;
 }
 export interface RetrieveTikTokUserInfoResponse {
     'code': number;
@@ -737,11 +742,19 @@ export interface RetrieveTikTokUserProfileCrawledResponse {
     'code': number;
     'message'?: string;
     'user'?: TikTokUserProfile;
+    /**
+     * Why TikTok withholds the account, present only when it does. The answer\'s `code` stays 401 or 403.
+     */
+    'detail'?: TikTokAccountRestrictionDetail;
 }
 export interface RetrieveTikTokUserProfileResponse {
     'code': number;
     'message'?: string;
     'user'?: TikTokUserProfile;
+    /**
+     * Why TikTok withholds the account, present only when it does. The answer\'s `code` stays 401 or 403.
+     */
+    'detail'?: TikTokAccountRestrictionDetail;
 }
 export interface RetrieveTikTokUserRegionResponse {
     'code': number;
@@ -1077,6 +1090,23 @@ export interface SignedJWTConfigurationWebSockets {
     'enabled': boolean;
     'config': SignedJWTConfigurationWebSocketData | null;
 }
+export interface TikTokAccountRestrictionDetail {
+    /**
+     * Why TikTok withholds the account. `audience_controls`: the account limits its audience with TikTok\'s audience controls, for example to adults, so TikTok does not show it to a signed-out viewer (TikTok code 209002). `ftc`: TikTok withholds the account under its rules for children\'s accounts (TikTok code 10223, USER_FTC). Either is the account\'s own setting or standing, and every request for it gets the same answer. More reasons may be added; treat one you do not recognize as informational.
+     */
+    'reason': TikTokAccountRestrictionReason;
+}
+
+
+
+export const TikTokAccountRestrictionReason = {
+    AudienceControls: 'audience_controls',
+    Ftc: 'ftc',
+} as const;
+
+export type TikTokAccountRestrictionReason = typeof TikTokAccountRestrictionReason[keyof typeof TikTokAccountRestrictionReason];
+
+
 export interface TikTokCatalogUser {
     /**
      * The numeric TikTok user ID.
@@ -1102,6 +1132,10 @@ export interface TikTokCatalogUser {
      * The following count as last recorded, when known.
      */
     'following_count': number | null;
+    /**
+     * The user\'s country as a two-letter ISO 3166-1 code, when known.
+     */
+    'country': string | null;
     /**
      * Whether the catalog holds a copy of the user\'s avatar.
      */
@@ -5650,7 +5684,7 @@ export const TikTokUsersApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
          * @param {string} query The handle or display name text to search for: 3 to 256 characters.
          * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
          * @param {*} [options] Override http request option.
@@ -5869,7 +5903,7 @@ export const TikTokUsersApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
          * @param {string} query The handle or display name text to search for: 3 to 256 characters.
          * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
          * @param {*} [options] Override http request option.
@@ -6018,7 +6052,7 @@ export const TikTokUsersApiFactory = function (configuration?: Configuration, ba
             return localVarFp.retrieveTikTokUsersCatalogUsername(uniqueId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
          * @param {string} query The handle or display name text to search for: 3 to 256 characters.
          * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
          * @param {*} [options] Override http request option.
@@ -6174,7 +6208,7 @@ export class TikTokUsersApi extends BaseAPI {
     }
 
     /**
-     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
      * @param {string} query The handle or display name text to search for: 3 to 256 characters.
      * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
      * @param {*} [options] Override http request option.

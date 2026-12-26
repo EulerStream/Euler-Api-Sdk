@@ -23,8 +23,8 @@ class AccountWithPermissionsSafe:
         webhook_secret (str):
         max_alerts (float):
         max_websockets (float):
-        max_daily_rooms (float | None): Distinct TikTok LIVE rooms the account may connect to per UTC day; null is
-            unlimited.
+        max_daily_rooms (float | None): Distinct LIVE rooms the account may connect to per UTC day, across every
+            platform; null is unlimited.
         daily_rooms_grandfathered_until (datetime.datetime | None): Until this time, a max_daily_rooms of 1,000 or more
             is not enforced; null when the account is not grandfathered.
         expires_at (datetime.datetime | None):

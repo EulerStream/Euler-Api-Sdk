@@ -260,6 +260,8 @@
     "SignedJWTConfigurationWebSocketData",
     "SignedJWTConfigurationWebSocketDataAllowedChannelsType0",
     "SignedJWTConfigurationWebSockets",
+    "TikTokAccountRestrictionDetail",
+    "TikTokAccountRestrictionReason",
     "TikTokCatalogUser",
     "TikTokComment",
     "TikTokCommentReplyTo",

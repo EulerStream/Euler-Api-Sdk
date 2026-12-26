@@ -23,6 +23,9 @@ docs/AuthenticationApi.md
 docs/AvailableDatesResponse.md
 docs/AvailableRankingsResponse.md
 docs/AvailableWebcastRankName.md
+docs/ConnectRefusalDetail.md
+docs/ConnectRefusalReason.md
+docs/ConnectRefusalResponse.md
 docs/CreateAlertRequest.md
 docs/CreateAlertResponse.md
 docs/CreateAlertTargetPayload.md

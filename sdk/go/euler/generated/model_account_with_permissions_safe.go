@@ -29,7 +29,7 @@ type AccountWithPermissionsSafe struct {
 	WebhookSecret string `json:"webhook_secret"`
 	MaxAlerts float64 `json:"max_alerts"`
 	MaxWebsockets float64 `json:"max_websockets"`
-	// Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+	// Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.
 	MaxDailyRooms NullableFloat64 `json:"max_daily_rooms"`
 	// Until this time, a max_daily_rooms of 1,000 or more is not enforced; null when the account is not grandfathered.
 	DailyRoomsGrandfatheredUntil NullableTime `json:"daily_rooms_grandfathered_until"`

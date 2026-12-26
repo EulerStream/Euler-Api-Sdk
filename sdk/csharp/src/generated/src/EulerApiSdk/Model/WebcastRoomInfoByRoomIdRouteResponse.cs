@@ -39,8 +39,9 @@ namespace EulerApiSdk.Model
         /// <param name="message">message</param>
         /// <param name="source">Which source produced &#x60;data&#x60;. &#x60;CACHE&#x60; means the room came from the cache.</param>
         /// <param name="data">data</param>
+        /// <param name="detail">Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer&#39;s &#x60;code&#x60; is then 403, or 451 where the region is the cause.</param>
         [JsonConstructor]
-        public WebcastRoomInfoByRoomIdRouteResponse(double code, bool ok, List<string> routesAttempted, Option<string?> message = default, RoomInfoFetchApiRoute? source = default, StableTikTokLiveUser? data = default)
+        public WebcastRoomInfoByRoomIdRouteResponse(double code, bool ok, List<string> routesAttempted, Option<string?> message = default, RoomInfoFetchApiRoute? source = default, StableTikTokLiveUser? data = default, Option<ConnectRefusalDetail?> detail = default)
         {
             Code = code;
             Ok = ok;
@@ -48,6 +49,7 @@ namespace EulerApiSdk.Model
             MessageOption = message;
             Source = source;
             Data = data;
+            DetailOption = detail;
             OnCreated();
         }
 
@@ -98,6 +100,20 @@ namespace EulerApiSdk.Model
         public StableTikTokLiveUser? Data { get; set; }
 
         /// <summary>
+        /// Used to track the state of Detail
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ConnectRefusalDetail?> DetailOption { get; private set; }
+
+        /// <summary>
+        /// Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer&#39;s &#x60;code&#x60; is then 403, or 451 where the region is the cause.
+        /// </summary>
+        /// <value>Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer&#39;s &#x60;code&#x60; is then 403, or 451 where the region is the cause.</value>
+        [JsonPropertyName("detail")]
+        public ConnectRefusalDetail? Detail { get { return this.DetailOption.Value; } set { this.DetailOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -111,6 +127,7 @@ namespace EulerApiSdk.Model
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
+            sb.Append("  Detail: ").Append(Detail).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -164,6 +181,7 @@ namespace EulerApiSdk.Model
             Option<string?> message = default;
             Option<RoomInfoFetchApiRoute?> source = default;
             Option<StableTikTokLiveUser?> data = default;
+            Option<ConnectRefusalDetail?> detail = default;
 
             while (utf8JsonReader.Read())
             {
@@ -198,6 +216,9 @@ namespace EulerApiSdk.Model
                         case "data":
                             data = new Option<StableTikTokLiveUser?>(JsonSerializer.Deserialize<StableTikTokLiveUser>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "detail":
+                            detail = new Option<ConnectRefusalDetail?>(JsonSerializer.Deserialize<ConnectRefusalDetail>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -231,7 +252,10 @@ namespace EulerApiSdk.Model
             if (message.IsSet && message.Value == null)
                 throw new ArgumentNullException(nameof(message), "Property is not nullable for class WebcastRoomInfoByRoomIdRouteResponse.");
 
-            return new WebcastRoomInfoByRoomIdRouteResponse(code.Value!.Value!, ok.Value!.Value!, routesAttempted.Value!, message, source.Value!, data.Value!);
+            if (detail.IsSet && detail.Value == null)
+                throw new ArgumentNullException(nameof(detail), "Property is not nullable for class WebcastRoomInfoByRoomIdRouteResponse.");
+
+            return new WebcastRoomInfoByRoomIdRouteResponse(code.Value!.Value!, ok.Value!.Value!, routesAttempted.Value!, message, source.Value!, data.Value!, detail);
         }
 
         /// <summary>
@@ -264,6 +288,9 @@ namespace EulerApiSdk.Model
             if (webcastRoomInfoByRoomIdRouteResponse.MessageOption.IsSet && webcastRoomInfoByRoomIdRouteResponse.Message == null)
                 throw new ArgumentNullException(nameof(webcastRoomInfoByRoomIdRouteResponse.Message), "Property is required for class WebcastRoomInfoByRoomIdRouteResponse.");
 
+            if (webcastRoomInfoByRoomIdRouteResponse.DetailOption.IsSet && webcastRoomInfoByRoomIdRouteResponse.Detail == null)
+                throw new ArgumentNullException(nameof(webcastRoomInfoByRoomIdRouteResponse.Detail), "Property is required for class WebcastRoomInfoByRoomIdRouteResponse.");
+
             writer.WriteNumber("code", webcastRoomInfoByRoomIdRouteResponse.Code);
 
             writer.WriteBoolean("ok", webcastRoomInfoByRoomIdRouteResponse.Ok);
@@ -291,6 +318,11 @@ namespace EulerApiSdk.Model
             }
             else
                 writer.WriteNull("data");
+            if (webcastRoomInfoByRoomIdRouteResponse.DetailOption.IsSet)
+            {
+                writer.WritePropertyName("detail");
+                JsonSerializer.Serialize(writer, webcastRoomInfoByRoomIdRouteResponse.Detail, jsonSerializerOptions);
+            }
         }
     }
 }

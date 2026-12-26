@@ -216,7 +216,7 @@ namespace EulerApiSdk.Api
     /// <summary>
     /// The <see cref="IFetchWebcastURLApiResponse"/>
     /// </summary>
-    public interface IFetchWebcastURLApiResponse : EulerApiSdk.Client.IApiResponse, IOk<Object?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    public interface IFetchWebcastURLApiResponse : EulerApiSdk.Client.IApiResponse, IOk<Object?>, IForbidden<EulerApiSdk.Model.ConnectRefusalResponse?>, INotFound<EulerApiSdk.Model.ConnectRefusalResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IUnavailableForLegalReasons<EulerApiSdk.Model.ConnectRefusalResponse?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -225,10 +225,28 @@ namespace EulerApiSdk.Api
         bool IsOk { get; }
 
         /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
         /// Returns true if the response is 429 TooManyRequests
         /// </summary>
         /// <returns></returns>
         bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 451 UnavailableForLegalReasons
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnavailableForLegalReasons { get; }
 
         /// <summary>
         /// Returns true if the response is 500 InternalServerError
@@ -306,7 +324,7 @@ namespace EulerApiSdk.Api
     /// <summary>
     /// The <see cref="IRetrieveRoomInfoByRoomIdApiResponse"/>
     /// </summary>
-    public interface IRetrieveRoomInfoByRoomIdApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    public interface IRetrieveRoomInfoByRoomIdApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, IForbidden<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IUnavailableForLegalReasons<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -315,10 +333,22 @@ namespace EulerApiSdk.Api
         bool IsOk { get; }
 
         /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
         /// Returns true if the response is 429 TooManyRequests
         /// </summary>
         /// <returns></returns>
         bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 451 UnavailableForLegalReasons
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnavailableForLegalReasons { get; }
 
         /// <summary>
         /// Returns true if the response is 500 InternalServerError
@@ -918,6 +948,82 @@ namespace EulerApiSdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.ConnectRefusalResponse? Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.ConnectRefusalResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out EulerApiSdk.Model.ConnectRefusalResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.ConnectRefusalResponse? NotFound()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.ConnectRefusalResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound([NotNullWhen(true)]out EulerApiSdk.Model.ConnectRefusalResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 429 TooManyRequests
             /// </summary>
             /// <returns></returns>
@@ -950,6 +1056,44 @@ namespace EulerApiSdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnavailableForLegalReasons => 451 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.ConnectRefusalResponse? UnavailableForLegalReasons()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnavailableForLegalReasons
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.ConnectRefusalResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnavailableForLegalReasons([NotNullWhen(true)]out EulerApiSdk.Model.ConnectRefusalResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnavailableForLegalReasons();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)451);
                 }
 
                 return result != null;
@@ -2110,6 +2254,44 @@ namespace EulerApiSdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 429 TooManyRequests
             /// </summary>
             /// <returns></returns>
@@ -2142,6 +2324,44 @@ namespace EulerApiSdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnavailableForLegalReasons => 451 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? UnavailableForLegalReasons()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnavailableForLegalReasons
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnavailableForLegalReasons([NotNullWhen(true)]out EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnavailableForLegalReasons();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)451);
                 }
 
                 return result != null;

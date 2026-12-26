@@ -64,10 +64,10 @@ namespace EulerApiSdk.Api
         Task<IRetrieveEbayRoomInfoApiResponse?> RetrieveEbayRoomInfoOrDefaultAsync(EbayRegion region, string roomId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Retrieve eBay room ID by seller
         /// </summary>
         /// <remarks>
-        /// Retrieve the live eBay Live event id (the room id) of an eBay seller&#39;s currently live event in a marketplace by their username. Scans that marketplace&#39;s live events, so it answers 404 when the seller has no live event (whether offline or unknown).
+        /// Find a seller&#39;s current eBay LIVE event by username and return its ID as &#x60;room_id&#x60;. Returns 404 if the seller has no live event in this marketplace.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="region">The eBay marketplace region to query. One of US, GB, CA, AU, FR, DE, IT or ES.</param>
@@ -77,10 +77,10 @@ namespace EulerApiSdk.Api
         Task<IRetrieveEbayUserIdApiResponse> RetrieveEbayUserIdAsync(EbayRegion region, string uniqueId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Retrieve eBay room ID by seller
         /// </summary>
         /// <remarks>
-        /// Retrieve the live eBay Live event id (the room id) of an eBay seller&#39;s currently live event in a marketplace by their username. Scans that marketplace&#39;s live events, so it answers 404 when the seller has no live event (whether offline or unknown).
+        /// Find a seller&#39;s current eBay LIVE event by username and return its ID as &#x60;room_id&#x60;. Returns 404 if the seller has no live event in this marketplace.
         /// </remarks>
         /// <param name="region">The eBay marketplace region to query. One of US, GB, CA, AU, FR, DE, IT or ES.</param>
         /// <param name="uniqueId">The eBay seller&#39;s username, without @.</param>
@@ -698,7 +698,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorRetrieveEbayUserId(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, EbayRegion region, string uniqueId);
 
         /// <summary>
-        ///  Retrieve the live eBay Live event id (the room id) of an eBay seller&#39;s currently live event in a marketplace by their username. Scans that marketplace&#39;s live events, so it answers 404 when the seller has no live event (whether offline or unknown).
+        /// Retrieve eBay room ID by seller Find a seller&#39;s current eBay LIVE event by username and return its ID as &#x60;room_id&#x60;. Returns 404 if the seller has no live event in this marketplace.
         /// </summary>
         /// <param name="region">The eBay marketplace region to query. One of US, GB, CA, AU, FR, DE, IT or ES.</param>
         /// <param name="uniqueId">The eBay seller&#39;s username, without @.</param>
@@ -717,7 +717,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Retrieve the live eBay Live event id (the room id) of an eBay seller&#39;s currently live event in a marketplace by their username. Scans that marketplace&#39;s live events, so it answers 404 when the seller has no live event (whether offline or unknown).
+        /// Retrieve eBay room ID by seller Find a seller&#39;s current eBay LIVE event by username and return its ID as &#x60;room_id&#x60;. Returns 404 if the seller has no live event in this marketplace.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="region">The eBay marketplace region to query. One of US, GB, CA, AU, FR, DE, IT or ES.</param>

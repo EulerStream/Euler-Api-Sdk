@@ -49,6 +49,9 @@ docs/models/AvailableDatesResponse.md
 docs/models/AvailableRankingsResponse.md
 docs/models/AvailableWebcastRankName.md
 docs/models/Caption.md
+docs/models/ConnectRefusalDetail.md
+docs/models/ConnectRefusalReason.md
+docs/models/ConnectRefusalResponse.md
 docs/models/CreateAlertRequest.md
 docs/models/CreateAlertResponse.md
 docs/models/CreateAlertTargetPayload.md
@@ -276,6 +279,8 @@ docs/models/StableTikTokRoom.md
 docs/models/StableTikTokRoomUser.md
 docs/models/StableWebcastUserEarningsOutput.md
 docs/models/TestAlertTargetResponse.md
+docs/models/TikTokAccountRestrictionDetail.md
+docs/models/TikTokAccountRestrictionReason.md
 docs/models/TikTokCatalogUser.md
 docs/models/TikTokComment.md
 docs/models/TikTokCommentReplyTo.md
@@ -569,6 +574,9 @@ src/EulerApiSdk.Test/Model/AvailableDatesResponseTests.cs
 src/EulerApiSdk.Test/Model/AvailableRankingsResponseTests.cs
 src/EulerApiSdk.Test/Model/AvailableWebcastRankNameTests.cs
 src/EulerApiSdk.Test/Model/CaptionTests.cs
+src/EulerApiSdk.Test/Model/ConnectRefusalDetailTests.cs
+src/EulerApiSdk.Test/Model/ConnectRefusalReasonTests.cs
+src/EulerApiSdk.Test/Model/ConnectRefusalResponseTests.cs
 src/EulerApiSdk.Test/Model/CreateAlertRequestTests.cs
 src/EulerApiSdk.Test/Model/CreateAlertResponseTests.cs
 src/EulerApiSdk.Test/Model/CreateAlertTargetPayloadTests.cs
@@ -796,6 +804,8 @@ src/EulerApiSdk.Test/Model/StableTikTokRoomTests.cs
 src/EulerApiSdk.Test/Model/StableTikTokRoomUserTests.cs
 src/EulerApiSdk.Test/Model/StableWebcastUserEarningsOutputTests.cs
 src/EulerApiSdk.Test/Model/TestAlertTargetResponseTests.cs
+src/EulerApiSdk.Test/Model/TikTokAccountRestrictionDetailTests.cs
+src/EulerApiSdk.Test/Model/TikTokAccountRestrictionReasonTests.cs
 src/EulerApiSdk.Test/Model/TikTokCatalogUserTests.cs
 src/EulerApiSdk.Test/Model/TikTokCommentReplyToTests.cs
 src/EulerApiSdk.Test/Model/TikTokCommentTests.cs
@@ -1111,6 +1121,9 @@ src/EulerApiSdk/Model/AvailableDatesResponse.cs
 src/EulerApiSdk/Model/AvailableRankingsResponse.cs
 src/EulerApiSdk/Model/AvailableWebcastRankName.cs
 src/EulerApiSdk/Model/Caption.cs
+src/EulerApiSdk/Model/ConnectRefusalDetail.cs
+src/EulerApiSdk/Model/ConnectRefusalReason.cs
+src/EulerApiSdk/Model/ConnectRefusalResponse.cs
 src/EulerApiSdk/Model/CreateAlertRequest.cs
 src/EulerApiSdk/Model/CreateAlertResponse.cs
 src/EulerApiSdk/Model/CreateAlertTargetPayload.cs
@@ -1338,6 +1351,8 @@ src/EulerApiSdk/Model/StableTikTokRoom.cs
 src/EulerApiSdk/Model/StableTikTokRoomUser.cs
 src/EulerApiSdk/Model/StableWebcastUserEarningsOutput.cs
 src/EulerApiSdk/Model/TestAlertTargetResponse.cs
+src/EulerApiSdk/Model/TikTokAccountRestrictionDetail.cs
+src/EulerApiSdk/Model/TikTokAccountRestrictionReason.cs
 src/EulerApiSdk/Model/TikTokCatalogUser.cs
 src/EulerApiSdk/Model/TikTokComment.cs
 src/EulerApiSdk/Model/TikTokCommentReplyTo.cs

@@ -26,9 +26,9 @@ using EulerApiSdk.Client;
 namespace EulerApiSdk.Model
 {
     /// <summary>
-    /// Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
+    /// Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders; &#x60;LATEST_ROOM&#x60; is the creator&#39;s latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.
     /// </summary>
-    /// <value>Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.</value>
+    /// <value>Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders; &#x60;LATEST_ROOM&#x60; is the creator&#39;s latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.</value>
     public enum RoomInfoFetchApiRoute {
         /// <summary>
         /// Enum CACHE for value: CACHE
@@ -58,7 +58,12 @@ namespace EulerApiSdk.Model
         /// <summary>
         /// Enum HTML for value: HTML
         /// </summary>
-        HTML = 6
+        HTML = 6,
+
+        /// <summary>
+        /// Enum LATESTROOM for value: LATEST_ROOM
+        /// </summary>
+        LATESTROOM = 7
     }
 
     /// <summary>
@@ -91,6 +96,9 @@ namespace EulerApiSdk.Model
             if (value.Equals("HTML"))
                 return RoomInfoFetchApiRoute.HTML;
 
+            if (value.Equals("LATEST_ROOM"))
+                return RoomInfoFetchApiRoute.LATESTROOM;
+
             throw new NotImplementedException($"Could not convert value to type RoomInfoFetchApiRoute: '{value}'");
         }
 
@@ -118,6 +126,9 @@ namespace EulerApiSdk.Model
 
             if (value.Equals("HTML"))
                 return RoomInfoFetchApiRoute.HTML;
+
+            if (value.Equals("LATEST_ROOM"))
+                return RoomInfoFetchApiRoute.LATESTROOM;
 
             return null;
         }
@@ -147,6 +158,9 @@ namespace EulerApiSdk.Model
 
             if (value == RoomInfoFetchApiRoute.HTML)
                 return "HTML";
+
+            if (value == RoomInfoFetchApiRoute.LATESTROOM)
+                return "LATEST_ROOM";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

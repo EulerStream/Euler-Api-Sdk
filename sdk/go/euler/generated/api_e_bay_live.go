@@ -191,9 +191,9 @@ func (r ApiRetrieveEbayUserIdRequest) Execute() (*RetrieveEbayUserIdResponse, *h
 }
 
 /*
-RetrieveEbayUserId Method for RetrieveEbayUserId
+RetrieveEbayUserId Retrieve eBay room ID by seller
 
-Retrieve the live eBay Live event id (the room id) of an eBay seller's currently live event in a marketplace by their username. Scans that marketplace's live events, so it answers 404 when the seller has no live event (whether offline or unknown).
+Find a seller's current eBay LIVE event by username and return its ID as `room_id`. Returns 404 if the seller has no live event in this marketplace.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param region The eBay marketplace region to query. One of US, GB, CA, AU, FR, DE, IT or ES.

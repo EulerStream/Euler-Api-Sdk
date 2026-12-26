@@ -39,7 +39,7 @@ namespace EulerApiSdk.Model
         /// <param name="message">message</param>
         /// <param name="source">Which source produced &#x60;data&#x60;. &#x60;CACHE&#x60; means the room came from the cache; &#x60;ALERTS&#x60; means the live check answered offline and no room was fetched.</param>
         /// <param name="data">data</param>
-        /// <param name="detail">Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.</param>
+        /// <param name="detail">Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.</param>
         [JsonConstructor]
         public WebcastRoomInfoRouteResponse(double code, bool ok, List<string> routesAttempted, Option<string?> message = default, RoomInfoFetchApiRoute? source = default, StableTikTokLiveUser? data = default, RoomResolutionDetail? detail = default)
         {
@@ -100,9 +100,9 @@ namespace EulerApiSdk.Model
         public StableTikTokLiveUser? Data { get; set; }
 
         /// <summary>
-        /// Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+        /// Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
         /// </summary>
-        /// <value>Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.</value>
+        /// <value>Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.</value>
         [JsonPropertyName("detail")]
         public RoomResolutionDetail? Detail { get; set; }
 

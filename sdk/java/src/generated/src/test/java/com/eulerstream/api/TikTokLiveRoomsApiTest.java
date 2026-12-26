@@ -14,6 +14,7 @@
 package com.eulerstream.api;
 
 import com.eulerstream.ApiException;
+import com.eulerstream.model.ConnectRefusalResponse;
 import com.eulerstream.model.GetAvailableDates503Response;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;

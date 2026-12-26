@@ -49,7 +49,7 @@ import com.eulerstream.JSON;
 /**
  * RoomResolutionDetail
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:32:15.821655-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class RoomResolutionDetail {
   public static final String SERIALIZED_NAME_REASON = "reason";
   @SerializedName(SERIALIZED_NAME_REASON)
@@ -65,7 +65,7 @@ public class RoomResolutionDetail {
   }
 
   /**
-   * Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.
+   * Why the answer came out as it did. &#x60;no_live_profile&#x60;: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. &#x60;live_restricted&#x60;: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; &#x60;message&#x60; says which. More reasons may be added; treat one you do not recognize as informational.
    * @return reason
    */
   @javax.annotation.Nonnull

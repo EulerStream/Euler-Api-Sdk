@@ -53,6 +53,9 @@ docs/AvailableDatesResponse.md
 docs/AvailableRankingsResponse.md
 docs/AvailableWebcastRankName.md
 docs/Caption.md
+docs/ConnectRefusalDetail.md
+docs/ConnectRefusalReason.md
+docs/ConnectRefusalResponse.md
 docs/CreateAlertRequest.md
 docs/CreateAlertResponse.md
 docs/CreateAlertTargetPayload.md
@@ -285,6 +288,8 @@ docs/StableTikTokRoomUser.md
 docs/StableWebcastUserEarningsOutput.md
 docs/TestAlertTargetResponse.md
 docs/TikTokAPI.md
+docs/TikTokAccountRestrictionDetail.md
+docs/TikTokAccountRestrictionReason.md
 docs/TikTokCaptchasAPI.md
 docs/TikTokCatalogUser.md
 docs/TikTokComment.md
@@ -568,6 +573,9 @@ model_available_dates_response.go
 model_available_rankings_response.go
 model_available_webcast_rank_name.go
 model_caption.go
+model_connect_refusal_detail.go
+model_connect_refusal_reason.go
+model_connect_refusal_response.go
 model_create_alert_request.go
 model_create_alert_response.go
 model_create_alert_target_payload.go
@@ -795,6 +803,8 @@ model_stable_tik_tok_room.go
 model_stable_tik_tok_room_user.go
 model_stable_webcast_user_earnings_output.go
 model_test_alert_target_response.go
+model_tik_tok_account_restriction_detail.go
+model_tik_tok_account_restriction_reason.go
 model_tik_tok_catalog_user.go
 model_tik_tok_comment.go
 model_tik_tok_comment_reply_to.go

@@ -38,6 +38,9 @@ from .complete_shapes_captcha_response_500 import CompleteShapesCaptchaResponse5
 from .complete_whirl_captcha_body import CompleteWhirlCaptchaBody
 from .complete_whirl_captcha_response_429 import CompleteWhirlCaptchaResponse429
 from .complete_whirl_captcha_response_500 import CompleteWhirlCaptchaResponse500
+from .connect_refusal_detail import ConnectRefusalDetail
+from .connect_refusal_reason import ConnectRefusalReason
+from .connect_refusal_response import ConnectRefusalResponse
 from .create_alert_body import CreateAlertBody
 from .create_alert_response import CreateAlertResponse
 from .create_alert_response_429 import CreateAlertResponse429
@@ -626,6 +629,8 @@ from .stable_webcast_user_earnings_output_earnings_estimate_currency import (
 from .test_alert_target_response import TestAlertTargetResponse
 from .test_alert_target_response_429 import TestAlertTargetResponse429
 from .test_alert_target_response_500 import TestAlertTargetResponse500
+from .tik_tok_account_restriction_detail import TikTokAccountRestrictionDetail
+from .tik_tok_account_restriction_reason import TikTokAccountRestrictionReason
 from .tik_tok_catalog_user import TikTokCatalogUser
 from .tik_tok_comment import TikTokComment
 from .tik_tok_comment_reply_to import TikTokCommentReplyTo
@@ -1025,6 +1030,9 @@ __all__ = (
     "CompleteWhirlCaptchaBody",
     "CompleteWhirlCaptchaResponse429",
     "CompleteWhirlCaptchaResponse500",
+    "ConnectRefusalDetail",
+    "ConnectRefusalReason",
+    "ConnectRefusalResponse",
     "CreateAlertBody",
     "CreateAlertResponse",
     "CreateAlertResponse429",
@@ -1603,6 +1611,8 @@ __all__ = (
     "TestAlertTargetResponse",
     "TestAlertTargetResponse429",
     "TestAlertTargetResponse500",
+    "TikTokAccountRestrictionDetail",
+    "TikTokAccountRestrictionReason",
     "TikTokCatalogUser",
     "TikTokComment",
     "TikTokCommentReplyTo",

@@ -154,6 +154,8 @@ namespace EulerApiSdk.Client
                 return AccountScopesValueConverter.ToJsonValue(accountScopes).ToString();
             if (obj is AvailableWebcastRankName availableWebcastRankName)
                 return AvailableWebcastRankNameValueConverter.ToJsonValue(availableWebcastRankName);
+            if (obj is ConnectRefusalReason connectRefusalReason)
+                return ConnectRefusalReasonValueConverter.ToJsonValue(connectRefusalReason);
             if (obj is CreatorIdType creatorIdType)
                 return CreatorIdTypeValueConverter.ToJsonValue(creatorIdType);
             if (obj is EbayRegion ebayRegion)
@@ -236,6 +238,8 @@ namespace EulerApiSdk.Client
                 return StableStreamTypeValueConverter.ToJsonValue(stableStreamType);
             if (obj is StableWebcastUserEarningsOutput.EarningsEstimateCurrencyEnum stableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum)
                 return StableWebcastUserEarningsOutput.EarningsEstimateCurrencyEnumToJsonValue(stableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum);
+            if (obj is TikTokAccountRestrictionReason tikTokAccountRestrictionReason)
+                return TikTokAccountRestrictionReasonValueConverter.ToJsonValue(tikTokAccountRestrictionReason);
             if (obj is TikTokRegionGroup tikTokRegionGroup)
                 return TikTokRegionGroupValueConverter.ToJsonValue(tikTokRegionGroup);
             if (obj is TikTokSearchResultType tikTokSearchResultType)

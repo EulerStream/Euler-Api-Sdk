@@ -6,6 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.connect_refusal_response import ConnectRefusalResponse
 from ...models.fetch_webcast_url_response_429 import FetchWebcastUrlResponse429
 from ...models.fetch_webcast_url_response_500 import FetchWebcastUrlResponse500
 from ...models.fetch_webcast_url_response_503 import FetchWebcastUrlResponse503
@@ -63,11 +64,28 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503 | None:
+) -> (
+    ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503 | None
+):
+    if response.status_code == 403:
+        response_403 = ConnectRefusalResponse.from_dict(response.json())
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = ConnectRefusalResponse.from_dict(response.json())
+
+        return response_404
+
     if response.status_code == 429:
         response_429 = FetchWebcastUrlResponse429.from_dict(response.json())
 
         return response_429
+
+    if response.status_code == 451:
+        response_451 = ConnectRefusalResponse.from_dict(response.json())
+
+        return response_451
 
     if response.status_code == 500:
         response_500 = FetchWebcastUrlResponse500.from_dict(response.json())
@@ -87,7 +105,9 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]:
+) -> Response[
+    ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -107,7 +127,9 @@ def sync_detailed(
     platform: WebcastFetchPlatform | Unset = UNSET,
     x_oauth_token: str | Unset = UNSET,
     x_cookie_header: str | Unset = UNSET,
-) -> Response[FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]:
+) -> Response[
+    ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
+]:
     """Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.
 
     **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide
@@ -139,7 +161,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]
+        Response[ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]
     """
 
     kwargs = _get_kwargs(
@@ -171,7 +193,9 @@ def sync(
     platform: WebcastFetchPlatform | Unset = UNSET,
     x_oauth_token: str | Unset = UNSET,
     x_cookie_header: str | Unset = UNSET,
-) -> FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503 | None:
+) -> (
+    ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503 | None
+):
     """Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.
 
     **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide
@@ -203,7 +227,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
+        ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
     """
 
     return sync_detailed(
@@ -230,7 +254,9 @@ async def asyncio_detailed(
     platform: WebcastFetchPlatform | Unset = UNSET,
     x_oauth_token: str | Unset = UNSET,
     x_cookie_header: str | Unset = UNSET,
-) -> Response[FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]:
+) -> Response[
+    ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
+]:
     """Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.
 
     **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide
@@ -262,7 +288,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]
+        Response[ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503]
     """
 
     kwargs = _get_kwargs(
@@ -292,7 +318,9 @@ async def asyncio(
     platform: WebcastFetchPlatform | Unset = UNSET,
     x_oauth_token: str | Unset = UNSET,
     x_cookie_header: str | Unset = UNSET,
-) -> FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503 | None:
+) -> (
+    ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503 | None
+):
     """Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.
 
     **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide
@@ -324,7 +352,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
+        ConnectRefusalResponse | FetchWebcastUrlResponse429 | FetchWebcastUrlResponse500 | FetchWebcastUrlResponse503
     """
 
     return (

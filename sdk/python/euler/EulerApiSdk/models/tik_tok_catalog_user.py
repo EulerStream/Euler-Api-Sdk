@@ -20,6 +20,7 @@ class TikTokCatalogUser:
         sec_uid (None | str): The user's sec_uid, when known.
         follower_count (float | None): The follower count as last recorded, when known.
         following_count (float | None): The following count as last recorded, when known.
+        country (None | str): The user's country as a two-letter ISO 3166-1 code, when known.
         has_avatar (bool): Whether the catalog holds a copy of the user's avatar.
         avatar_updated_at (None | str): When that avatar copy was last refreshed (ISO 8601), null without one.
         updated_at (str): When a profile field last changed in the catalog (ISO 8601).
@@ -32,6 +33,7 @@ class TikTokCatalogUser:
     sec_uid: None | str
     follower_count: float | None
     following_count: float | None
+    country: None | str
     has_avatar: bool
     avatar_updated_at: None | str
     updated_at: str
@@ -56,6 +58,9 @@ class TikTokCatalogUser:
         following_count: float | None
         following_count = self.following_count
 
+        country: None | str
+        country = self.country
+
         has_avatar = self.has_avatar
 
         avatar_updated_at: None | str
@@ -75,6 +80,7 @@ class TikTokCatalogUser:
                 "sec_uid": sec_uid,
                 "follower_count": follower_count,
                 "following_count": following_count,
+                "country": country,
                 "has_avatar": has_avatar,
                 "avatar_updated_at": avatar_updated_at,
                 "updated_at": updated_at,
@@ -124,6 +130,13 @@ class TikTokCatalogUser:
 
         following_count = _parse_following_count(d.pop("following_count"))
 
+        def _parse_country(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        country = _parse_country(d.pop("country"))
+
         has_avatar = d.pop("has_avatar")
 
         def _parse_avatar_updated_at(data: object) -> None | str:
@@ -144,6 +157,7 @@ class TikTokCatalogUser:
             sec_uid=sec_uid,
             follower_count=follower_count,
             following_count=following_count,
+            country=country,
             has_avatar=has_avatar,
             avatar_updated_at=avatar_updated_at,
             updated_at=updated_at,

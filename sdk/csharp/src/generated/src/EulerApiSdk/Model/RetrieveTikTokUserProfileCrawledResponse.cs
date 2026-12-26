@@ -36,12 +36,14 @@ namespace EulerApiSdk.Model
         /// <param name="code">code</param>
         /// <param name="message">message</param>
         /// <param name="user">user</param>
+        /// <param name="detail">Why TikTok withholds the account, present only when it does. The answer&#39;s &#x60;code&#x60; stays 401 or 403.</param>
         [JsonConstructor]
-        public RetrieveTikTokUserProfileCrawledResponse(double code, Option<string?> message = default, Option<TikTokUserProfile?> user = default)
+        public RetrieveTikTokUserProfileCrawledResponse(double code, Option<string?> message = default, Option<TikTokUserProfile?> user = default, Option<TikTokAccountRestrictionDetail?> detail = default)
         {
             Code = code;
             MessageOption = message;
             UserOption = user;
+            DetailOption = detail;
             OnCreated();
         }
 
@@ -80,6 +82,20 @@ namespace EulerApiSdk.Model
         public TikTokUserProfile? User { get { return this.UserOption.Value; } set { this.UserOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Detail
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TikTokAccountRestrictionDetail?> DetailOption { get; private set; }
+
+        /// <summary>
+        /// Why TikTok withholds the account, present only when it does. The answer&#39;s &#x60;code&#x60; stays 401 or 403.
+        /// </summary>
+        /// <value>Why TikTok withholds the account, present only when it does. The answer&#39;s &#x60;code&#x60; stays 401 or 403.</value>
+        [JsonPropertyName("detail")]
+        public TikTokAccountRestrictionDetail? Detail { get { return this.DetailOption.Value; } set { this.DetailOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -90,6 +106,7 @@ namespace EulerApiSdk.Model
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  User: ").Append(User).Append("\n");
+            sb.Append("  Detail: ").Append(Detail).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -140,6 +157,7 @@ namespace EulerApiSdk.Model
             Option<double?> code = default;
             Option<string?> message = default;
             Option<TikTokUserProfile?> user = default;
+            Option<TikTokAccountRestrictionDetail?> detail = default;
 
             while (utf8JsonReader.Read())
             {
@@ -165,6 +183,9 @@ namespace EulerApiSdk.Model
                         case "user":
                             user = new Option<TikTokUserProfile?>(JsonSerializer.Deserialize<TikTokUserProfile>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "detail":
+                            detail = new Option<TikTokAccountRestrictionDetail?>(JsonSerializer.Deserialize<TikTokAccountRestrictionDetail>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -183,7 +204,10 @@ namespace EulerApiSdk.Model
             if (user.IsSet && user.Value == null)
                 throw new ArgumentNullException(nameof(user), "Property is not nullable for class RetrieveTikTokUserProfileCrawledResponse.");
 
-            return new RetrieveTikTokUserProfileCrawledResponse(code.Value!.Value!, message, user);
+            if (detail.IsSet && detail.Value == null)
+                throw new ArgumentNullException(nameof(detail), "Property is not nullable for class RetrieveTikTokUserProfileCrawledResponse.");
+
+            return new RetrieveTikTokUserProfileCrawledResponse(code.Value!.Value!, message, user, detail);
         }
 
         /// <summary>
@@ -216,6 +240,9 @@ namespace EulerApiSdk.Model
             if (retrieveTikTokUserProfileCrawledResponse.UserOption.IsSet && retrieveTikTokUserProfileCrawledResponse.User == null)
                 throw new ArgumentNullException(nameof(retrieveTikTokUserProfileCrawledResponse.User), "Property is required for class RetrieveTikTokUserProfileCrawledResponse.");
 
+            if (retrieveTikTokUserProfileCrawledResponse.DetailOption.IsSet && retrieveTikTokUserProfileCrawledResponse.Detail == null)
+                throw new ArgumentNullException(nameof(retrieveTikTokUserProfileCrawledResponse.Detail), "Property is required for class RetrieveTikTokUserProfileCrawledResponse.");
+
             writer.WriteNumber("code", retrieveTikTokUserProfileCrawledResponse.Code);
 
             if (retrieveTikTokUserProfileCrawledResponse.MessageOption.IsSet)
@@ -225,6 +252,11 @@ namespace EulerApiSdk.Model
             {
                 writer.WritePropertyName("user");
                 JsonSerializer.Serialize(writer, retrieveTikTokUserProfileCrawledResponse.User, jsonSerializerOptions);
+            }
+            if (retrieveTikTokUserProfileCrawledResponse.DetailOption.IsSet)
+            {
+                writer.WritePropertyName("detail");
+                JsonSerializer.Serialize(writer, retrieveTikTokUserProfileCrawledResponse.Detail, jsonSerializerOptions);
             }
         }
     }

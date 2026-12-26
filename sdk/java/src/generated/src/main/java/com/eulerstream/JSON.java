@@ -110,6 +110,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.AvailableDatesResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.AvailableRankingsResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.Caption.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.ConnectRefusalDetail.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.ConnectRefusalResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.CreateAlertRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.CreateAlertResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.CreateAlertTargetPayload.CustomTypeAdapterFactory());
@@ -314,6 +316,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.StableTikTokRoomUser.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.StableWebcastUserEarningsOutput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.TestAlertTargetResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.TikTokAccountRestrictionDetail.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.TikTokCatalogUser.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.TikTokComment.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.eulerstream.model.TikTokCommentReplyTo.CustomTypeAdapterFactory());

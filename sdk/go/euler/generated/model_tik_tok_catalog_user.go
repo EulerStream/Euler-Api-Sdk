@@ -33,6 +33,8 @@ type TikTokCatalogUser struct {
 	FollowerCount NullableFloat64 `json:"follower_count"`
 	// The following count as last recorded, when known.
 	FollowingCount NullableFloat64 `json:"following_count"`
+	// The user's country as a two-letter ISO 3166-1 code, when known.
+	Country NullableString `json:"country"`
 	// Whether the catalog holds a copy of the user's avatar.
 	HasAvatar bool `json:"has_avatar"`
 	// When that avatar copy was last refreshed (ISO 8601), null without one.
@@ -49,7 +51,7 @@ type _TikTokCatalogUser TikTokCatalogUser
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTikTokCatalogUser(numericId string, uniqueId NullableString, nickname NullableString, secUid NullableString, followerCount NullableFloat64, followingCount NullableFloat64, hasAvatar bool, avatarUpdatedAt NullableString, updatedAt string, lastSeen string) *TikTokCatalogUser {
+func NewTikTokCatalogUser(numericId string, uniqueId NullableString, nickname NullableString, secUid NullableString, followerCount NullableFloat64, followingCount NullableFloat64, country NullableString, hasAvatar bool, avatarUpdatedAt NullableString, updatedAt string, lastSeen string) *TikTokCatalogUser {
 	this := TikTokCatalogUser{}
 	this.NumericId = numericId
 	this.UniqueId = uniqueId
@@ -57,6 +59,7 @@ func NewTikTokCatalogUser(numericId string, uniqueId NullableString, nickname Nu
 	this.SecUid = secUid
 	this.FollowerCount = followerCount
 	this.FollowingCount = followingCount
+	this.Country = country
 	this.HasAvatar = hasAvatar
 	this.AvatarUpdatedAt = avatarUpdatedAt
 	this.UpdatedAt = updatedAt
@@ -226,6 +229,32 @@ func (o *TikTokCatalogUser) SetFollowingCount(v float64) {
 	o.FollowingCount.Set(&v)
 }
 
+// GetCountry returns the Country field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *TikTokCatalogUser) GetCountry() string {
+	if o == nil || o.Country.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Country.Get()
+}
+
+// GetCountryOk returns a tuple with the Country field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TikTokCatalogUser) GetCountryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Country.Get(), o.Country.IsSet()
+}
+
+// SetCountry sets field value
+func (o *TikTokCatalogUser) SetCountry(v string) {
+	o.Country.Set(&v)
+}
+
 // GetHasAvatar returns the HasAvatar field value
 func (o *TikTokCatalogUser) GetHasAvatar() bool {
 	if o == nil {
@@ -340,6 +369,7 @@ func (o TikTokCatalogUser) ToMap() (map[string]interface{}, error) {
 	toSerialize["sec_uid"] = o.SecUid.Get()
 	toSerialize["follower_count"] = o.FollowerCount.Get()
 	toSerialize["following_count"] = o.FollowingCount.Get()
+	toSerialize["country"] = o.Country.Get()
 	toSerialize["has_avatar"] = o.HasAvatar
 	toSerialize["avatar_updated_at"] = o.AvatarUpdatedAt.Get()
 	toSerialize["updated_at"] = o.UpdatedAt
@@ -358,6 +388,7 @@ func (o *TikTokCatalogUser) UnmarshalJSON(data []byte) (err error) {
 		"sec_uid",
 		"follower_count",
 		"following_count",
+		"country",
 		"has_avatar",
 		"avatar_updated_at",
 		"updated_at",

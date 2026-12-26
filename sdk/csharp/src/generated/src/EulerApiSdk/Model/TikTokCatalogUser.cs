@@ -42,9 +42,10 @@ namespace EulerApiSdk.Model
         /// <param name="secUid">The user&#39;s sec_uid, when known.</param>
         /// <param name="followerCount">The follower count as last recorded, when known.</param>
         /// <param name="followingCount">The following count as last recorded, when known.</param>
+        /// <param name="country">The user&#39;s country as a two-letter ISO 3166-1 code, when known.</param>
         /// <param name="avatarUpdatedAt">When that avatar copy was last refreshed (ISO 8601), null without one.</param>
         [JsonConstructor]
-        public TikTokCatalogUser(string numericId, bool hasAvatar, string updatedAt, string lastSeen, string? uniqueId = default, string? nickname = default, string? secUid = default, double? followerCount = default, double? followingCount = default, string? avatarUpdatedAt = default)
+        public TikTokCatalogUser(string numericId, bool hasAvatar, string updatedAt, string lastSeen, string? uniqueId = default, string? nickname = default, string? secUid = default, double? followerCount = default, double? followingCount = default, string? country = default, string? avatarUpdatedAt = default)
         {
             NumericId = numericId;
             HasAvatar = hasAvatar;
@@ -55,6 +56,7 @@ namespace EulerApiSdk.Model
             SecUid = secUid;
             FollowerCount = followerCount;
             FollowingCount = followingCount;
+            Country = country;
             AvatarUpdatedAt = avatarUpdatedAt;
             OnCreated();
         }
@@ -125,6 +127,13 @@ namespace EulerApiSdk.Model
         public double? FollowingCount { get; set; }
 
         /// <summary>
+        /// The user&#39;s country as a two-letter ISO 3166-1 code, when known.
+        /// </summary>
+        /// <value>The user&#39;s country as a two-letter ISO 3166-1 code, when known.</value>
+        [JsonPropertyName("country")]
+        public string? Country { get; set; }
+
+        /// <summary>
         /// When that avatar copy was last refreshed (ISO 8601), null without one.
         /// </summary>
         /// <value>When that avatar copy was last refreshed (ISO 8601), null without one.</value>
@@ -148,6 +157,7 @@ namespace EulerApiSdk.Model
             sb.Append("  SecUid: ").Append(SecUid).Append("\n");
             sb.Append("  FollowerCount: ").Append(FollowerCount).Append("\n");
             sb.Append("  FollowingCount: ").Append(FollowingCount).Append("\n");
+            sb.Append("  Country: ").Append(Country).Append("\n");
             sb.Append("  AvatarUpdatedAt: ").Append(AvatarUpdatedAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -205,6 +215,7 @@ namespace EulerApiSdk.Model
             Option<string?> secUid = default;
             Option<double?> followerCount = default;
             Option<double?> followingCount = default;
+            Option<string?> country = default;
             Option<string?> avatarUpdatedAt = default;
 
             while (utf8JsonReader.Read())
@@ -249,6 +260,9 @@ namespace EulerApiSdk.Model
                         case "following_count":
                             followingCount = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
+                        case "country":
+                            country = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         case "avatar_updated_at":
                             avatarUpdatedAt = new Option<string?>(utf8JsonReader.GetString());
                             break;
@@ -285,6 +299,9 @@ namespace EulerApiSdk.Model
             if (!followingCount.IsSet)
                 throw new ArgumentException("Property is required for class TikTokCatalogUser.", nameof(followingCount));
 
+            if (!country.IsSet)
+                throw new ArgumentException("Property is required for class TikTokCatalogUser.", nameof(country));
+
             if (!avatarUpdatedAt.IsSet)
                 throw new ArgumentException("Property is required for class TikTokCatalogUser.", nameof(avatarUpdatedAt));
 
@@ -300,7 +317,7 @@ namespace EulerApiSdk.Model
             if (lastSeen.IsSet && lastSeen.Value == null)
                 throw new ArgumentNullException(nameof(lastSeen), "Property is not nullable for class TikTokCatalogUser.");
 
-            return new TikTokCatalogUser(numericId.Value!, hasAvatar.Value!.Value!, updatedAt.Value!, lastSeen.Value!, uniqueId.Value!, nickname.Value!, secUid.Value!, followerCount.Value!, followingCount.Value!, avatarUpdatedAt.Value!);
+            return new TikTokCatalogUser(numericId.Value!, hasAvatar.Value!.Value!, updatedAt.Value!, lastSeen.Value!, uniqueId.Value!, nickname.Value!, secUid.Value!, followerCount.Value!, followingCount.Value!, country.Value!, avatarUpdatedAt.Value!);
         }
 
         /// <summary>
@@ -368,6 +385,11 @@ namespace EulerApiSdk.Model
                 writer.WriteNumber("following_count", tikTokCatalogUser.FollowingCount.Value);
             else
                 writer.WriteNull("following_count");
+
+            if (tikTokCatalogUser.Country != null)
+                writer.WriteString("country", tikTokCatalogUser.Country);
+            else
+                writer.WriteNull("country");
 
             if (tikTokCatalogUser.AvatarUpdatedAt != null)
                 writer.WriteString("avatar_updated_at", tikTokCatalogUser.AvatarUpdatedAt);
