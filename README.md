@@ -310,6 +310,8 @@ For TypeScript, Python and Go, the same spec produces every package: the full on
 
 Releases are triggered manually via the GitHub Actions "Run workflow" button. Nothing publishes automatically on push.
 
+What changed in each release, and how to migrate across a breaking one, is in the [changelog](./CHANGELOG.md).
+
 ---
 
 ## FAQ

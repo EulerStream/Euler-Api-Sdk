@@ -22,17 +22,17 @@ Maven:
 <dependency>
     <groupId>com.eulerstream</groupId>
     <artifactId>euler-api-sdk</artifactId>
-    <version>0.8.0</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'com.eulerstream:euler-api-sdk:0.8.0'
+implementation 'com.eulerstream:euler-api-sdk:1.0.0'
 ```
 
-Requires Java 8+. Check [Maven Central](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) for the latest version.
+Requires Java 8+. Check [Maven Central](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) for the latest version. Upgrading from 0.x? See the [changelog](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/CHANGELOG.md) for what changed in 1.0.0.
 
 ## Quick start
 
