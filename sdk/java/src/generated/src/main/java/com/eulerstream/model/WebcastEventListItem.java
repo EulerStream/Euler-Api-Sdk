@@ -48,7 +48,7 @@ import com.eulerstream.JSON;
 /**
  * List the scheduled/live events for a numeric webcast &#x60;host_user_id&#x60; via the unsigned &#x60;/tiktok/event/list/v1&#x60; endpoint on &#x60;webcast.tiktok.com&#x60;. Unsigned but session-bound — a logged-in user&#39;s cookie bundle (sessionid) is required for the endpoint to return data. The route is paginated: &#x60;count&#x60; is fixed at 20 and the zero-based &#x60;page&#x60; is translated to an &#x60;offset&#x60; (offset &#x3D; page * 20). Use &#x60;has_more&#x60; on the output to decide whether to request the next page.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T04:40:04.041706854Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastEventListItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

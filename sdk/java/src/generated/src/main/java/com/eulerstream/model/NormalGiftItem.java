@@ -53,7 +53,7 @@ import com.eulerstream.JSON;
 /**
  * A sponsorable gallery gift: an entry of &#x60;normal_gifts&#x60;, &#x60;ops_gifts&#x60; and every special list.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T04:40:04.041706854Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class NormalGiftItem {
   public static final String SERIALIZED_NAME_UNLIGHTED_IMAGE_URL = "unlighted_image_url";
   @SerializedName(SERIALIZED_NAME_UNLIGHTED_IMAGE_URL)

@@ -50,7 +50,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastLiveAnalyticsUserInteractionsResponsePayGrade
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T04:40:04.041706854Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastLiveAnalyticsUserInteractionsResponsePayGrade {
   public static final String SERIALIZED_NAME_GRADE_BANNER = "grade_banner";
   @SerializedName(SERIALIZED_NAME_GRADE_BANNER)

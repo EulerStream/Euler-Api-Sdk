@@ -48,7 +48,7 @@ import com.eulerstream.JSON;
 /**
  * Per-gift sponsorship progress entry (&#x60;data.current_user_progress[giftId]&#x60;).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T04:40:04.041706854Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class GiftGalleryProgressItem {
   public static final String SERIALIZED_NAME_SPONSOR_ID = "sponsor_id";
   @SerializedName(SERIALIZED_NAME_SPONSOR_ID)

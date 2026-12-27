@@ -50,7 +50,7 @@ import com.eulerstream.JSON;
 /**
  * Look up a single TikTok LIVE event (a scheduled/subscription stream) by its &#x60;event_id&#x60; via the unsigned &#x60;/tiktok/event/get/v1&#x60; endpoint on &#x60;webcast.tiktok.com&#x60;. No cookies and no signature are required; every query param is a baked-in constant except &#x60;event_id&#x60; and a generated &#x60;device_id&#x60;. The request is routed through the caller-provided proxy (the route does not self-select one). Success is signalled by a top-level &#x60;status_code &#x3D;&#x3D;&#x3D; 0&#x60; with an &#x60;event&#x60; payload.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T04:40:04.041706854Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastEventImage {
   public static final String SERIALIZED_NAME_URI = "uri";
   @SerializedName(SERIALIZED_NAME_URI)

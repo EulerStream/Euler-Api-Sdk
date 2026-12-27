@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
 VisualStudioVersion = 12.0.0.0
 MinimumVisualStudioVersion = 10.0.0.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EulerApiSdk", "src\EulerApiSdk\EulerApiSdk.csproj", "{1CDD4566-3B25-41D1-A76F-DD1AB1035BEC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EulerApiSdk", "src\EulerApiSdk\EulerApiSdk.csproj", "{183E80FF-7E37-48A2-8A93-331F8480CA7D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EulerApiSdk.Test", "src\EulerApiSdk.Test\EulerApiSdk.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{1CDD4566-3B25-41D1-A76F-DD1AB1035BEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1CDD4566-3B25-41D1-A76F-DD1AB1035BEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1CDD4566-3B25-41D1-A76F-DD1AB1035BEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{1CDD4566-3B25-41D1-A76F-DD1AB1035BEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{183E80FF-7E37-48A2-8A93-331F8480CA7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{183E80FF-7E37-48A2-8A93-331F8480CA7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{183E80FF-7E37-48A2-8A93-331F8480CA7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{183E80FF-7E37-48A2-8A93-331F8480CA7D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU

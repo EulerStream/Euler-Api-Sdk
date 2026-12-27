@@ -2,7 +2,7 @@
 
 Euler Stream API
 - API version: dev
-  - Build date: 2026-12-25T22:32:15.821655-05:00[America/Toronto]
+  - Build date: 2026-12-27T04:40:04.041706854Z[Etc/UTC]
   - Generator version: 7.24.0
 
 Euler Stream API Documentation
