@@ -78,7 +78,7 @@ func (a *TikTokLIVERankingsAPIService) GetAvailableDatesExecute(r ApiGetAvailabl
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/dates"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/dates"
 	localVarPath = strings.Replace(localVarPath, "{"+"rank_name"+"}", url.PathEscape(parameterValueToString(r.rankName, "rankName")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"region"+"}", url.PathEscape(parameterValueToString(r.region, "region")), -1)
 
@@ -246,7 +246,7 @@ func (a *TikTokLIVERankingsAPIService) GetAvailableRankingsExecute(r ApiGetAvail
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/leaderboards"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/leaderboards"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -441,7 +441,7 @@ func (a *TikTokLIVERankingsAPIService) GetLeaderboardExecute(r ApiGetLeaderboard
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}"
 	localVarPath = strings.Replace(localVarPath, "{"+"rank_name"+"}", url.PathEscape(parameterValueToString(r.rankName, "rankName")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"region"+"}", url.PathEscape(parameterValueToString(r.region, "region")), -1)
 
@@ -625,7 +625,7 @@ func (a *TikTokLIVERankingsAPIService) GetUserDayHistoryExecute(r ApiGetUserDayH
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}"
 	localVarPath = strings.Replace(localVarPath, "{"+"rank_name"+"}", url.PathEscape(parameterValueToString(r.rankName, "rankName")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"region"+"}", url.PathEscape(parameterValueToString(r.region, "region")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
@@ -814,7 +814,7 @@ func (a *TikTokLIVERankingsAPIService) GetUserHistoryExecute(r ApiGetUserHistory
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history"
 	localVarPath = strings.Replace(localVarPath, "{"+"rank_name"+"}", url.PathEscape(parameterValueToString(r.rankName, "rankName")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"region"+"}", url.PathEscape(parameterValueToString(r.region, "region")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
@@ -1004,7 +1004,7 @@ func (a *TikTokLIVERankingsAPIService) GetUserLeaderboardsOverTimespanExecute(r 
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/anchors/{numeric_id}/rank_names"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/anchors/{numeric_id}/rank_names"
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1213,7 +1213,7 @@ func (a *TikTokLIVERankingsAPIService) GetUserStreamsExecute(r ApiGetUserStreams
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams"
 	localVarPath = strings.Replace(localVarPath, "{"+"rank_name"+"}", url.PathEscape(parameterValueToString(r.rankName, "rankName")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"region"+"}", url.PathEscape(parameterValueToString(r.region, "region")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
@@ -1399,7 +1399,7 @@ func (a *TikTokLIVERankingsAPIService) SearchUserExecute(r ApiSearchUserRequest)
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rankings/catalog/anchors/search"
+	localVarPath := localBasePath + "/tiktok/live/rankings/catalog/anchors/search"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

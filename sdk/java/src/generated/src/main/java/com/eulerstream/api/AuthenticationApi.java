@@ -307,7 +307,7 @@ public class AuthenticationApi {
 
     /**
      * 
-     * Create a new API key
+     * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
      * @param accountId The ID of the account to create the key for (required)
      * @param createKeyPayload The configuration for the new key (required)
      * @return CreateKeyResponse
@@ -328,7 +328,7 @@ public class AuthenticationApi {
 
     /**
      * 
-     * Create a new API key
+     * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
      * @param accountId The ID of the account to create the key for (required)
      * @param createKeyPayload The configuration for the new key (required)
      * @return ApiResponse&lt;CreateKeyResponse&gt;
@@ -350,7 +350,7 @@ public class AuthenticationApi {
 
     /**
      *  (asynchronously)
-     * Create a new API key
+     * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
      * @param accountId The ID of the account to create the key for (required)
      * @param createKeyPayload The configuration for the new key (required)
      * @param _callback The callback to be executed when the API call finishes

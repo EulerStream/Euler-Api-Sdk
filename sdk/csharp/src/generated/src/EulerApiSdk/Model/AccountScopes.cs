@@ -70,59 +70,64 @@ namespace EulerApiSdk.Model
         _6 = 8,
 
         /// <summary>
+        /// Enum _25 for value: 25
+        /// </summary>
+        _25 = 9,
+
+        /// <summary>
         /// Enum _7 for value: 7
         /// </summary>
-        _7 = 9,
+        _7 = 10,
 
         /// <summary>
         /// Enum _12 for value: 12
         /// </summary>
-        _12_v2 = 10,
+        _12_v2 = 11,
 
         /// <summary>
         /// Enum _13 for value: 13
         /// </summary>
-        _13 = 11,
+        _13 = 12,
 
         /// <summary>
         /// Enum _14 for value: 14
         /// </summary>
-        _14 = 12,
+        _14 = 13,
 
         /// <summary>
         /// Enum _15 for value: 15
         /// </summary>
-        _15 = 13,
+        _15 = 14,
 
         /// <summary>
         /// Enum _16 for value: 16
         /// </summary>
-        _16 = 14,
+        _16 = 15,
 
         /// <summary>
         /// Enum _17 for value: 17
         /// </summary>
-        _17 = 15,
+        _17 = 16,
 
         /// <summary>
         /// Enum _18 for value: 18
         /// </summary>
-        _18 = 16,
+        _18 = 17,
 
         /// <summary>
         /// Enum _19 for value: 19
         /// </summary>
-        _19 = 17,
+        _19 = 18,
 
         /// <summary>
         /// Enum _20 for value: 20
         /// </summary>
-        _20 = 18,
+        _20 = 19,
 
         /// <summary>
         /// Enum _22 for value: 22
         /// </summary>
-        _22 = 19
+        _22 = 20
     }
 
     /// <summary>
@@ -160,6 +165,9 @@ namespace EulerApiSdk.Model
 
             if (value.Equals((6m).ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 return AccountScopes._6;
+
+            if (value.Equals((25m).ToString(System.Globalization.CultureInfo.InvariantCulture)))
+                return AccountScopes._25;
 
             if (value.Equals((7m).ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 return AccountScopes._7;
@@ -228,6 +236,9 @@ namespace EulerApiSdk.Model
             if (value.Equals((6m).ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 return AccountScopes._6;
 
+            if (value.Equals((25m).ToString(System.Globalization.CultureInfo.InvariantCulture)))
+                return AccountScopes._25;
+
             if (value.Equals((7m).ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 return AccountScopes._7;
 
@@ -295,6 +306,9 @@ namespace EulerApiSdk.Model
 
             if (value == AccountScopes._6)
                 return 6m;
+
+            if (value == AccountScopes._25)
+                return 25m;
 
             if (value == AccountScopes._7)
                 return 7m;

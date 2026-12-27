@@ -23,6 +23,41 @@ import type { RequestArgs } from './base';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
+export interface AccountCredential {
+    'type': AccountCredentialType;
+    /**
+     * The API key that authenticated; for a JWT, the key that created it.
+     */
+    'api_key_id': number;
+    'jwt'?: AccountCredentialJwt;
+}
+
+
+export interface AccountCredentialJwt {
+    'id': string;
+    'name': string | null;
+    /**
+     * The connections this JWT may hold at once; 0 when it may open none.
+     */
+    'max_websockets': number;
+    /**
+     * The channels this JWT may connect to, with every platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay) present: a list of channels, null for any channel, or [] for none. Null when it may connect to any channel on any platform.
+     */
+    'allowed_channels': { [key: string]: Array<string> | null; } | null;
+    /**
+     * Whether the JWT carries a TikTok session or an OAuth token. The session itself is never returned.
+     */
+    'has_session': boolean;
+}
+
+export const AccountCredentialType = {
+    ApiKey: 'api_key',
+    Jwt: 'jwt',
+} as const;
+
+export type AccountCredentialType = typeof AccountCredentialType[keyof typeof AccountCredentialType];
+
+
 
 export const AccountScopes = {
     NUMBER_MINUS_1: -1,
@@ -33,6 +68,7 @@ export const AccountScopes = {
     NUMBER_11: 11,
     NUMBER_8: 8,
     NUMBER_6: 6,
+    NUMBER_25: 25,
     NUMBER_7: 7,
     NUMBER_12: 12,
     NUMBER_13: 13,
@@ -58,7 +94,7 @@ export interface AccountWithPermissionsSafe {
     'max_alerts': number;
     'max_websockets': number;
     /**
-     * Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+     * Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.
      */
     'max_daily_rooms': number | null;
     /**
@@ -80,145 +116,15 @@ export interface AccountsTableRequestLimits {
     'hour': number;
     'minute': number;
 }
-export interface AgencyApplyUrlResponse {
-    'code': number;
-    'message'?: string;
-    'apply_url'?: string;
-}
-/**
- * Public (snake_case) projection of a catalog agency row.
- */
-export interface AgencyCatalogEntry {
-    'agency_id': number;
-    'name': string;
-    'display_name'?: string;
-    'description_short'?: string;
-    'contact'?: string;
-    'website_url'?: string;
-    'recruitment_url'?: string;
-    'discord_url'?: string;
-    /**
-     * Numeric TikTok user id of the agency\'s linked creator (the \"anchor\").
-     */
-    'tiktok_user_id'?: string;
-    /**
-     * Short-lived presigned image URLs — do not cache long-term.
-     */
-    'icon_image_url'?: string;
-    'cover_image_url'?: string;
-    /**
-     * 2-letter ISO-639-1 language codes.
-     */
-    'languages': Array<string>;
-    /**
-     * Category tags, e.g. \"gaming\", \"talk_show\".
-     */
-    'tags': Array<string>;
-    /**
-     * 2-letter ISO-3166-1 operating-region codes.
-     */
-    'regions': Array<string>;
-    /**
-     * Whether a EulerStream account has claimed this agency.
-     */
-    'claimed': boolean;
-    'created_at'?: string;
-    'updated_at'?: string;
-}
-export interface AgencyCatalogEntryResponse {
-    'code': number;
-    'message'?: string;
-    'agency'?: AgencyCatalogEntry;
-}
-export interface AgencyCatalogSearchResponse {
-    'code': number;
-    'message'?: string;
-    'agencies': Array<AgencyCatalogEntry>;
-    'page'?: number;
-    'page_size'?: number;
-    'has_more'?: boolean;
-}
-/**
- * Public, snake_case response shape for an alert. The gRPC {@link LivePushAlert} model is camelCase; the public API has always exposed alerts in snake_case, so we convert before serializing. Only the field casing is changed here — types and field membership are left as-is.
- */
-export interface AlertResponseShape {
-    'id': number;
-    'account_id': number;
-    'alert_creator_id': number;
-    'read_only': boolean;
-    'enabled': boolean;
-    'alert_creator_username': string;
-    /**
-     * The creator\'s TikTok numeric user id. Unset when the alerts service has not yet resolved it (the gRPC layer carries an empty string in that case).
-     */
-    'alert_creator_user_id'?: string;
-    'created_at': string;
-    'updated_at': string;
-    /**
-     * When the creator was last seen live: when they went live, or when that live ended. Unset when never seen live; a creator who has not been live for a long time may no longer exist on TikTok.
-     */
-    'alert_creator_last_live_at'?: string;
-    /**
-     * @deprecated
-     */
-    'alert_creator_avatar_url'?: string;
-    /**
-     * @deprecated
-     */
-    'alert_creator_nickname'?: string;
-}
-/**
- * Public, snake_case response shape for an alert target. Mirrors the legacy (`old-schema.json`) target shape as closely as the new gRPC {@link LivePushAlertTarget} model allows: field casing is converted, `metadata` is re-hydrated from the stored JSON string, the unix-ms timestamps are threaded back into ISO `created_at` / `updated_at`, and `alert_creator_id` is coerced to a number.
- */
-export interface AlertTargetResponseShape {
-    'id': number;
-    'account_id': number;
-    'alert_id': number;
-    'alert_creator_id': number;
-    'url': string;
-    'metadata': object;
-    'last_status': LivePushAlertTargetStatus;
-    'format': LivePushAlertTargetFormat;
-    'created_at': string;
-    'updated_at': string;
-}
-
-
 export interface ApiKey {
     'name': string;
-    'value': string;
+    'prefix': string | null;
+    'suffix': string;
     'account_id': number;
     'updated_at': string;
     'created_at': string;
     'id': number;
 }
-export interface AvailableDatesResponse {
-    'code': number;
-    'message'?: string;
-    'dates': Array<string>;
-}
-export interface AvailableRankingsResponse {
-    'code': number;
-    'message'?: string;
-    'regions': { [key: string]: RegionOverview; };
-}
-
-export const AvailableWebcastRankName = {
-    DailyRank: 'DAILY_RANK',
-    HourlyRank: 'HOURLY_RANK',
-    FansTeamRank: 'FANS_TEAM_RANK',
-    SaleRank: 'SALE_RANK',
-    DailyGameRank: 'DAILY_GAME_RANK',
-    WeeklyGameRank: 'WEEKLY_GAME_RANK',
-    WeeklyGameHighlight1: 'WEEKLY_GAME_HIGHLIGHT_1',
-    WeeklyGameHighlight2: 'WEEKLY_GAME_HIGHLIGHT_2',
-    WeeklyGameHighlight3: 'WEEKLY_GAME_HIGHLIGHT_3',
-    RankingLeague: 'RANKING_LEAGUE',
-} as const;
-
-export type AvailableWebcastRankName = typeof AvailableWebcastRankName[keyof typeof AvailableWebcastRankName];
-
-
 export interface Caption {
     /**
      * When the caption appears, as `HH:MM:SS.mmm` from the start of the video.
@@ -233,23 +139,6 @@ export interface Caption {
      */
     'content': string;
 }
-export interface CreateAlertRequest {
-    'unique_id': string;
-}
-export interface CreateAlertResponse {
-    'code': number;
-    'message'?: string;
-    'alert'?: AlertResponseShape;
-}
-export interface CreateAlertTargetPayload {
-    'url': string;
-    'metadata'?: { [key: string]: any; };
-}
-export interface CreateAlertTargetResponse {
-    'code': number;
-    'message'?: string;
-    'target'?: AlertTargetResponseShape;
-}
 export interface CreateJWTResponse {
     'code': number;
     'message'?: string;
@@ -262,17 +151,18 @@ export interface CreateKeyPayload {
 export interface CreateKeyResponse {
     'code': number;
     'message'?: string;
-    'key'?: ApiKey;
+    'key'?: CreatedApiKey;
 }
-
-export const CreatorIdType = {
-    UniqueId: 'unique_id',
-    NumericId: 'numeric_id',
-} as const;
-
-export type CreatorIdType = typeof CreatorIdType[keyof typeof CreatorIdType];
-
-
+export interface CreatedApiKey {
+    'name': string;
+    'prefix': string | null;
+    'suffix': string;
+    'account_id': number;
+    'updated_at': string;
+    'created_at': string;
+    'id': number;
+    'value': string;
+}
 export interface DecryptEDataBody {
     /**
      * The `edata` field of a TikTok captcha payload, in standard padded base64.
@@ -389,14 +279,6 @@ export interface DecryptXGnarlyResponse {
      */
     'data'?: { [key: string]: any; };
 }
-export interface DeleteAlertResponse {
-    'code': number;
-    'message'?: string;
-}
-export interface DeleteAlertTargetResponse {
-    'code': number;
-    'message'?: string;
-}
 export interface DeleteKeyResponse {
     'code': number;
     'message'?: string;
@@ -426,10 +308,6 @@ export const ExchangeTokenRequestGrantTypeEnum = {
 
 export type ExchangeTokenRequestGrantTypeEnum = typeof ExchangeTokenRequestGrantTypeEnum[keyof typeof ExchangeTokenRequestGrantTypeEnum];
 
-export interface GetAvailableDates503Response {
-    'code': number;
-    'message': string;
-}
 export interface GetPublicClientResponse {
     'code': number;
     'message'?: string;
@@ -441,111 +319,14 @@ export interface GetRateLimits {
     'day'?: RateLimitInfo;
     'hour'?: RateLimitInfo;
     'minute'?: RateLimitInfo;
-}
-/**
- * Friendly catalog sort options, mapped to the gifts-server enum below.
- */
-
-export const GiftCatalogOrderBy = {
-    Price: 'price',
-    Name: 'name',
-} as const;
-
-export type GiftCatalogOrderBy = typeof GiftCatalogOrderBy[keyof typeof GiftCatalogOrderBy];
-
-
-export interface GiftGalleryDuelInfo {
-    'duel_status': number;
-    'opt_out_all_time': boolean;
-    'self_info': GiftGalleryDuelParticipant;
-    'opponent_info': GiftGalleryDuelParticipant;
-}
-/**
- * One side of a gallery duel. Zeroed when there is no duel.
- */
-export interface GiftGalleryDuelParticipant {
     /**
-     * TikTok user id; \"0\" when unset.
+     * Spiral connections open now against the limit; only for type SPIRAL.
      */
-    'id': string;
-    'nick_name': string;
-    'avatar_url': string;
-    'num_lit_up': number;
-    'num_total': number;
-    'opt_out_duel': boolean;
-}
-/**
- * The ops campaign behind `ops_gifts`.
- */
-export interface GiftGalleryOpsInfo {
-    'type': number;
-    'period': GiftGalleryOpsInfoPeriod;
-}
-/**
- * Unix seconds; both 0 when there is no campaign.
- */
-export interface GiftGalleryOpsInfoPeriod {
-    'starts_at_s': number;
-    'ends_at_s': number;
-}
-/**
- * Per-gift sponsorship progress entry (`data.current_user_progress[giftId]`).
- */
-export interface GiftGalleryProgressItem {
-    'sponsor_id': number;
-    'sponsor_count': number;
-    'left_count_to_sponsor': number;
-    'current_count': number;
-    'can_sponsor': boolean;
-}
-/**
- * A themed, time-boxed set of gallery gifts (`special_gift_lists[]`).
- */
-export interface GiftGallerySpecialList {
-    'title': string;
-    'gift_source': string;
+    'connections'?: RateLimitInfo;
     /**
-     * Unix seconds.
+     * Room subscriptions held now against the limit; only for type SPIRAL.
      */
-    'start_s': number;
-    /**
-     * Unix seconds.
-     */
-    'end_s': number;
-    'gift_list': Array<NormalGiftItem>;
-}
-/**
- * Current sponsor of a gallery gift (`sponsor_info` of every gift).
- */
-export interface GiftGallerySponsorInfo {
-    'user_has_optout': boolean;
-    /**
-     * TikTok user id of the sponsor; \"0\" when there is none.
-     */
-    'sponsor_id': string;
-    'sent_count': number;
-    'nickname': string;
-    'last_send_time_sec': number;
-    'became_sponsor_times': number;
-    'avatar_image': string;
-    'anchor_has_followed': boolean;
-}
-export interface GiftOverride {
-    'is_displayed_on_panel'?: boolean;
-    'is_gallery_gift'?: boolean;
-    'gift_sponsor_info'?: GiftOverrideGiftSponsorInfo;
-}
-export interface GiftOverrideGiftSponsorInfo {
-    'current_count': number;
-    'can_sponsor': boolean;
-    'left_count_to_sponsor': number;
-    'sponsor_count': number;
-    'sponsor_id': number;
-}
-export interface HashtagListAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastHashtagListRouteOutput;
+    'subscriptions'?: RateLimitInfo;
 }
 export interface HostsResponse {
     'code': number;
@@ -621,288 +402,16 @@ export interface JWTConfigurationWebSocketData {
     'oauthToken'?: string;
     'ttTargetIdc'?: string;
     'sessionId'?: string;
-    'allowedCreators': Array<string> | null;
+    /**
+     * The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+     */
+    'allowedChannels'?: { [key: string]: Array<string> | null; } | null;
     'maxWebSockets': number;
-}
-export interface LeaderboardEarnings {
-    /**
-     * The response\'s `date`.
-     */
-    'today': LeaderboardEarningsPeriod;
-    /**
-     * The day before `date`.
-     */
-    'yesterday': LeaderboardEarningsPeriod;
-    /**
-     * Mean of the daily totals over the seven days before `date`, over the days that have a snapshot.
-     */
-    'average': LeaderboardEarningsPeriod;
-}
-export interface LeaderboardEarningsPeriod {
-    /**
-     * Diamonds held by the board\'s creators at the day\'s final snapshot, summed; null when the board does not score in diamonds or the day has no snapshot.
-     */
-    'diamonds': number | null;
-    'earnings_estimate': number | null;
-    'earnings_estimate_currency': LeaderboardEarningsPeriodEarningsEstimateCurrencyEnum | null;
-}
-
-export const LeaderboardEarningsPeriodEarningsEstimateCurrencyEnum = {
-    Usd: 'USD',
-} as const;
-
-export type LeaderboardEarningsPeriodEarningsEstimateCurrencyEnum = typeof LeaderboardEarningsPeriodEarningsEstimateCurrencyEnum[keyof typeof LeaderboardEarningsPeriodEarningsEstimateCurrencyEnum];
-
-
-export const LeaderboardRegion = {
-    Ww: 'WW',
-    Ad: 'AD',
-    Ae: 'AE',
-    Al: 'AL',
-    Am: 'AM',
-    Ar: 'AR',
-    At: 'AT',
-    Au: 'AU',
-    Az: 'AZ',
-    Ba: 'BA',
-    Be: 'BE',
-    Bg: 'BG',
-    Bh: 'BH',
-    Bo: 'BO',
-    Br: 'BR',
-    By: 'BY',
-    Ca: 'CA',
-    Ch: 'CH',
-    Cl: 'CL',
-    Co: 'CO',
-    Cr: 'CR',
-    Cz: 'CZ',
-    De: 'DE',
-    Dk: 'DK',
-    Do: 'DO',
-    Dz: 'DZ',
-    Ec: 'EC',
-    Ee: 'EE',
-    Eg: 'EG',
-    Es: 'ES',
-    Fi: 'FI',
-    Fr: 'FR',
-    Gb: 'GB',
-    Ge: 'GE',
-    Gh: 'GH',
-    Gr: 'GR',
-    Hr: 'HR',
-    Hu: 'HU',
-    Id: 'ID',
-    Ie: 'IE',
-    Il: 'IL',
-    Iq: 'IQ',
-    Is: 'IS',
-    It: 'IT',
-    Jm: 'JM',
-    Jp: 'JP',
-    Ke: 'KE',
-    Kr: 'KR',
-    Kz: 'KZ',
-    Lb: 'LB',
-    Lt: 'LT',
-    Lu: 'LU',
-    Lv: 'LV',
-    Ma: 'MA',
-    Md: 'MD',
-    Mk: 'MK',
-    Mt: 'MT',
-    Mx: 'MX',
-    My: 'MY',
-    Ng: 'NG',
-    Nl: 'NL',
-    No: 'NO',
-    Np: 'NP',
-    Nz: 'NZ',
-    Pa: 'PA',
-    Pe: 'PE',
-    Ph: 'PH',
-    Pl: 'PL',
-    Pt: 'PT',
-    Ro: 'RO',
-    Rs: 'RS',
-    Sa: 'SA',
-    Se: 'SE',
-    Sg: 'SG',
-    Si: 'SI',
-    Sk: 'SK',
-    Th: 'TH',
-    Tr: 'TR',
-    Tt: 'TT',
-    Tw: 'TW',
-    Ua: 'UA',
-    Us: 'US',
-    Uy: 'UY',
-    Vn: 'VN',
-    Za: 'ZA',
-} as const;
-
-export type LeaderboardRegion = typeof LeaderboardRegion[keyof typeof LeaderboardRegion];
-
-
-export interface LeaderboardResponse {
-    'code': number;
-    'message'?: string;
-    'ts'?: string;
-    'date'?: string;
-    'region'?: string;
-    'rank_name'?: AvailableWebcastRankName;
-    'league'?: RankingLeagueName;
-    'resets_at'?: string | null;
-    'is_latest'?: boolean;
-    /**
-     * Diamond totals of the board for `date`, the day before, and the seven-day average; every field null unless the board scores in diamonds (DAILY_RANK).
-     */
-    'earnings'?: LeaderboardEarnings;
-    /**
-     * Creators live when this snapshot was taken: for a region, its rows whose `is_live.status` is true; for the worldwide merge (a capped list), the day\'s deduplicated live count across every region\'s daily board, so only DAILY_RANK carries it.
-     */
-    'total_live'?: number;
-    'ranks'?: Array<LeaderboardRow>;
-}
-
-
-export interface LeaderboardRow {
-    'rank': number;
-    'score': number;
-    'score_description': string;
-    /**
-     * The creator\'s league tier when the board reports it (Daily and Hourly Ranking).
-     */
-    'league'?: RankingLeagueName;
-    'is_live': LeaderboardRowLiveStatus;
-    'user': LeaderboardRowUser;
-}
-
-
-export interface LeaderboardRowLiveStatus {
-    /**
-     * True when the board snapshot this row came from listed a LIVE room for the creator.
-     */
-    'status': boolean;
-    /**
-     * UTC time of that board snapshot, in the same format as the response\'s `ts`. The status is only as fresh as this time; discard one that is too old for your use.
-     */
-    'confirmed_at': string;
-}
-export interface LeaderboardRowUser {
-    'numeric_id': string;
-    'unique_id': string;
-    'nickname': string;
-    'avatar_url': string;
-    'follower_count': number;
-    'following_count': number;
-    'region': string;
-}
-export interface ListAlertTargetsResponse {
-    'code': number;
-    'message'?: string;
-    'targets'?: Array<AlertTargetResponseShape>;
-}
-export interface ListAlertsResponse {
-    'code': number;
-    'message'?: string;
-    'alerts'?: Array<AlertResponseShape>;
-    'hasMore': boolean;
 }
 export interface ListKeysResponse {
     'code': number;
     'message'?: string;
     'keys'?: Array<ApiKey>;
-}
-export interface LiveAnalyticsUserInteractionsAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastLiveAnalyticsUserInteractionsRouteOutput;
-}
-export interface LiveAnalyticsVideoDetailAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastLiveAnalyticsVideoDetailRouteOutput;
-}
-export interface LiveAnalyticsVideoListAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastLiveAnalyticsVideoListRouteOutput;
-}
-
-export const LivePushAlertTargetFormat = {
-    NUMBER_0: 0,
-    NUMBER_1: 1,
-    NUMBER_MINUS_1: -1,
-} as const;
-
-export type LivePushAlertTargetFormat = typeof LivePushAlertTargetFormat[keyof typeof LivePushAlertTargetFormat];
-
-
-
-export const LivePushAlertTargetStatus = {
-    NUMBER_0: 0,
-    NUMBER_1: 1,
-    NUMBER_4: 4,
-    NUMBER_MINUS_1: -1,
-} as const;
-
-export type LivePushAlertTargetStatus = typeof LivePushAlertTargetStatus[keyof typeof LivePushAlertTargetStatus];
-
-
-/**
- * Mute duration in seconds
- */
-
-export const MuteDuration = {
-    NUMBER_MINUS_1: -1,
-    NUMBER_5: 5,
-    NUMBER_30: 30,
-    NUMBER_60: 60,
-    NUMBER_300: 300,
-} as const;
-
-export type MuteDuration = typeof MuteDuration[keyof typeof MuteDuration];
-
-
-/**
- * A sponsorable gallery gift: an entry of `normal_gifts`, `ops_gifts` and every special list.
- */
-export interface NormalGiftItem {
-    'unlighted_image_url': string;
-    'swapped': boolean;
-    'sponsorship_require_count': number;
-    'sponsored': boolean;
-    /**
-     * Deprecated, slated for removal: TikTok\'s raw value, kept for backwards compatibility. `[]` when TikTok sends none.
-     * @deprecated
-     */
-    'sponsor_rank': Array<any>;
-    'sponsor_info': GiftGallerySponsorInfo;
-    'name': string;
-    'is_sponsor': boolean;
-    'image_url': string;
-    'goal_count': number;
-    'gift_id': string;
-    /**
-     * Deprecated, slated for removal: TikTok\'s raw value, kept for backwards compatibility. Empty when TikTok sends none.
-     * @deprecated
-     */
-    'gallery_gift_tag_url': string;
-    /**
-     * Deprecated, slated for removal: TikTok\'s raw value, kept for backwards compatibility. `0` when TikTok sends none.
-     * @deprecated
-     */
-    'gallery_gift_tag_type': number;
-    'current_sent_count': number;
-    'coin_price': number;
-    'can_sponsor': boolean;
-    /**
-     * Deprecated, slated for removal: TikTok\'s raw value, kept for backwards compatibility. `{}` when TikTok sends none.
-     * @deprecated
-     */
-    'biz_extra': { [key: string]: any; };
 }
 
 export const OAuthClientMode = {
@@ -971,21 +480,6 @@ export interface PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUp
     'access_permitted'?: boolean;
     'upload_permitted'?: boolean;
 }
-export interface PartialWebcastRegionRankingsOutputRank {
-    'rank'?: number;
-    'diamonds'?: number;
-    'diamonds_description'?: string;
-    'room_id'?: string;
-    'user'?: PartialWebcastRegionRankingsOutputRankUser;
-}
-export interface PartialWebcastRegionRankingsOutputRankUser {
-    'following_count': number;
-    'follower_count': number;
-    'nickname': string;
-    'numeric_id': string;
-    'unique_id': string;
-    'avatar_thumb': Array<string>;
-}
 export interface PeerPresence {
     'lastSeen': number;
     'role': PeerRole;
@@ -1030,142 +524,6 @@ export interface Point {
     'x': number;
     'y': number;
 }
-
-export const PooledProxyRegion = {
-    Us: 'US',
-    Gb: 'GB',
-    De: 'DE',
-    Es: 'ES',
-    Be: 'BE',
-    Fr: 'FR',
-    Ca: 'CA',
-    Jp: 'JP',
-    Br: 'BR',
-    Mx: 'MX',
-    Co: 'CO',
-    Ar: 'AR',
-    Cl: 'CL',
-    Au: 'AU',
-    Kr: 'KR',
-    Pe: 'PE',
-    Pl: 'PL',
-    Sg: 'SG',
-    It: 'IT',
-    Id: 'ID',
-    Th: 'TH',
-    Sa: 'SA',
-    Il: 'IL',
-    Nl: 'NL',
-    Ie: 'IE',
-    Pt: 'PT',
-    Gr: 'GR',
-    At: 'AT',
-    Ch: 'CH',
-    Hu: 'HU',
-    Sk: 'SK',
-    Dk: 'DK',
-    No: 'NO',
-    Se: 'SE',
-    Nz: 'NZ',
-    Am: 'AM',
-    Az: 'AZ',
-    Bd: 'BD',
-    By: 'BY',
-    Bo: 'BO',
-    Bg: 'BG',
-    Kh: 'KH',
-    Cr: 'CR',
-    Hr: 'HR',
-    Cy: 'CY',
-    Cz: 'CZ',
-    Do: 'DO',
-    Ec: 'EC',
-    Eg: 'EG',
-    Ee: 'EE',
-    Fi: 'FI',
-    Ge: 'GE',
-    Gt: 'GT',
-    Is: 'IS',
-    Im: 'IM',
-    Jm: 'JM',
-    Kz: 'KZ',
-    Kw: 'KW',
-    Lv: 'LV',
-    Lt: 'LT',
-    Lu: 'LU',
-    My: 'MY',
-    Md: 'MD',
-    Ma: 'MA',
-    Pk: 'PK',
-    Pa: 'PA',
-    Ph: 'PH',
-    Ro: 'RO',
-    Za: 'ZA',
-    Lk: 'LK',
-    Tw: 'TW',
-    Tr: 'TR',
-    Ua: 'UA',
-    Ae: 'AE',
-    Vn: 'VN',
-    Al: 'AL',
-    Dz: 'DZ',
-    Ad: 'AD',
-    Ao: 'AO',
-    Bs: 'BS',
-    Bh: 'BH',
-    Bz: 'BZ',
-    Bm: 'BM',
-    Bt: 'BT',
-    Ba: 'BA',
-    Bn: 'BN',
-    Cm: 'CM',
-    Cv: 'CV',
-    Ky: 'KY',
-    Cu: 'CU',
-    Cd: 'CD',
-    Sv: 'SV',
-    Fj: 'FJ',
-    Ga: 'GA',
-    Gh: 'GH',
-    Gl: 'GL',
-    Ht: 'HT',
-    Hn: 'HN',
-    Iq: 'IQ',
-    Je: 'JE',
-    Ke: 'KE',
-    Xk: 'XK',
-    Lb: 'LB',
-    Li: 'LI',
-    Mk: 'MK',
-    Mv: 'MV',
-    Mt: 'MT',
-    Mh: 'MH',
-    Mr: 'MR',
-    Mu: 'MU',
-    Mc: 'MC',
-    Mn: 'MN',
-    Me: 'ME',
-    Mz: 'MZ',
-    Mm: 'MM',
-    Np: 'NP',
-    Ng: 'NG',
-    Om: 'OM',
-    Py: 'PY',
-    Pr: 'PR',
-    Qa: 'QA',
-    Rs: 'RS',
-    Sl: 'SL',
-    Si: 'SI',
-    Tg: 'TG',
-    Tt: 'TT',
-    Tn: 'TN',
-    Ug: 'UG',
-    Uy: 'UY',
-} as const;
-
-export type PooledProxyRegion = typeof PooledProxyRegion[keyof typeof PooledProxyRegion];
-
-
 export interface ProxySignResult {
     'signedUrl'?: string;
     'userAgent'?: string;
@@ -1201,149 +559,6 @@ export interface PuzzleResult {
     'time_ms': number;
     'x': number;
 }
-
-export const RankingLeagueLevel = {
-    NUMBER_0: 0,
-    NUMBER_100: 100,
-    NUMBER_200: 200,
-    NUMBER_300: 300,
-    NUMBER_400: 400,
-    NUMBER_500: 500,
-    NUMBER_600: 600,
-    NUMBER_700: 700,
-    NUMBER_800: 800,
-    NUMBER_900: 900,
-    NUMBER_1000: 1000,
-    NUMBER_1100: 1100,
-    NUMBER_1200: 1200,
-    NUMBER_1300: 1300,
-    NUMBER_1400: 1400,
-    NUMBER_1500: 1500,
-    NUMBER_1800: 1800,
-    NUMBER_1900: 1900,
-    NUMBER_2000: 2000,
-} as const;
-
-export type RankingLeagueLevel = typeof RankingLeagueLevel[keyof typeof RankingLeagueLevel];
-
-
-
-export const RankingLeagueName = {
-    None: 'NONE',
-    D5: 'D5',
-    D4: 'D4',
-    D3: 'D3',
-    D2: 'D2',
-    D1: 'D1',
-    C5: 'C5',
-    C4: 'C4',
-    C3: 'C3',
-    C2: 'C2',
-    C1: 'C1',
-    B5: 'B5',
-    B4: 'B4',
-    B3: 'B3',
-    B2: 'B2',
-    B1: 'B1',
-    A3: 'A3',
-    A2: 'A2',
-    A1: 'A1',
-} as const;
-
-export type RankingLeagueName = typeof RankingLeagueName[keyof typeof RankingLeagueName];
-
-
-
-export const RankingRegion = {
-    Ad: 'AD',
-    Ae: 'AE',
-    Al: 'AL',
-    Am: 'AM',
-    Ar: 'AR',
-    At: 'AT',
-    Au: 'AU',
-    Az: 'AZ',
-    Ba: 'BA',
-    Be: 'BE',
-    Bg: 'BG',
-    Bh: 'BH',
-    Bo: 'BO',
-    Br: 'BR',
-    By: 'BY',
-    Ca: 'CA',
-    Ch: 'CH',
-    Cl: 'CL',
-    Co: 'CO',
-    Cr: 'CR',
-    Cz: 'CZ',
-    De: 'DE',
-    Dk: 'DK',
-    Do: 'DO',
-    Dz: 'DZ',
-    Ec: 'EC',
-    Ee: 'EE',
-    Eg: 'EG',
-    Es: 'ES',
-    Fi: 'FI',
-    Fr: 'FR',
-    Gb: 'GB',
-    Ge: 'GE',
-    Gh: 'GH',
-    Gr: 'GR',
-    Hr: 'HR',
-    Hu: 'HU',
-    Id: 'ID',
-    Ie: 'IE',
-    Il: 'IL',
-    Iq: 'IQ',
-    Is: 'IS',
-    It: 'IT',
-    Jm: 'JM',
-    Jp: 'JP',
-    Ke: 'KE',
-    Kr: 'KR',
-    Kz: 'KZ',
-    Lb: 'LB',
-    Lt: 'LT',
-    Lu: 'LU',
-    Lv: 'LV',
-    Ma: 'MA',
-    Md: 'MD',
-    Mk: 'MK',
-    Mt: 'MT',
-    Mx: 'MX',
-    My: 'MY',
-    Ng: 'NG',
-    Nl: 'NL',
-    No: 'NO',
-    Np: 'NP',
-    Nz: 'NZ',
-    Pa: 'PA',
-    Pe: 'PE',
-    Ph: 'PH',
-    Pl: 'PL',
-    Pt: 'PT',
-    Ro: 'RO',
-    Rs: 'RS',
-    Sa: 'SA',
-    Se: 'SE',
-    Sg: 'SG',
-    Si: 'SI',
-    Sk: 'SK',
-    Th: 'TH',
-    Tr: 'TR',
-    Tt: 'TT',
-    Tw: 'TW',
-    Ua: 'UA',
-    Us: 'US',
-    Uy: 'UY',
-    Vn: 'VN',
-    Za: 'ZA',
-} as const;
-
-export type RankingRegion = typeof RankingRegion[keyof typeof RankingRegion];
-
-
 export interface RateLimitInfo {
     'max': number;
     'remaining': number;
@@ -1357,75 +572,60 @@ export const RateLimitType = {
     Catalog: 'CATALOG',
     Rooms: 'ROOMS',
     Captchas: 'CAPTCHAS',
+    Spiral: 'SPIRAL',
     Rankings: 'RANKINGS',
 } as const;
 
 export type RateLimitType = typeof RateLimitType[keyof typeof RateLimitType];
 
 
-export interface RegionOverview {
-    'rankings': Array<RegionOverviewRankingsEnum>;
-    'leagues': Array<RegionOverviewLeaguesEnum>;
+export interface ResolveTikTokShortLinkMetadataResponse {
+    'code': number;
+    'message'?: string;
     /**
-     * Creators on each advertised ranking\'s most recent board snapshot, keyed by rank name; RANKING_LEAGUE sums its league tiers. Empty for the worldwide pseudo-region, whose board is a capped merge of every region.
+     * The account that generated the short link.
      */
-    'ranking_creator_counts': { [key: string]: number; };
+    'share_user'?: TikTokShareUser;
     /**
-     * Creators on each league tier\'s most recent board snapshot, keyed by tier.
+     * The ID of the video the link was made for.
      */
-    'league_creator_counts': { [key: string]: number; };
+    'video_id'?: string | null;
+    /**
+     * The ID of the share: one per link the share panel generated.
+     */
+    'share_id'?: string | null;
+    /**
+     * When the link was shared, as an ISO-8601 timestamp (UTC).
+     */
+    'shared_at'?: string | null;
+    /**
+     * How the link was shared, e.g. `app_panel_share`.
+     */
+    'source'?: string | null;
+    /**
+     * The device the link was shared from, e.g. `ios` or `android`.
+     */
+    'device'?: string | null;
+    /**
+     * The device language of the account that shared the link, e.g. `en`.
+     */
+    'language'?: string | null;
+    /**
+     * The region of the account that shared the link, an ISO 3166-1 alpha-2 code.
+     */
+    'region'?: string | null;
 }
-
-export const RegionOverviewRankingsEnum = {
-    DailyRank: 'DAILY_RANK',
-    HourlyRank: 'HOURLY_RANK',
-    FansTeamRank: 'FANS_TEAM_RANK',
-    SaleRank: 'SALE_RANK',
-    DailyGameRank: 'DAILY_GAME_RANK',
-    WeeklyGameRank: 'WEEKLY_GAME_RANK',
-    WeeklyGameHighlight1: 'WEEKLY_GAME_HIGHLIGHT_1',
-    WeeklyGameHighlight2: 'WEEKLY_GAME_HIGHLIGHT_2',
-    WeeklyGameHighlight3: 'WEEKLY_GAME_HIGHLIGHT_3',
-    RankingLeague: 'RANKING_LEAGUE',
-} as const;
-
-export type RegionOverviewRankingsEnum = typeof RegionOverviewRankingsEnum[keyof typeof RegionOverviewRankingsEnum];
-export const RegionOverviewLeaguesEnum = {
-    None: 'NONE',
-    D5: 'D5',
-    D4: 'D4',
-    D3: 'D3',
-    D2: 'D2',
-    D1: 'D1',
-    C5: 'C5',
-    C4: 'C4',
-    C3: 'C3',
-    C2: 'C2',
-    C1: 'C1',
-    B5: 'B5',
-    B4: 'B4',
-    B3: 'B3',
-    B2: 'B2',
-    B1: 'B1',
-    A3: 'A3',
-    A2: 'A2',
-    A1: 'A1',
-} as const;
-
-export type RegionOverviewLeaguesEnum = typeof RegionOverviewLeaguesEnum[keyof typeof RegionOverviewLeaguesEnum];
-
 export interface ResolveTikTokShortLinkResponse {
     'code': number;
     'message'?: string;
     /**
-     * The TikTok URL the short link points at, without the share\'s tracking parameters.
+     * The TikTok URL the short link points at, without the share\'s tracking parameters. A URL that is not a TikTok short link is returned as it was sent.
      */
     'url'?: string;
-}
-export interface RetrieveAccountResponse {
-    'code': number;
-    'message'?: string;
-    'account'?: AccountWithPermissionsSafe;
+    /**
+     * Whether the URL was resolved. Present whenever url is.
+     */
+    'detail'?: TikTokShortLinkDetail;
 }
 export interface RetrieveAccountSelf429Response {
     'code': number;
@@ -1435,64 +635,21 @@ export interface RetrieveAccountSelf500Response {
     'code': number;
     'message': string;
 }
+export interface RetrieveAccountSelfResponse {
+    'code': number;
+    'message'?: string;
+    'account'?: AccountWithPermissionsSafe;
+    'credential'?: AccountCredential;
+}
 export interface RetrieveAgentHostsResponse {
     'code': number;
     'message'?: string;
     'agents': Array<PeerPresence>;
 }
-export interface RetrieveAlertResponse {
-    'code': number;
-    'message'?: string;
-    'alert'?: AlertResponseShape;
-    'creator'?: RetrieveAlertResponseCreator;
-}
-export interface RetrieveAlertResponseCreator {
-    'unique_id': string;
-    'state': number;
-    'state_label': string;
-    'room_id': string | null;
-    'last_avatar_url': string | null;
-    'last_nickname': string | null;
-}
-export interface RetrieveBulkLiveCheckPayload {
-    'user_numeric_ids': Array<string>;
-}
-export interface RetrieveBulkLiveCheckPayloadV1 {
-    'user_numeric_ids': Array<string>;
-    /**
-     * @deprecated
-     */
-    'session_id'?: string;
-    /**
-     * @deprecated
-     */
-    'tt_target_idc'?: string;
-}
-export interface RetrieveBulkLiveCheckRequest {
-    'user_numeric_ids': Array<string>;
-    /**
-     * @deprecated
-     */
-    'session_id'?: string;
-    /**
-     * @deprecated
-     */
-    'tt_target_idc'?: string;
-}
-export interface RetrieveBulkLiveCheckResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastIsLiveOutput;
-}
 export interface RetrieveKeyResponse {
     'code': number;
     'message'?: string;
     'key'?: ApiKey;
-}
-export interface RetrieveRoomCoverResponse {
-    'code': number;
-    'message'?: string;
-    'cover_url'?: string;
 }
 export interface RetrieveTikTokPlaylistVideosResponse {
     'code': number;
@@ -1554,6 +711,10 @@ export interface RetrieveTikTokUserBasicResponse {
     'code': number;
     'message'?: string;
     'user'?: TikTokUserBasicUser;
+    /**
+     * Why TikTok withholds the account, present only when it does. The answer\'s `code` stays 401 or 403.
+     */
+    'detail'?: TikTokAccountRestrictionDetail;
 }
 export interface RetrieveTikTokUserInfoResponse {
     'code': number;
@@ -1581,12 +742,34 @@ export interface RetrieveTikTokUserProfileCrawledResponse {
     'code': number;
     'message'?: string;
     'user'?: TikTokUserProfile;
+    /**
+     * Why TikTok withholds the account, present only when it does. The answer\'s `code` stays 401 or 403.
+     */
+    'detail'?: TikTokAccountRestrictionDetail;
 }
 export interface RetrieveTikTokUserProfileResponse {
     'code': number;
     'message'?: string;
     'user'?: TikTokUserProfile;
+    /**
+     * Why TikTok withholds the account, present only when it does. The answer\'s `code` stays 401 or 403.
+     */
+    'detail'?: TikTokAccountRestrictionDetail;
 }
+export interface RetrieveTikTokUserRegionResponse {
+    'code': number;
+    'message'?: string;
+    /**
+     * ISO 3166-1 alpha-2 code of the country most of the user\'s latest public posts were created in. Null for a user with no public posts.
+     */
+    'region'?: string | null;
+    /**
+     * The part of the world TikTok keeps the account in: the United States, Europe, or the rest of the world. Set only when `region` is null.
+     */
+    'region_group'?: TikTokRegionGroup | null;
+}
+
+
 export interface RetrieveTikTokUserRepostsResponse {
     'code': number;
     'message'?: string;
@@ -1705,29 +888,6 @@ export interface RetrieveTikTokVideoThumbnailResponse {
     'message'?: string;
     'thumbnail_url'?: string;
 }
-export interface RetrieveWebSocketRouteResponse {
-    'code': number;
-    'message'?: string;
-    'state'?: WebSocketState;
-}
-export interface RetrieveWebSocketsRouteResponse {
-    'code': number;
-    'message'?: string;
-    'webSocketIds'?: Array<string>;
-    'connections'?: number;
-}
-export interface RetrieveWebcastAnchorEventsResponse {
-    'code': number;
-    'message'?: string;
-    'events'?: Array<WebcastEventListItem>;
-    'has_more'?: boolean;
-    'page'?: number;
-}
-export interface RetrieveWebcastEventResponse {
-    'code': number;
-    'message'?: string;
-    'event'?: WebcastEvent;
-}
 export interface RevokeRequestBody {
     'token': string;
     'token_type_hint'?: RevokeRequestBodyTokenTypeHintEnum;
@@ -1742,109 +902,6 @@ export const RevokeRequestBodyTokenTypeHintEnum = {
 
 export type RevokeRequestBodyTokenTypeHintEnum = typeof RevokeRequestBodyTokenTypeHintEnum[keyof typeof RevokeRequestBodyTokenTypeHintEnum];
 
-export interface RoomAddSensitiveWordAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomAddSensitiveWordRouteOutput;
-}
-export interface RoomAdminUpdateAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomAdminUpdateRouteOutput;
-}
-export interface RoomCommentsToggleAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomCommentsToggleRouteOutput;
-}
-export interface RoomDelSensitiveWordAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomDelSensitiveWordRouteOutput;
-}
-export interface RoomGetSensitiveWordsAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomGetSensitiveWordRouteOutput;
-}
-export interface RoomGiftsResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: RoomGiftsResult;
-}
-export interface RoomGiftsResult {
-    'room_id': string;
-    'page_gifts': Array<number>;
-    'gift_overrides': { [key: string]: GiftOverride; };
-    'panel_refresh_data'?: { [key: string]: any; };
-}
-/**
- * Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
- */
-
-export const RoomInfoFetchApiRoute = {
-    Cache: 'CACHE',
-    PreloadRoom: 'PRELOAD_ROOM',
-    GetInfoByRoomId: 'GET_INFO_BY_ROOM_ID',
-    RoomInfoById: 'ROOM_INFO_BY_ID',
-    Alerts: 'ALERTS',
-    Html: 'HTML',
-} as const;
-
-export type RoomInfoFetchApiRoute = typeof RoomInfoFetchApiRoute[keyof typeof RoomInfoFetchApiRoute];
-
-
-export interface RoomKickUserAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomKickUserRouteOutput;
-}
-export interface RoomKickedUsersAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomKickedUsersRouteOutput;
-}
-export interface RoomModeratorsAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomAdminListRouteOutput;
-}
-export interface RoomMuteUserAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomMuteUserRouteOutput;
-}
-export interface RoomMutedUsersAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomMutedUsersRouteOutput;
-}
-export interface RoomResolutionDetail {
-    /**
-     * Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.
-     */
-    'reason': RoomResolutionReason;
-}
-
-
-
-export const RoomResolutionReason = {
-    NoLiveProfile: 'no_live_profile',
-} as const;
-
-export type RoomResolutionReason = typeof RoomResolutionReason[keyof typeof RoomResolutionReason];
-
-
-export interface RoomUnkickUserAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomUnkickUserRouteOutput;
-}
-export interface RoomUnmuteUserAPIResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomUnmuteUserRouteOutput;
-}
 /**
  * Where a scraped image URL should be served from. Selected per-request via the `x-image-source` header. Defaults to {@link RouteImageSource.ORIGIN}.
  */
@@ -1936,41 +993,6 @@ export interface SearchTikTokVideosResponse {
     'has_more'?: boolean;
     'videos'?: Array<TikTokVideo>;
 }
-export interface SearchUserResponse {
-    'code': number;
-    'message'?: string;
-    'results': Array<SearchUserResult>;
-}
-export interface SearchUserResult {
-    'user': LeaderboardRowUser;
-    'last_seen': string;
-}
-export interface SendRoomChatRequest {
-    /**
-     * The chat message content to send
-     */
-    'content': string;
-    /**
-     * @deprecated
-     */
-    'targetRoomId'?: string;
-    /**
-     * The username of the room to send the chat to (either this or targetRoomId is required). Pass room_id = 0 to parameter for this to work.
-     */
-    'targetUniqueId'?: string;
-    /**
-     * @deprecated
-     */
-    'sessionId'?: string;
-    /**
-     * @deprecated
-     */
-    'ttTargetIdc'?: string;
-    /**
-     * @deprecated
-     */
-    'roomId'?: string;
-}
 export interface ShapesCaptchaResponse {
     'code': number;
     'message'?: string;
@@ -2022,127 +1044,67 @@ export interface SignTikTokUrlResponse {
     'response'?: ProxySignResult;
 }
 export interface SignedJWTConfiguration {
+    'metadata': SignedJWTConfigurationMetadata;
+    'api': SignedJWTConfigurationApi;
+    'websockets': SignedJWTConfigurationWebSockets;
+    'cdn': SignedJWTConfigurationCdn;
+}
+export interface SignedJWTConfigurationApi {
+    'enabled': boolean;
+    'limits': AccountsTableRequestLimits | null;
+}
+export interface SignedJWTConfigurationCdn {
+    'enabled': boolean;
+    'matches'?: Array<string>;
+    'access_permitted'?: boolean;
+    'upload_permitted'?: boolean;
+}
+export interface SignedJWTConfigurationMetadata {
+    'version': SignedJWTConfigurationMetadataVersionEnum;
+    'expireAfter': number;
+    'name'?: string;
+    'extra'?: { [key: string]: JWTConfigurationMetadataExtraValue; };
     'id': string;
     'expiresAt': number;
-    'ttl': number;
     'accountId': number;
     'apiKeyId': number;
-    'name': string | null;
-    'extra': { [key: string]: JWTConfigurationMetadataExtraValue; };
-    'limits'?: AccountsTableRequestLimits;
-    'webSocketData'?: SignedJWTConfigurationWebSocketData;
-    'cdn'?: PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean;
 }
+
+export const SignedJWTConfigurationMetadataVersionEnum = {
+    V2: 'v2',
+} as const;
+
+export type SignedJWTConfigurationMetadataVersionEnum = typeof SignedJWTConfigurationMetadataVersionEnum[keyof typeof SignedJWTConfigurationMetadataVersionEnum];
+
 export interface SignedJWTConfigurationWebSocketData {
     'encryptedOAuthToken'?: string;
     'encryptedTtTargetIdc'?: string;
     'encryptedSessionId'?: string;
-    'allowedCreators': Array<string> | null;
+    /**
+     * The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+     */
+    'allowedChannels': { [key: string]: Array<string> | null; } | null;
     'maxWebSockets': number;
 }
-/**
- * Mirrors of the SDK\'s `StreamQuality` / `StreamType` enums as literal unions.  Declared here rather than re-exported so the published spec is decoupled from SDK churn — the same reason the rest of this file exists.
- */
+export interface SignedJWTConfigurationWebSockets {
+    'enabled': boolean;
+    'config': SignedJWTConfigurationWebSocketData | null;
+}
+export interface TikTokAccountRestrictionDetail {
+    /**
+     * Why TikTok withholds the account. `audience_controls`: the account limits its audience with TikTok\'s audience controls, for example to adults, so TikTok does not show it to a signed-out viewer (TikTok code 209002). `ftc`: TikTok withholds the account under its rules for children\'s accounts (TikTok code 10223, USER_FTC). Either is the account\'s own setting or standing, and every request for it gets the same answer. More reasons may be added; treat one you do not recognize as informational.
+     */
+    'reason': TikTokAccountRestrictionReason;
+}
 
-export const StableStreamQuality = {
-    Origin: 'ORIGIN',
-    Uhd60: 'UHD_60',
-    Uhd: 'UHD',
-    Hd60: 'HD_60',
-    Hd: 'HD',
-    Sd: 'SD',
-    Ld: 'LD',
-    AudioOnly: 'AUDIO_ONLY',
-    Auto: 'AUTO',
-    Unknown: 'UNKNOWN',
+
+
+export const TikTokAccountRestrictionReason = {
+    AudienceControls: 'audience_controls',
+    Ftc: 'ftc',
 } as const;
 
-export type StableStreamQuality = typeof StableStreamQuality[keyof typeof StableStreamQuality];
-
-
-
-export const StableStreamType = {
-    Hls: 'HLS',
-    Flv: 'FLV',
-} as const;
-
-export type StableStreamType = typeof StableStreamType[keyof typeof StableStreamType];
-
-
-export interface StableStreamUrl {
-    /**
-     * Direct playback URL.
-     */
-    'url': string;
-    /**
-     * Best-known rendition. `UNKNOWN` when TikTok does not label it.
-     */
-    'quality': StableStreamQuality;
-    /**
-     * Playback protocol.
-     */
-    'type': StableStreamType;
-}
-
-
-export interface StableTikTokLiveUser {
-    'unique_id': string;
-    'user'?: StableTikTokRoomUser;
-    'room_info'?: StableTikTokRoom;
-    'raw': StableTikTokLiveUserRaw;
-}
-export interface StableTikTokLiveUserRaw {
-    '_note': string;
-}
-export interface StableTikTokRoom {
-    'status'?: number;
-    'is_live'?: boolean;
-    'id'?: string;
-    'cover_url'?: string;
-    'title'?: string;
-    'start_time'?: number;
-    /**
-     * Every playback URL the room published. Always present, but empty for offline rooms and for live rooms TikTok served without stream metadata.
-     */
-    'stream_urls': Array<StableStreamUrl>;
-}
-export interface StableTikTokRoomUser {
-    'unique_id': string;
-    'avatar_url'?: string;
-    'nickname'?: string;
-    'sec_uid'?: string;
-    'numeric_uid'?: string;
-    'signature'?: string;
-    'is_verified'?: boolean;
-    'following'?: number;
-    'followers'?: number;
-}
-export interface StableWebcastUserEarningsOutput {
-    'resets_in': number | null;
-    'resets_at': string | null;
-    'period': WebcastUserEarningsOutputPeriod;
-    'diamonds': number | null;
-    'earnings_estimate': number | null;
-    'earnings_estimate_currency': StableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum | null;
-    /**
-     * The creator\'s league tier as their daily board reports it (the same tier the leaderboard rows carry); null when the board does not label them.
-     */
-    'league': RankingLeagueName | null;
-    'user': StableTikTokLiveUser;
-}
-
-export const StableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum = {
-    Usd: 'USD',
-} as const;
-
-export type StableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum = typeof StableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum[keyof typeof StableWebcastUserEarningsOutputEarningsEstimateCurrencyEnum];
-
-export interface TestAlertTargetResponse {
-    'code': number;
-    'message'?: string;
-    'status'?: LivePushAlertTargetStatus;
-    'statusLabel'?: string;
-}
+export type TikTokAccountRestrictionReason = typeof TikTokAccountRestrictionReason[keyof typeof TikTokAccountRestrictionReason];
 
 
 export interface TikTokCatalogUser {
@@ -2170,6 +1132,10 @@ export interface TikTokCatalogUser {
      * The following count as last recorded, when known.
      */
     'following_count': number | null;
+    /**
+     * The user\'s country as a two-letter ISO 3166-1 code, when known.
+     */
+    'country': string | null;
     /**
      * Whether the catalog holds a copy of the user\'s avatar.
      */
@@ -2224,21 +1190,6 @@ export interface TikTokCommentReplyTo {
     'unique_id': string | null;
     'nickname': string | null;
 }
-/**
- * One gift row from the ClickHouse `tiktok_gifts` ReplacingMergeTree. Mirrors the searchable columns + the JSON `raw` blob (shipped as a UTF-8 JSON string here so consumers can decode lazily without re-encoding through protobuf any-types).
- */
-export interface TikTokGiftsServerGift {
-    'giftId': number;
-    'giftName': string;
-    'giftType': number;
-    'diamondCount': number;
-    'combo': boolean;
-    'forLinkMic': boolean;
-    'describe': string;
-    'duration': string;
-    'imageUri': string;
-    'updatedAt': string;
-}
 export interface TikTokHashtag {
     'id': string;
     /**
@@ -2282,6 +1233,16 @@ export interface TikTokPlaylist {
     'video_count': number | null;
     'creator': TikTokUserCard | null;
 }
+
+export const TikTokRegionGroup = {
+    Us: 'US',
+    Eu: 'EU',
+    Row: 'ROW',
+} as const;
+
+export type TikTokRegionGroup = typeof TikTokRegionGroup[keyof typeof TikTokRegionGroup];
+
+
 export interface TikTokSearchResult {
     /**
      * What the result is: a video, or a block of users.
@@ -2332,6 +1293,26 @@ export interface TikTokSearchUser {
      * Likes received across the account\'s videos.
      */
     'like_count': number | null;
+}
+export interface TikTokShareUser {
+    /**
+     * The numeric TikTok user ID of the account that generated the link.
+     */
+    'id': string | null;
+    /**
+     * The secure user ID (sec_uid) of the account that generated the link.
+     */
+    'sec_uid': string | null;
+}
+export interface TikTokShortLinkDetail {
+    /**
+     * What was done with the URL.
+     */
+    'note': string;
+    /**
+     * Whether the URL was a TikTok short link and was resolved. When false, url is the one sent.
+     */
+    'resolved': boolean;
 }
 /**
  * Logical \"client name\" recorded against each request — supplied by the caller via the `metadata.client_name` RPC field. Free-form on the wire, but conventionally one of the values below.
@@ -2798,127 +1779,6 @@ export const UserCatalogSearchMatch = {
 export type UserCatalogSearchMatch = typeof UserCatalogSearchMatch[keyof typeof UserCatalogSearchMatch];
 
 
-export interface UserDayHistoryPoint {
-    /**
-     * UTC scrape time of the snapshot.
-     */
-    'ts': string;
-    'rank': number;
-    /**
-     * The day\'s CUMULATIVE score at this snapshot (diamonds for DAILY_RANK).
-     */
-    'score': number;
-    'score_description': string;
-}
-export interface UserDayHistoryResponse {
-    'code': number;
-    'message'?: string;
-    'user'?: UserDayHistoryResponseUser;
-    'region'?: string;
-    'rank_name'?: AvailableWebcastRankName;
-    /**
-     * The requested UTC rank date.
-     */
-    'date'?: string;
-    'history'?: Array<UserDayHistoryPoint>;
-}
-
-
-export interface UserDayHistoryResponseUser {
-    'avatar_url': string;
-    'nickname': string;
-    'unique_id': string;
-    'numeric_id': string;
-}
-export interface UserHistoryPoint {
-    'date': string;
-    'ts': string;
-    'rank': number;
-    'score': number;
-    'score_description': string;
-    'class_type': number;
-    'rank_title': string;
-}
-export interface UserHistoryResponse {
-    'code': number;
-    'message'?: string;
-    'user'?: UserDayHistoryResponseUser;
-    'region'?: string;
-    'rank_name'?: AvailableWebcastRankName;
-    'history'?: Array<UserHistoryPoint>;
-}
-
-
-export interface UserLeaderboardsResponse {
-    'code': number;
-    'message'?: string;
-    'user_numeric_id'?: string;
-    'from'?: string;
-    'to'?: string;
-    /**
-     * region -> rank_names the creator appeared on (e.g. \"DAILY_RANK\", \"SALE_RANK\").
-     */
-    'leaderboards'?: { [key: string]: Array<string>; };
-}
-export interface UserStream {
-    'room_id': string;
-    /**
-     * UTC time of the first board snapshot that listed the room for the creator, in the same format as a leaderboard\'s `ts`.
-     */
-    'started_at': string;
-    /**
-     * UTC time of the last board snapshot that listed the room.
-     */
-    'last_seen_at': string;
-    /**
-     * Minutes from the first to the last sighting: the observed length, a floor on the real one.
-     */
-    'observed_minutes': number;
-    /**
-     * Board snapshots that listed the room.
-     */
-    'snapshots': number;
-    'start_rank': number;
-    'end_rank': number;
-    /**
-     * UTC rank date of the first sighting.
-     */
-    'rank_date': string;
-    /**
-     * Diamonds gained while the room was listed (positive deltas between consecutive sightings); null unless the board scores in diamonds.
-     */
-    'diamonds': number | null;
-    'earnings_estimate': number | null;
-    'earnings_estimate_currency': UserStreamEarningsEstimateCurrencyEnum | null;
-}
-
-export const UserStreamEarningsEstimateCurrencyEnum = {
-    Usd: 'USD',
-} as const;
-
-export type UserStreamEarningsEstimateCurrencyEnum = typeof UserStreamEarningsEstimateCurrencyEnum[keyof typeof UserStreamEarningsEstimateCurrencyEnum];
-
-export interface UserStreamsResponse {
-    'code': number;
-    'message'?: string;
-    'user'?: UserDayHistoryResponseUser;
-    'region'?: string;
-    'rank_name'?: AvailableWebcastRankName;
-    /**
-     * Start of the UTC date range, inclusive.
-     */
-    'from'?: string;
-    /**
-     * End of the UTC date range, inclusive.
-     */
-    'to'?: string;
-    /**
-     * Newest first.
-     */
-    'streams'?: Array<UserStream>;
-}
-
-
 export interface ValidateRefreshRequest {
     /**
      * The refresh token to validate
@@ -2936,1444 +1796,6 @@ export interface ValidateRefreshResponse {
     'scopes'?: Array<OAuthScope>;
     'tiktok_user_id'?: string | null;
     'country_code'?: string | null;
-}
-export interface WebSocketState {
-    'deployment': PeerRole;
-    'accountId': number;
-    'uniqueId': string;
-    'createdAt': number;
-    'apiKeyId': number;
-    'jwtHasSessionId': boolean;
-    'jwtName': string | null;
-    'jwtId': string | null;
-    'heartbeat': number;
-    'wsId': string;
-}
-
-
-export interface WebcastEvent {
-    'id': string;
-    'start_time': number;
-    'duration': number;
-    'title': string;
-    'desc': string;
-    'status': number;
-    'host': WebcastEventHost;
-    'subscriber_count': number;
-    'type': number;
-    'enable_update': boolean;
-    'has_subscribed': boolean;
-    'is_paid_event': boolean;
-    'ticket_amount': number;
-}
-export interface WebcastEventHost {
-    'uid': string;
-    'short_id': string;
-    'nickname': string;
-    'signature': string;
-    'unique_id': string;
-    'sec_uid': string;
-    'region': string;
-    'avatar_larger': WebcastEventImage;
-    'avatar_medium': WebcastEventImage;
-    'avatar_thumb': WebcastEventImage;
-    'custom_verify': string;
-    'enterprise_verify_reason': string;
-    'verify_info': string;
-    'verification_type': number;
-    'follow_status': number;
-    'follower_status': number;
-    'language': string;
-}
-/**
- * Look up a single TikTok LIVE event (a scheduled/subscription stream) by its `event_id` via the unsigned `/tiktok/event/get/v1` endpoint on `webcast.tiktok.com`. No cookies and no signature are required; every query param is a baked-in constant except `event_id` and a generated `device_id`. The request is routed through the caller-provided proxy (the route does not self-select one). Success is signalled by a top-level `status_code === 0` with an `event` payload.
- */
-export interface WebcastEventImage {
-    'uri': string;
-    'url_list': Array<string>;
-    'width': number;
-    'height': number;
-    'url_prefix': string | null;
-}
-/**
- * List the scheduled/live events for a numeric webcast `host_user_id` via the unsigned `/tiktok/event/list/v1` endpoint on `webcast.tiktok.com`. Unsigned but session-bound — a logged-in user\'s cookie bundle (sessionid) is required for the endpoint to return data. The route is paginated: `count` is fixed at 20 and the zero-based `page` is translated to an `offset` (offset = page * 20). Use `has_more` on the output to decide whether to request the next page.
- */
-export interface WebcastEventListItem {
-    'id': string;
-    'start_time': number;
-    'duration': number;
-    'title': string;
-    'desc': string;
-    'status': number;
-    'subscriber_count': number;
-    'type': number;
-    'enable_update': boolean;
-    'has_subscribed': boolean;
-    'is_paid_event': boolean;
-    'ticket_amount': number;
-}
-export interface WebcastFeedResponse {
-    'status_code': number;
-    'extra': WebcastFeedResponseExtra;
-    'data': Array<WebcastFeedResponseItem>;
-}
-export interface WebcastFeedResponseExtra {
-    'now': number;
-    'unread_extra': string;
-    'banner': { [key: string]: any; };
-    'total': number;
-    'max_time': number;
-    'cost': number;
-    'is_backup': number;
-    'has_more': boolean;
-    'log_pb': WebcastFeedResponseExtraLogPb;
-}
-export interface WebcastFeedResponseExtraLogPb {
-    'impr_id': string;
-}
-export interface WebcastFeedResponseHashtag {
-    'id': number;
-    'title': string;
-    'image': WebcastFeedResponseRoomDataFeedRoomLabel;
-}
-export interface WebcastFeedResponseImage {
-    'url_list': Array<string>;
-    'uri': string;
-}
-export interface WebcastFeedResponseItem {
-    'type': number;
-    'rid': string;
-    'data': WebcastFeedResponseRoomData;
-    'flare_info': { [key: string]: any; };
-    'room_event_tracking': string;
-}
-export interface WebcastFeedResponseRoomData {
-    'id': number;
-    'id_str': string;
-    'status': number;
-    'owner_user_id': number;
-    'title': string;
-    'user_count': number;
-    'client_version': number;
-    'cover': WebcastFeedResponseImage;
-    'stream_url': WebcastFeedResponseStreamUrl;
-    'stats': WebcastFeedResponseRoomDataStats;
-    'feed_room_label': WebcastFeedResponseRoomDataFeedRoomLabel;
-    'owner': WebcastFeedResponseUser;
-    'live_type_third_party'?: boolean;
-    'room_auth': { [key: string]: WebcastFeedResponseRoomDataRoomAuthValue; };
-    'like_count'?: number;
-    'anchor_tab_type': number;
-    'commerce_info': { [key: string]: any; };
-    'hashtag'?: WebcastFeedResponseHashtag;
-    'live_room_mode'?: number;
-    'stream_url_filtered_info': { [key: string]: any; };
-    'square_cover_img'?: WebcastFeedResponseRoomDataSquareCoverImg;
-    'rectangle_cover_img'?: WebcastFeedResponseRoomDataFeedRoomLabel;
-    'blurred_cover': WebcastFeedResponseRoomDataSquareCoverImg;
-    'multi_stream_url': { [key: string]: any; };
-    'game_tag_detail'?: WebcastFeedResponseRoomDataGameTagDetail;
-    'taxonomy_tag_info'?: WebcastFeedResponseRoomDataTaxonomyTagInfo;
-}
-export interface WebcastFeedResponseRoomDataFeedRoomLabel {
-    'url_list': Array<string>;
-    'uri': string;
-    'avg_color': string;
-}
-export interface WebcastFeedResponseRoomDataGameTagDetail {
-    'display_name': string;
-    'starling_key': string;
-    'game_tag_name': string;
-    'game_tag_id': number;
-}
-export interface WebcastFeedResponseRoomDataRoomAuthValue {
-}
-export interface WebcastFeedResponseRoomDataSquareCoverImg {
-    'url_list': Array<string>;
-    'uri': string;
-    'avg_color': string;
-    'width': number;
-    'height': number;
-}
-export interface WebcastFeedResponseRoomDataStats {
-    'comment_count': number;
-    'share_count'?: number;
-    'enter_count': number;
-    'user_count_composition'?: { [key: string]: any; };
-    'total_user': number;
-}
-export interface WebcastFeedResponseRoomDataTaxonomyTagInfo {
-    'level2_tag': string;
-    'level1_tag'?: Array<string>;
-}
-export interface WebcastFeedResponseStreamUrl {
-    'rtmp_pull_url': string;
-    'flv_pull_url': WebcastFeedResponseStreamUrlFlvPullUrl;
-    'flv_pull_url_params'?: { [key: string]: string; };
-    'live_core_sdk_data'?: WebcastFeedResponseStreamUrlLiveCoreSdkData;
-    'stream_size_width': number;
-    'stream_size_height': number;
-}
-export interface WebcastFeedResponseStreamUrlFlvPullUrl {
-    'SD1'?: string;
-    'SD2'?: string;
-    'HD1'?: string;
-}
-export interface WebcastFeedResponseStreamUrlLiveCoreSdkData {
-    'pull_data': WebcastFeedResponseStreamUrlLiveCoreSdkDataPullData;
-}
-export interface WebcastFeedResponseStreamUrlLiveCoreSdkDataPullData {
-    'options': WebcastFeedResponseStreamUrlLiveCoreSdkDataPullDataOptions;
-    'stream_data': string;
-}
-export interface WebcastFeedResponseStreamUrlLiveCoreSdkDataPullDataOptions {
-    'default_quality': WebcastFeedResponseStreamUrlLiveCoreSdkDataPullDataOptionsDefaultQuality;
-}
-export interface WebcastFeedResponseStreamUrlLiveCoreSdkDataPullDataOptionsDefaultQuality {
-    'sdk_key': string;
-    'name': string;
-}
-export interface WebcastFeedResponseUser {
-    'id': number;
-    'nickname': string;
-    'bio_description'?: string;
-    'avatar_thumb': WebcastFeedResponseImage;
-    'avatar_medium': WebcastFeedResponseImage;
-    'avatar_large': WebcastFeedResponseImage;
-    'status': number;
-    'modify_time': number;
-    'follow_info': WebcastFeedResponseUserFollowInfo;
-    'pay_grade': { [key: string]: any; };
-    'user_attr': { [key: string]: any; };
-    'own_room'?: WebcastFeedResponseUserOwnRoom;
-    'display_id': string;
-    'sec_uid': string;
-    'id_str': string;
-}
-export interface WebcastFeedResponseUserFollowInfo {
-    'follower_count': number;
-    'following_count': number;
-}
-export interface WebcastFeedResponseUserOwnRoom {
-    'room_ids_str': Array<string>;
-    'room_ids': Array<number>;
-}
-export interface WebcastFeedRouteOutput {
-    'data': WebcastFeedResponse;
-}
-export interface WebcastFeedRouteResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastFeedRouteOutput;
-    'region': PooledProxyRegion;
-}
-
-
-/**
- * Transport for a webcast fetch, and this API\'s own query contract. The scrape server\'s `webcastFetch` route is web-only and carries no platform, so mobile is served by the mobile signing API (see `fetchWebcastMobileUrl`) instead.
- */
-
-export const WebcastFetchPlatform = {
-    Mobile: 'mobile',
-    Web: 'web',
-} as const;
-
-export type WebcastFetchPlatform = typeof WebcastFetchPlatform[keyof typeof WebcastFetchPlatform];
-
-
-/**
- * The creator\'s gift gallery: the fields of the former gallery entrance plus the gallery\'s own.
- */
-export interface WebcastGiftGalleryData {
-    'normal_gifts': Array<NormalGiftItem>;
-    'current_user_progress'?: { [key: string]: GiftGalleryProgressItem; };
-    'current_timestamp': number;
-    'current_period_starts_at': number;
-    'current_period_ends_at': number;
-    'class_type': RankingLeagueLevel;
-    /**
-     * The anchor\'s league tier name, the same tier the leaderboard rows carry.
-     */
-    'anchor_ranking_league': RankingLeagueName;
-    'anchor_nick_name': string;
-    'anchor_avatar_url': string;
-    /**
-     * The league letter class of the gallery (\"A\" … \"D\").
-     */
-    'gallery_ranking_league': string;
-    'gallery_ranking_icon_url': string;
-    /**
-     * The gallery period as a UTC date, yyyymmdd (e.g. 20261019).
-     */
-    'period': number;
-    'is_new_gallery_creator': boolean;
-    'ops_gifts': Array<NormalGiftItem>;
-    'ops_info': GiftGalleryOpsInfo;
-    'special_gift_lists': Array<GiftGallerySpecialList>;
-    'gallery_duel_info': GiftGalleryDuelInfo;
-}
-
-
-export interface WebcastGiftGalleryResponse {
-    'code': number;
-    'message'?: string;
-    'data'?: WebcastGiftGalleryData;
-}
-export interface WebcastGiftResponse {
-    'code': number;
-    'message'?: string;
-    'gift'?: TikTokGiftsServerGift;
-}
-export interface WebcastGiftSearchResponse {
-    'code': number;
-    'message'?: string;
-    'gifts'?: Array<TikTokGiftsServerGift>;
-}
-export interface WebcastGiftcatalogResponse {
-    'code': number;
-    'message'?: string;
-    'gifts'?: Array<TikTokGiftsServerGift>;
-    'total'?: number;
-    'pageSize'?: number;
-    'pageNumber'?: number;
-    'totalPages'?: number;
-}
-export interface WebcastGiftsResponse {
-    'code': number;
-    'message'?: string;
-    'url': string;
-}
-export interface WebcastHashtagListResponse {
-    'data': WebcastHashtagListResponseData;
-    'extra': WebcastHashtagListResponseExtra;
-    'status_code': number;
-}
-export interface WebcastHashtagListResponseData {
-    'game_hashtag': WebcastHashtagListResponseHashtag;
-    'game_tag_list': Array<WebcastHashtagListResponseGameTag>;
-    'hashtag': Array<WebcastHashtagListResponseHashtag>;
-    'live_studio_hashtag': Array<WebcastHashtagListResponseHashtag>;
-    'live_voice_hashtag': Array<WebcastHashtagListResponseHashtag>;
-    'third_party_hashtag': Array<WebcastHashtagListResponseHashtag>;
-}
-export interface WebcastHashtagListResponseExtra {
-    'now': number;
-}
-export interface WebcastHashtagListResponseGameCategory {
-    'game_type': number;
-    'title': string;
-}
-export interface WebcastHashtagListResponseGameTag {
-    'bundle_id': string;
-    'full_name': string;
-    'game_category': Array<WebcastHashtagListResponseGameCategory>;
-    'gar': Array<any>;
-    'hashtag_id': Array<any>;
-    'hashtag_list': Array<WebcastHashtagListResponseHashtagSimple>;
-    'id': number;
-    'is_new_game': boolean;
-    'landscape': number;
-    'package_name': string;
-    'short_name': string;
-    'show_name': string;
-}
-export interface WebcastHashtagListResponseHashtag {
-    'id': number;
-    'image': WebcastHashtagListResponseImage;
-    'namespace': number;
-    'title': string;
-}
-export interface WebcastHashtagListResponseHashtagSimple {
-    'id': number;
-    'namespace': number;
-    'title': string;
-}
-export interface WebcastHashtagListResponseImage {
-    'avg_color': string;
-    'height': number;
-    'image_type': number;
-    'is_animated': boolean;
-    'open_web_url': string;
-    'uri': string;
-    'url_list': Array<string>;
-    'width': number;
-}
-export interface WebcastHashtagListRouteOutput {
-    'data': WebcastHashtagListResponse;
-}
-export interface WebcastIsLiveOutput {
-    'data'?: { [key: string]: WebcastIsLiveOutputDataValue; };
-}
-export interface WebcastIsLiveOutputDataValue {
-    'is_live': boolean;
-    'room_id': string | null;
-}
-
-export const WebcastLanguage = {
-    Aa: 'aa',
-    Ab: 'ab',
-    Af: 'af',
-    Ak: 'ak',
-    Am: 'am',
-    An: 'an',
-    Ar: 'ar',
-    As: 'as',
-    Av: 'av',
-    Ay: 'ay',
-    Az: 'az',
-    Ba: 'ba',
-    Be: 'be',
-    Bg: 'bg',
-    Bh: 'bh',
-    Bi: 'bi',
-    Bm: 'bm',
-    Bn: 'bn',
-    Bo: 'bo',
-    Br: 'br',
-    Bs: 'bs',
-    Ca: 'ca',
-    Ce: 'ce',
-    Ch: 'ch',
-    Co: 'co',
-    Cr: 'cr',
-    Cs: 'cs',
-    Cu: 'cu',
-    Cv: 'cv',
-    Cy: 'cy',
-    Da: 'da',
-    De: 'de',
-    Dv: 'dv',
-    Dz: 'dz',
-    Ee: 'ee',
-    El: 'el',
-    En: 'en',
-    Eo: 'eo',
-    Es: 'es',
-    Et: 'et',
-    Eu: 'eu',
-    Fa: 'fa',
-    Ff: 'ff',
-    Fi: 'fi',
-    Fj: 'fj',
-    Fo: 'fo',
-    Fr: 'fr',
-    Fy: 'fy',
-    Ga: 'ga',
-    Gd: 'gd',
-    Gl: 'gl',
-    Gn: 'gn',
-    Gu: 'gu',
-    Gv: 'gv',
-    Ha: 'ha',
-    He: 'he',
-    Hi: 'hi',
-    Ho: 'ho',
-    Hr: 'hr',
-    Ht: 'ht',
-    Hu: 'hu',
-    Hy: 'hy',
-    Hz: 'hz',
-    Ia: 'ia',
-    Id: 'id',
-    Ie: 'ie',
-    Ig: 'ig',
-    Ii: 'ii',
-    Ik: 'ik',
-    Io: 'io',
-    Is: 'is',
-    It: 'it',
-    Iu: 'iu',
-    Ja: 'ja',
-    Jv: 'jv',
-    Ka: 'ka',
-    Kg: 'kg',
-    Ki: 'ki',
-    Kj: 'kj',
-    Kk: 'kk',
-    Kl: 'kl',
-    Km: 'km',
-    Kn: 'kn',
-    Ko: 'ko',
-    Kr: 'kr',
-    Ks: 'ks',
-    Ku: 'ku',
-    Kv: 'kv',
-    Kw: 'kw',
-    Ky: 'ky',
-    La: 'la',
-    Lb: 'lb',
-    Lg: 'lg',
-    Li: 'li',
-    Ln: 'ln',
-    Lo: 'lo',
-    Lt: 'lt',
-    Lu: 'lu',
-    Lv: 'lv',
-    Mg: 'mg',
-    Mh: 'mh',
-    Mi: 'mi',
-    Mk: 'mk',
-    Ml: 'ml',
-    Mn: 'mn',
-    Mr: 'mr',
-    Ms: 'ms',
-    Mt: 'mt',
-    My: 'my',
-    Na: 'na',
-    Nb: 'nb',
-    Nd: 'nd',
-    Ne: 'ne',
-    Ng: 'ng',
-    Nl: 'nl',
-    Nn: 'nn',
-    No: 'no',
-    Nr: 'nr',
-    Nv: 'nv',
-    Ny: 'ny',
-    Oc: 'oc',
-    Oj: 'oj',
-    Om: 'om',
-    Or: 'or',
-    Os: 'os',
-    Pa: 'pa',
-    Pi: 'pi',
-    Pl: 'pl',
-    Ps: 'ps',
-    Pt: 'pt',
-    Qu: 'qu',
-    Rm: 'rm',
-    Rn: 'rn',
-    Ro: 'ro',
-    Ru: 'ru',
-    Rw: 'rw',
-    Sa: 'sa',
-    Sc: 'sc',
-    Sd: 'sd',
-    Se: 'se',
-    Sg: 'sg',
-    Si: 'si',
-    Sk: 'sk',
-    Sl: 'sl',
-    Sm: 'sm',
-    Sn: 'sn',
-    So: 'so',
-    Sq: 'sq',
-    Sr: 'sr',
-    Ss: 'ss',
-    St: 'st',
-    Su: 'su',
-    Sv: 'sv',
-    Sw: 'sw',
-    Ta: 'ta',
-    Te: 'te',
-    Tg: 'tg',
-    Th: 'th',
-    Ti: 'ti',
-    Tk: 'tk',
-    Tl: 'tl',
-    Tn: 'tn',
-    To: 'to',
-    Tr: 'tr',
-    Ts: 'ts',
-    Tt: 'tt',
-    Tw: 'tw',
-    Ty: 'ty',
-    Ug: 'ug',
-    Uk: 'uk',
-    Ur: 'ur',
-    Uz: 'uz',
-    Ve: 've',
-    Vi: 'vi',
-    Vo: 'vo',
-    Wa: 'wa',
-    Wo: 'wo',
-    Xh: 'xh',
-    Yi: 'yi',
-    Yo: 'yo',
-    Za: 'za',
-    Zh: 'zh',
-    Zu: 'zu',
-} as const;
-
-export type WebcastLanguage = typeof WebcastLanguage[keyof typeof WebcastLanguage];
-
-
-export interface WebcastLiveAnalyticsUserInteractionsResponse {
-    'data': WebcastLiveAnalyticsUserInteractionsResponseData;
-    'extra': WebcastLiveAnalyticsUserInteractionsResponseExtra;
-    'status_code': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseComment {
-    'content': string;
-    'emotes': Array<any>;
-    'event_time': number;
-    'msg_id': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseData {
-    'anchor': WebcastLiveAnalyticsUserInteractionsResponseUser;
-    'comment_count': number;
-    'comment_list': Array<WebcastLiveAnalyticsUserInteractionsResponseComment>;
-    'follow_time': number;
-    'like_count': number;
-    'share_count': number;
-    'summary': string;
-    'summary_type': number;
-    'user': WebcastLiveAnalyticsUserInteractionsResponseUser;
-    'watch_duration': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseEnigmaInfo {
-    'is_enigma_mask_on': boolean;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseExtra {
-    'now': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseImage {
-    'avg_color': string;
-    'height': number;
-    'image_type': number;
-    'is_animated': boolean;
-    'open_web_url': string;
-    'uri': string;
-    'url_list': Array<string>;
-    'width': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponsePayGrade {
-    'grade_banner': string;
-    'grade_describe': string;
-    'grade_icon_list': Array<any>;
-    'level': number;
-    'name': string;
-    'next_name': string;
-    'next_privileges': string;
-    'score': number;
-    'screen_chat_type': number;
-    'upgrade_need_consume': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseUser {
-    'allow_find_by_contacts': boolean;
-    'allow_others_download_video': boolean;
-    'allow_others_download_when_sharing_video': boolean;
-    'allow_share_show_profile': boolean;
-    'allow_show_in_gossip': boolean;
-    'allow_show_my_action': boolean;
-    'allow_strange_comment': boolean;
-    'allow_unfollower_comment': boolean;
-    'allow_use_linkmic': boolean;
-    'avatar_thumb': WebcastLiveAnalyticsUserInteractionsResponseImage;
-    'badge_image_list': Array<any>;
-    'badge_list': Array<any>;
-    'bg_img_url': string;
-    'bio_description': string;
-    'block_status': number;
-    'border_list': Array<any>;
-    'comment_restrict': number;
-    'commerce_webcast_config_ids': Array<any>;
-    'constellation': string;
-    'create_time': number;
-    'disable_ichat': number;
-    'display_id': string;
-    'enable_ichat_img': number;
-    'enigma_info': WebcastLiveAnalyticsUserInteractionsResponseEnigmaInfo;
-    'exp': number;
-    'fan_ticket_count': number;
-    'fold_stranger_chat': boolean;
-    'follow_status': number;
-    'ichat_restrict_type': number;
-    'id': number;
-    'id_str': string;
-    'is_anchor_marked': boolean;
-    'is_block': boolean;
-    'is_follower': boolean;
-    'is_following': boolean;
-    'is_subscribe': boolean;
-    'link_mic_stats': number;
-    'media_badge_image_list': Array<any>;
-    'mint_type_label': Array<any>;
-    'modify_time': number;
-    'need_profile_guide': boolean;
-    'new_real_time_icons': Array<any>;
-    'nickname': string;
-    'pay_grade': WebcastLiveAnalyticsUserInteractionsResponsePayGrade;
-    'pay_score': number;
-    'pay_scores': number;
-    'push_comment_status': boolean;
-    'push_digg': boolean;
-    'push_follow': boolean;
-    'push_friend_action': boolean;
-    'push_ichat': boolean;
-    'push_status': boolean;
-    'push_video_post': boolean;
-    'push_video_recommend': boolean;
-    'real_time_icons': Array<any>;
-    'scm_label': string;
-    'sec_uid': string;
-    'secret': number;
-    'share_qrcode_uri': string;
-    'special_id': string;
-    'status': number;
-    'ticket_count': number;
-    'top_fans': Array<any>;
-    'top_vip_no': number;
-    'upcoming_event_list': Array<any>;
-    'user_attr': WebcastLiveAnalyticsUserInteractionsResponseUserAttr;
-    'user_role': number;
-    'verified': boolean;
-    'verified_content': string;
-    'verified_reason': string;
-    'with_car_management_permission': boolean;
-    'with_commerce_permission': boolean;
-    'with_fusion_shop_entry': boolean;
-}
-export interface WebcastLiveAnalyticsUserInteractionsResponseUserAttr {
-    'admin_permissions': { [key: string]: any; };
-    'has_voting_function': boolean;
-    'is_admin': boolean;
-    'is_channel_admin': boolean;
-    'is_muted': boolean;
-    'is_super_admin': boolean;
-    'mute_duration': number;
-}
-export interface WebcastLiveAnalyticsUserInteractionsRouteOutput {
-    'data': WebcastLiveAnalyticsUserInteractionsResponse;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponse {
-    'data': WebcastLiveAnalyticsVideoDetailResponseData;
-    'extra': WebcastLiveAnalyticsVideoDetailResponseExtra;
-    'status_code': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseAnalytics {
-    'earnings': WebcastLiveAnalyticsVideoDetailResponseEarnings;
-    'interaction': WebcastLiveAnalyticsVideoDetailResponseInteraction;
-    'views': WebcastLiveAnalyticsVideoDetailResponseViews;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseAverageWatchTime {
-    'follower': number;
-    'non_follower': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseBehaviorSummary {
-    'cohost_summary': WebcastLiveAnalyticsVideoDetailResponseCohostSummary;
-    'multi_guest_summary': WebcastLiveAnalyticsVideoDetailResponseMultiGuestSummary;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseCohostSummary {
-    'cohost_rank': Array<any>;
-    'total_anchor': number;
-    'total_diamonds': number;
-    'total_views': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseCommentsInfo {
-    'comment_cnt': number;
-    'entry_location': string;
-    'show_entry': boolean;
-    'sub_title': string;
-    'top_users': Array<any>;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseData {
-    'analytics': WebcastLiveAnalyticsVideoDetailResponseAnalytics;
-    'average_watch_time': WebcastLiveAnalyticsVideoDetailResponseAverageWatchTime;
-    'behavior_summary': WebcastLiveAnalyticsVideoDetailResponseBehaviorSummary;
-    'comments_info': WebcastLiveAnalyticsVideoDetailResponseCommentsInfo;
-    'cover_image_url': string;
-    'detailed_metrics': WebcastLiveAnalyticsVideoDetailResponseDetailedMetrics;
-    'duration': number;
-    'end_time': number;
-    'is_first_live': boolean;
-    'new_analytics': WebcastLiveAnalyticsVideoDetailResponseNewAnalytics;
-    'pause_duration': number;
-    'start_time': number;
-    'title': string;
-    'traffic_info': WebcastLiveAnalyticsVideoDetailResponseTrafficInfo;
-    'viewer_info': WebcastLiveAnalyticsVideoDetailResponseViewerInfo;
-    'views_by_setion': WebcastLiveAnalyticsVideoDetailResponseViewsBySection;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseDetailedMetrics {
-    'commenter': WebcastLiveAnalyticsVideoDetailResponseFollowerMetric;
-    'gifters': WebcastLiveAnalyticsVideoDetailResponseFollowerMetric;
-    'viewers': WebcastLiveAnalyticsVideoDetailResponseFollowerMetric;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseDiamondsDetails {
-    'gift_fan_tickets_percentage': number;
-    'multi_guest_fan_tickets_percentage': number;
-    'star_comment_fan_tickets_percentage': number;
-    'star_comment_qualification': boolean;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseEarnings {
-    'diamonds': number;
-    'diamonds_details': WebcastLiveAnalyticsVideoDetailResponseDiamondsDetails;
-    'gifters': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseExtra {
-    'now': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseFollowerMetric {
-    'follower': number;
-    'non_follower': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseInteraction {
-    'comment': number;
-    'likes': number;
-    'new_followers': number;
-    'shares': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseMultiGuestSummary {
-    'multi_guest_rank': Array<any>;
-    'multi_guest_show_type': number;
-    'total_diamonds': number;
-    'total_duration': number;
-    'total_guest': number;
-    'total_points': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseNewAnalytics {
-    'earnings': WebcastLiveAnalyticsVideoDetailResponseNewEarnings;
-    'interaction': WebcastLiveAnalyticsVideoDetailResponseNewInteraction;
-    'views': WebcastLiveAnalyticsVideoDetailResponseNewViews;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseNewEarnings {
-    'diamonds': number;
-    'diamonds_details': WebcastLiveAnalyticsVideoDetailResponseDiamondsDetails;
-    'last_diamonds': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseNewInteraction {
-    'comment': number;
-    'gifters': number;
-    'last_comment': number;
-    'last_gifters': number;
-    'last_likes': number;
-    'last_new_followers': number;
-    'last_shares': number;
-    'likes': number;
-    'new_followers': number;
-    'shares': number;
-    'top_interaction': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseNewViews {
-    'anchor_live_acu': number;
-    'average_watch_time': number;
-    'last_anchor_live_acu': number;
-    'last_average_watch_time': number;
-    'last_three_min_total_views': number;
-    'last_top_viewer_count': number;
-    'last_total_views': number;
-    'last_unique_viewers': number;
-    'three_min_total_views': number;
-    'top_viewer_count': number;
-    'total_views': number;
-    'unique_viewers': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseRegionEntry {
-    'percent': number;
-    'region_name': string;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseTrafficConversion {
-    'gifters': number;
-    'impression_viewers': number;
-    'unique_viewers': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseTrafficInfo {
-    'total': WebcastLiveAnalyticsVideoDetailResponseTrafficTotal;
-    'traffic_conversion': WebcastLiveAnalyticsVideoDetailResponseTrafficConversion;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseTrafficTotal {
-    'following': number;
-    'live_recomm': number;
-    'others': number;
-    'share': number;
-    'video_recomm': number;
-    'video_recomm_info': WebcastLiveAnalyticsVideoDetailResponseVideoRecommInfo;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseVideoRecommInfo {
-    'total_views': number;
-    'video_info': Array<any>;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViewerInfo {
-    'gift_rank': Array<any>;
-    'viewer_portrait': WebcastLiveAnalyticsVideoDetailResponseViewerPortrait;
-    'watcher_rank': Array<WebcastLiveAnalyticsVideoDetailResponseWatcherRank>;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViewerPortrait {
-    'viewers_age': Array<WebcastLiveAnalyticsVideoDetailResponseViewersAge>;
-    'viewers_gender': WebcastLiveAnalyticsVideoDetailResponseViewersGender;
-    'viewers_region': WebcastLiveAnalyticsVideoDetailResponseViewersRegion;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViewersAge {
-    'age_section': string;
-    'percent': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViewersGender {
-    'female_percent': number;
-    'male_percent': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViewersRegion {
-    'others': number;
-    'top_viewers_region_list': Array<WebcastLiveAnalyticsVideoDetailResponseRegionEntry>;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViews {
-    'anchor_live_acu': number;
-    'average_watch_time': number;
-    'top_viewer_count': number;
-    'total_views': number;
-    'unique_viewers': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseViewsBySection {
-    'following': number;
-    'live_recomm': number;
-    'others': number;
-    'share': number;
-    'video_recomm': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailResponseWatcherRank {
-    'user': { [key: string]: any; };
-    'value': number;
-}
-export interface WebcastLiveAnalyticsVideoDetailRouteOutput {
-    'data': WebcastLiveAnalyticsVideoDetailResponse;
-}
-export interface WebcastLiveAnalyticsVideoListResponse {
-    'data': WebcastLiveAnalyticsVideoListResponseData;
-    'extra': WebcastLiveAnalyticsVideoListResponseExtra;
-    'status_code': number;
-}
-export interface WebcastLiveAnalyticsVideoListResponseData {
-    'total': number;
-    'video_list': Array<WebcastLiveAnalyticsVideoListResponseVideo>;
-}
-export interface WebcastLiveAnalyticsVideoListResponseExtra {
-    'now': number;
-}
-export interface WebcastLiveAnalyticsVideoListResponseVideo {
-    'cover': string;
-    'diamonds': number;
-    'duration': number;
-    'end_time': number;
-    'new_followers': number;
-    'room_id': string;
-    'start_time': number;
-    'title': string;
-    'views': number;
-}
-export interface WebcastLiveAnalyticsVideoListRouteOutput {
-    'data': WebcastLiveAnalyticsVideoListResponse;
-}
-export interface WebcastRegionRankingsOutput {
-    'attempts': number;
-    'ranks': Array<PartialWebcastRegionRankingsOutputRank>;
-    'rank_title': string | null;
-    'rank_type': string | null;
-    'resets_at': string | null;
-    'resets_in': number | null;
-}
-export interface WebcastRegionRankingsResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRegionRankingsOutput;
-    'region': PooledProxyRegion;
-}
-
-
-export interface WebcastRoomAddSensitiveWordResponse {
-    'data': WebcastRoomGetSensitiveWordResponseData;
-    'extra': WebcastRoomGetSensitiveWordResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomAddSensitiveWordRouteOutput {
-    'data': WebcastRoomAddSensitiveWordResponse;
-}
-export interface WebcastRoomAdminListResponse {
-    'data': Array<WebcastRoomAdminListResponseAdmin>;
-    'extra': WebcastRoomAdminListResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomAdminListResponseAdmin {
-    'admin_permissions': { [key: string]: number; };
-    'avatar_large': WebcastRoomAdminListResponseImage;
-    'avatar_thumb': WebcastRoomAdminListResponseImage;
-    'display_id': string;
-    'id': number;
-    'id_str': string;
-    'nickname': string;
-    'sec_uid': string;
-}
-export interface WebcastRoomAdminListResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomAdminListResponseImage {
-    'avg_color': string;
-    'height': number;
-    'image_type': number;
-    'is_animated': boolean;
-    'open_web_url': string;
-    'uri': string;
-    'url_list': Array<string>;
-    'width': number;
-}
-export interface WebcastRoomAdminListRouteOutput {
-    'data': WebcastRoomAdminListResponse;
-}
-export interface WebcastRoomAdminUpdateResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomAdminUpdateResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomAdminUpdateResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomAdminUpdateRouteOutput {
-    'data': WebcastRoomAdminUpdateResponse;
-}
-export interface WebcastRoomChatPayload {
-    /**
-     * The chat message content to send
-     */
-    'content': string;
-    /**
-     * @deprecated
-     */
-    'targetRoomId'?: string;
-    /**
-     * The username of the room to send the chat to (either this or targetRoomId is required). Pass room_id = 0 to parameter for this to work.
-     */
-    'targetUniqueId'?: string;
-}
-export interface WebcastRoomChatPayloadV1 {
-    /**
-     * The chat message content to send
-     */
-    'content': string;
-    /**
-     * @deprecated
-     */
-    'targetRoomId'?: string;
-    /**
-     * The username of the room to send the chat to (either this or targetRoomId is required). Pass room_id = 0 to parameter for this to work.
-     */
-    'targetUniqueId'?: string;
-    /**
-     * @deprecated
-     */
-    'sessionId'?: string;
-    /**
-     * @deprecated
-     */
-    'ttTargetIdc'?: string;
-    /**
-     * @deprecated
-     */
-    'roomId'?: string;
-}
-export interface WebcastRoomChatRouteResponse {
-    'code': number;
-    'message'?: string;
-    'data'?: WebcastRoomSendChatResponse;
-}
-export interface WebcastRoomCommentsToggleResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomCommentsToggleResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomCommentsToggleResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomCommentsToggleRouteOutput {
-    'data': WebcastRoomCommentsToggleResponse;
-}
-export interface WebcastRoomDelSensitiveWordResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomGetSensitiveWordResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomDelSensitiveWordRouteOutput {
-    'data': WebcastRoomDelSensitiveWordResponse;
-}
-export interface WebcastRoomGetSensitiveWordResponse {
-    'data': WebcastRoomGetSensitiveWordResponseData;
-    'extra': WebcastRoomGetSensitiveWordResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomGetSensitiveWordResponseData {
-    'words': Array<{ [key: string]: any; }>;
-}
-export interface WebcastRoomGetSensitiveWordResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomGetSensitiveWordRouteOutput {
-    'data': WebcastRoomGetSensitiveWordResponse;
-}
-export interface WebcastRoomIdRouteResponse {
-    'code': number;
-    'message'?: string;
-    'ok': boolean;
-    'routes_attempted': Array<string>;
-    'is_live'?: boolean;
-    'room_id'?: string;
-    'room_status'?: number;
-    'source'?: string;
-    /**
-     * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
-     */
-    'detail': RoomResolutionDetail | null;
-}
-export interface WebcastRoomInfoByRoomIdRouteResponse {
-    'code': number;
-    'message'?: string;
-    'ok': boolean;
-    'routes_attempted': Array<string>;
-    /**
-     * Which source produced `data`. `CACHE` means the room came from the cache.
-     */
-    'source': RoomInfoFetchApiRoute | null;
-    'data': StableTikTokLiveUser | null;
-}
-
-
-export interface WebcastRoomInfoFromHtmlRouteResponse {
-    'code': number;
-    'message'?: string;
-    'ok': boolean;
-    'routes_attempted': Array<string>;
-    /**
-     * Which source produced `data`. `CACHE` means the room came from the cache; `ALERTS` means the live check answered offline and no room was fetched.
-     */
-    'source': RoomInfoFetchApiRoute | null;
-    'data': StableTikTokLiveUser | null;
-    /**
-     * The WAF solver\'s own error text, when TikTok served a challenge page that could not be solved.
-     */
-    'detail'?: string;
-}
-
-
-export interface WebcastRoomInfoRouteResponse {
-    'code': number;
-    'message'?: string;
-    'ok': boolean;
-    'routes_attempted': Array<string>;
-    /**
-     * Which source produced `data`. `CACHE` means the room came from the cache; `ALERTS` means the live check answered offline and no room was fetched.
-     */
-    'source': RoomInfoFetchApiRoute | null;
-    'data': StableTikTokLiveUser | null;
-    /**
-     * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
-     */
-    'detail': RoomResolutionDetail | null;
-}
-
-
-export interface WebcastRoomKickUserResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomKickUserResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomKickUserResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomKickUserRouteOutput {
-    'data': WebcastRoomKickUserResponse;
-}
-export interface WebcastRoomKickedUsersResponse {
-    'data': Array<{ [key: string]: any; }>;
-    'extra': WebcastRoomKickedUsersResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomKickedUsersResponseExtra {
-    'has_more': boolean;
-    'next_cursor': number;
-    'now': number;
-    'total': number;
-}
-export interface WebcastRoomKickedUsersRouteOutput {
-    'data': WebcastRoomKickedUsersResponse;
-}
-export interface WebcastRoomMuteUserResponse {
-    'data': WebcastRoomMuteUserResponseData;
-    'extra': WebcastRoomMuteUserResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomMuteUserResponseData {
-    'actual_duration': number;
-    'max_count': number;
-    'room_id': number;
-    'total': number;
-    'user_id': number;
-}
-export interface WebcastRoomMuteUserResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomMuteUserRouteOutput {
-    'data': WebcastRoomMuteUserResponse;
-}
-export interface WebcastRoomMutedUsersResponse {
-    'data': Array<WebcastRoomMutedUsersResponseUser>;
-    'extra': WebcastRoomMutedUsersResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomMutedUsersResponseBadge {
-    'OpenWebURL'?: string;
-    'combine'?: WebcastRoomMutedUsersResponseBadgeCombine;
-    'display': boolean;
-    'display_status': number;
-    'display_type': number;
-    'exhibition_type': number;
-    'greyed_by_client': number;
-    'is_customized': boolean;
-    'position': number;
-    'priority_type': number;
-    'privilege_log_extra': WebcastRoomMutedUsersResponsePrivilegeLogExtra;
-    'scene_type': number;
-    'text'?: WebcastRoomMutedUsersResponseBadgeText;
-}
-export interface WebcastRoomMutedUsersResponseBadgeBackground {
-    'background_color_code': string;
-    'border_color_code': string;
-    'image': WebcastRoomMutedUsersResponseImage;
-    'left_side_image': WebcastRoomMutedUsersResponseImage;
-}
-export interface WebcastRoomMutedUsersResponseBadgeCombine {
-    'background': WebcastRoomMutedUsersResponseBadgeBackground;
-    'background_auto_mirrored': boolean;
-    'background_dark_mode': WebcastRoomMutedUsersResponseBadgeBackground;
-    'display_type': number;
-    'icon': WebcastRoomMutedUsersResponseImage;
-    'icon_auto_mirrored': boolean;
-    'multi_guest_show_style': number;
-    'personal_card_show_style': number;
-    'public_screen_show_style': number;
-    'ranklist_online_audience_show_style': number;
-    'str': string;
-    'text': WebcastRoomMutedUsersResponseBadgeText;
-}
-export interface WebcastRoomMutedUsersResponseBadgeText {
-    'default_pattern': string;
-    'display_type'?: number;
-    'key': string;
-    'pieces': Array<any>;
-}
-export interface WebcastRoomMutedUsersResponseEnigmaInfo {
-    'is_enigma_mask_on': boolean;
-}
-export interface WebcastRoomMutedUsersResponseExtra {
-    'datas': Array<any>;
-    'has_more': boolean;
-    'max_count': number;
-    'next_cursor': number;
-    'now': number;
-    'total': number;
-}
-export interface WebcastRoomMutedUsersResponseFollowInfo {
-    'follow_status': number;
-    'follower_count': number;
-    'following_count': number;
-    'push_status': number;
-}
-export interface WebcastRoomMutedUsersResponseImage {
-    'avg_color': string;
-    'height': number;
-    'image_type': number;
-    'is_animated': boolean;
-    'open_web_url': string;
-    'uri': string;
-    'url_list': Array<string>;
-    'width': number;
-}
-export interface WebcastRoomMutedUsersResponsePayGrade {
-    'deprecated20': number;
-    'deprecated22': number;
-    'deprecated23': number;
-    'deprecated24': number;
-    'deprecated25': number;
-    'deprecated26': number;
-    'grade_banner': string;
-    'grade_describe': string;
-    'grade_icon_list': Array<any>;
-    'level': number;
-    'name': string;
-    'next_name': string;
-    'next_privileges': string;
-    'score': number;
-    'screen_chat_type': number;
-    'upgrade_need_consume': number;
-}
-export interface WebcastRoomMutedUsersResponsePrivilegeLogExtra {
-    'data_version': string;
-    'end_time': number;
-    'level': string;
-    'privilege_id': string;
-    'privilege_order_id': string;
-    'privilege_version': string;
-    'start_time': number;
-}
-export interface WebcastRoomMutedUsersResponseUser {
-    'allow_find_by_contacts': boolean;
-    'allow_others_download_video': boolean;
-    'allow_others_download_when_sharing_video': boolean;
-    'allow_share_show_profile': boolean;
-    'allow_show_in_gossip': boolean;
-    'allow_show_my_action': boolean;
-    'allow_strange_comment': boolean;
-    'allow_unfollower_comment': boolean;
-    'allow_use_linkmic': boolean;
-    'avatar_large': WebcastRoomMutedUsersResponseImage;
-    'avatar_thumb': WebcastRoomMutedUsersResponseImage;
-    'badge_image_list': Array<WebcastRoomMutedUsersResponseImage>;
-    'badge_list': Array<WebcastRoomMutedUsersResponseBadge>;
-    'bg_img_url': string;
-    'bio_description': string;
-    'block_status': number;
-    'border_list': Array<any>;
-    'comment_restrict': number;
-    'commerce_webcast_config_ids': Array<any>;
-    'constellation': string;
-    'create_time': number;
-    'disable_ichat': number;
-    'display_id': string;
-    'enable_ichat_img': number;
-    'enigma_info': WebcastRoomMutedUsersResponseEnigmaInfo;
-    'exp': number;
-    'fan_ticket_count': number;
-    'fold_stranger_chat': boolean;
-    'follow_info': WebcastRoomMutedUsersResponseFollowInfo;
-    'follow_status': number;
-    'ichat_restrict_type': number;
-    'id': number;
-    'id_str': string;
-    'is_anchor_marked': boolean;
-    'is_block': boolean;
-    'is_follower': boolean;
-    'is_following': boolean;
-    'is_subscribe': boolean;
-    'link_mic_stats': number;
-    'media_badge_image_list': Array<any>;
-    'mint_type_label': Array<any>;
-    'modify_time': number;
-    'need_profile_guide': boolean;
-    'new_real_time_icons': Array<any>;
-    'nickname': string;
-    'pay_grade': WebcastRoomMutedUsersResponsePayGrade;
-    'pay_score': number;
-    'pay_scores': number;
-    'push_comment_status': boolean;
-    'push_digg': boolean;
-    'push_follow': boolean;
-    'push_friend_action': boolean;
-    'push_ichat': boolean;
-    'push_status': boolean;
-    'push_video_post': boolean;
-    'push_video_recommend': boolean;
-    'real_time_icons': Array<any>;
-    'scm_label': string;
-    'sec_uid': string;
-    'secret': number;
-    'share_qrcode_uri': string;
-    'special_id': string;
-    'status': number;
-    'ticket_count': number;
-    'top_fans': Array<any>;
-    'top_vip_no': number;
-    'upcoming_event_list': Array<any>;
-    'user_attr': WebcastRoomMutedUsersResponseUserAttr;
-    'user_role': number;
-    'verified': boolean;
-    'verified_content': string;
-    'verified_reason': string;
-    'with_car_management_permission': boolean;
-    'with_commerce_permission': boolean;
-    'with_fusion_shop_entry': boolean;
-}
-export interface WebcastRoomMutedUsersResponseUserAttr {
-    'admin_permissions': { [key: string]: number; };
-    'has_voting_function': boolean;
-    'is_admin': boolean;
-    'is_channel_admin': boolean;
-    'is_muted': boolean;
-    'is_super_admin': boolean;
-    'mute_duration': number;
-}
-export interface WebcastRoomMutedUsersRouteOutput {
-    'data': WebcastRoomMutedUsersResponse;
-}
-export interface WebcastRoomRankingsOutput {
-    /**
-     * The audience count TikTok reports for the room; `ranks` lists only the viewers it ranks.
-     */
-    'total': number;
-    'ranks': Array<WebcastRoomRankingsRank>;
-}
-export interface WebcastRoomRankingsRank {
-    'rank': number;
-    /**
-     * Coins the viewer has given this LIVE.
-     */
-    'score': number;
-    'user': WebcastRoomRankingsUser;
-}
-export interface WebcastRoomRankingsResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: WebcastRoomRankingsOutput;
-}
-export interface WebcastRoomRankingsUser {
-    'numeric_id': string;
-    'unique_id': string;
-    'nickname': string;
-    'sec_uid': string;
-    'avatar_thumb': Array<string>;
-    'follower_count': number;
-    'following_count': number;
-    /**
-     * Whether the viewer moderates this room.
-     */
-    'is_moderator': boolean;
-    /**
-     * Whether the viewer\'s account is private.
-     */
-    'is_private': boolean;
-}
-export interface WebcastRoomSendChatResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomSendChatResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomSendChatResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomUnkickUserResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomUnkickUserResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomUnkickUserResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomUnkickUserRouteOutput {
-    'data': WebcastRoomUnkickUserResponse;
-}
-export interface WebcastRoomUnmuteUserResponse {
-    'data': { [key: string]: any; };
-    'extra': WebcastRoomUnmuteUserResponseExtra;
-    'status_code': number;
-}
-export interface WebcastRoomUnmuteUserResponseExtra {
-    'now': number;
-}
-export interface WebcastRoomUnmuteUserRouteOutput {
-    'data': WebcastRoomUnmuteUserResponse;
-}
-
-export const WebcastUserEarningsOutputPeriod = {
-    Daily: 'daily',
-} as const;
-
-export type WebcastUserEarningsOutputPeriod = typeof WebcastUserEarningsOutputPeriod[keyof typeof WebcastUserEarningsOutputPeriod];
-
-
-export interface WebcastUserEarningsResponse {
-    'code': number;
-    'message'?: string;
-    'response'?: StableWebcastUserEarningsOutput;
-}
-export interface WebcastUserIdResponse {
-    'code': number;
-    'message'?: string;
-    'numeric_user_id'?: string;
 }
 export interface WhirlCaptchaResponse {
     'code': number;
@@ -4477,6 +1899,9 @@ export const AccountsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication api_key_query required
             await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
 
+            // authentication jwt_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
+
             // authentication api_key_header required
             await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
 
@@ -4517,7 +1942,7 @@ export const AccountsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async retrieveAccountSelf(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveAccountResponse>> {
+        async retrieveAccountSelf(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveAccountSelfResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveAccountSelf(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AccountsApi.retrieveAccountSelf']?.[localVarOperationServerIndex]?.url;
@@ -4546,7 +1971,7 @@ export const AccountsApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        retrieveAccountSelf(options?: RawAxiosRequestConfig): AxiosPromise<RetrieveAccountResponse> {
+        retrieveAccountSelf(options?: RawAxiosRequestConfig): AxiosPromise<RetrieveAccountSelfResponse> {
             return localVarFp.retrieveAccountSelf(options).then((request) => request(axios, basePath));
         },
     };
@@ -4872,7 +2297,7 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Create a new API key
+         * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
          * @param {number} accountId The ID of the account to create the key for
          * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
          * @param {*} [options] Override http request option.
@@ -5139,7 +2564,7 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Create a new API key
+         * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
          * @param {number} accountId The ID of the account to create the key for
          * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
          * @param {*} [options] Override http request option.
@@ -5226,7 +2651,7 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
             return localVarFp.createJWT(accountId, jWTConfiguration, options).then((request) => request(axios, basePath));
         },
         /**
-         * Create a new API key
+         * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
          * @param {number} accountId The ID of the account to create the key for
          * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
          * @param {*} [options] Override http request option.
@@ -5297,7 +2722,7 @@ export class AuthenticationApi extends BaseAPI {
     }
 
     /**
-     * Create a new API key
+     * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
      * @param {number} accountId The ID of the account to create the key for
      * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
      * @param {*} [options] Override http request option.
@@ -5370,6 +2795,464 @@ export const UpdateKeyUpdateByEnum = {
     Id: 'id',
 } as const;
 export type UpdateKeyUpdateByEnum = typeof UpdateKeyUpdateByEnum[keyof typeof UpdateKeyUpdateByEnum];
+
+
+/**
+ * TikTokApi - axios parameter creator
+ */
+export const TikTokApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read. A URL that is not a TikTok short link is returned as it was sent, with detail.resolved set to false.
+         * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveTikTokShortLink: async (url: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'url' is not null or undefined
+            assertParamExists('resolveTikTokShortLink', 'url', url)
+            const localVarPath = `/tiktok/links/resolve`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            if (url !== undefined) {
+                localVarQueryParameter['url'] = url;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resolve the share metadata behind a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link: who generated the link (their numeric user ID and sec_uid), the video it was made for, when it was shared, and the sharer\'s device, language, region and share source. The metadata belongs to the account that made the link, not to the video\'s author. Free: no API key is required.
+         * @param {string} url The TikTok short link to resolve, e.g. https://vt.tiktok.com/ZSabc123/ or https://www.tiktok.com/t/ZTabc123/.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveTikTokShortLinkMetadata: async (url: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'url' is not null or undefined
+            assertParamExists('resolveTikTokShortLinkMetadata', 'url', url)
+            const localVarPath = `/tiktok/links/resolve/metadata`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            if (url !== undefined) {
+                localVarQueryParameter['url'] = url;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
+         * @param {string} soundId The numeric TikTok sound ID.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokSound: async (soundId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'soundId' is not null or undefined
+            assertParamExists('retrieveTikTokSound', 'soundId', soundId)
+            const localVarPath = `/tiktok/sounds/{sound_id}`
+                .replace('{sound_id}', encodeURIComponent(String(soundId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xImageSource != null) {
+                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
+                    ? xImageSource
+                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
+         * @param {string} soundId The numeric TikTok sound ID.
+         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokSoundVideos: async (soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'soundId' is not null or undefined
+            assertParamExists('retrieveTikTokSoundVideos', 'soundId', soundId)
+            const localVarPath = `/tiktok/sounds/{sound_id}/videos`
+                .replace('{sound_id}', encodeURIComponent(String(soundId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xImageSource != null) {
+                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
+                    ? xImageSource
+                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
+            }
+            if (xCaptionSource != null) {
+                localVarHeaderParameter['x-caption-source'] = String(xCaptionSource);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
+         * @param {string} hashtag The hashtag, with or without its #.
+         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokTagVideos: async (hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'hashtag' is not null or undefined
+            assertParamExists('retrieveTikTokTagVideos', 'hashtag', hashtag)
+            const localVarPath = `/tiktok/tags/{hashtag}/videos`
+                .replace('{hashtag}', encodeURIComponent(String(hashtag)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xImageSource != null) {
+                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
+                    ? xImageSource
+                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
+            }
+            if (xCaptionSource != null) {
+                localVarHeaderParameter['x-caption-source'] = String(xCaptionSource);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * TikTokApi - functional programming interface
+ */
+export const TikTokApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = TikTokApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read. A URL that is not a TikTok short link is returned as it was sent, with detail.resolved set to false.
+         * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resolveTikTokShortLink(url: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResolveTikTokShortLinkResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resolveTikTokShortLink(url, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokApi.resolveTikTokShortLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resolve the share metadata behind a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link: who generated the link (their numeric user ID and sec_uid), the video it was made for, when it was shared, and the sharer\'s device, language, region and share source. The metadata belongs to the account that made the link, not to the video\'s author. Free: no API key is required.
+         * @param {string} url The TikTok short link to resolve, e.g. https://vt.tiktok.com/ZSabc123/ or https://www.tiktok.com/t/ZTabc123/.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resolveTikTokShortLinkMetadata(url: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResolveTikTokShortLinkMetadataResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resolveTikTokShortLinkMetadata(url, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokApi.resolveTikTokShortLinkMetadata']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
+         * @param {string} soundId The numeric TikTok sound ID.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveTikTokSound(soundId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokSoundResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokSound(soundId, xImageSource, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokApi.retrieveTikTokSound']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
+         * @param {string} soundId The numeric TikTok sound ID.
+         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveTikTokSoundVideos(soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokSoundVideosResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokSoundVideos(soundId, page, xImageSource, xCaptionSource, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokApi.retrieveTikTokSoundVideos']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
+         * @param {string} hashtag The hashtag, with or without its #.
+         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveTikTokTagVideos(hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokTagVideosResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokTagVideos(hashtag, page, xImageSource, xCaptionSource, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokApi.retrieveTikTokTagVideos']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * TikTokApi - factory interface
+ */
+export const TikTokApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = TikTokApiFp(configuration)
+    return {
+        /**
+         * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read. A URL that is not a TikTok short link is returned as it was sent, with detail.resolved set to false.
+         * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveTikTokShortLink(url: string, options?: RawAxiosRequestConfig): AxiosPromise<ResolveTikTokShortLinkResponse> {
+            return localVarFp.resolveTikTokShortLink(url, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resolve the share metadata behind a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link: who generated the link (their numeric user ID and sec_uid), the video it was made for, when it was shared, and the sharer\'s device, language, region and share source. The metadata belongs to the account that made the link, not to the video\'s author. Free: no API key is required.
+         * @param {string} url The TikTok short link to resolve, e.g. https://vt.tiktok.com/ZSabc123/ or https://www.tiktok.com/t/ZTabc123/.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resolveTikTokShortLinkMetadata(url: string, options?: RawAxiosRequestConfig): AxiosPromise<ResolveTikTokShortLinkMetadataResponse> {
+            return localVarFp.resolveTikTokShortLinkMetadata(url, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
+         * @param {string} soundId The numeric TikTok sound ID.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokSound(soundId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokSoundResponse> {
+            return localVarFp.retrieveTikTokSound(soundId, xImageSource, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
+         * @param {string} soundId The numeric TikTok sound ID.
+         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokSoundVideos(soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokSoundVideosResponse> {
+            return localVarFp.retrieveTikTokSoundVideos(soundId, page, xImageSource, xCaptionSource, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
+         * @param {string} hashtag The hashtag, with or without its #.
+         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokTagVideos(hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokTagVideosResponse> {
+            return localVarFp.retrieveTikTokTagVideos(hashtag, page, xImageSource, xCaptionSource, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * TikTokApi - object-oriented interface
+ */
+export class TikTokApi extends BaseAPI {
+    /**
+     * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read. A URL that is not a TikTok short link is returned as it was sent, with detail.resolved set to false.
+     * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resolveTikTokShortLink(url: string, options?: RawAxiosRequestConfig) {
+        return TikTokApiFp(this.configuration).resolveTikTokShortLink(url, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resolve the share metadata behind a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link: who generated the link (their numeric user ID and sec_uid), the video it was made for, when it was shared, and the sharer\'s device, language, region and share source. The metadata belongs to the account that made the link, not to the video\'s author. Free: no API key is required.
+     * @param {string} url The TikTok short link to resolve, e.g. https://vt.tiktok.com/ZSabc123/ or https://www.tiktok.com/t/ZTabc123/.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resolveTikTokShortLinkMetadata(url: string, options?: RawAxiosRequestConfig) {
+        return TikTokApiFp(this.configuration).resolveTikTokShortLinkMetadata(url, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
+     * @param {string} soundId The numeric TikTok sound ID.
+     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveTikTokSound(soundId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
+        return TikTokApiFp(this.configuration).retrieveTikTokSound(soundId, xImageSource, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
+     * @param {string} soundId The numeric TikTok sound ID.
+     * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+     * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveTikTokSoundVideos(soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig) {
+        return TikTokApiFp(this.configuration).retrieveTikTokSoundVideos(soundId, page, xImageSource, xCaptionSource, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
+     * @param {string} hashtag The hashtag, with or without its #.
+     * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
+     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
+     * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveTikTokTagVideos(hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig) {
+        return TikTokApiFp(this.configuration).retrieveTikTokTagVideos(hashtag, page, xImageSource, xCaptionSource, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+export const RetrieveTikTokSoundVideosXCaptionSourceEnum = {
+    Origin: 'ORIGIN',
+    Cdn: 'CDN',
+    CdnCname: 'CDN_CNAME',
+} as const;
+export type RetrieveTikTokSoundVideosXCaptionSourceEnum = typeof RetrieveTikTokSoundVideosXCaptionSourceEnum[keyof typeof RetrieveTikTokSoundVideosXCaptionSourceEnum];
+export const RetrieveTikTokTagVideosXCaptionSourceEnum = {
+    Origin: 'ORIGIN',
+    Cdn: 'CDN',
+    CdnCname: 'CDN_CNAME',
+} as const;
+export type RetrieveTikTokTagVideosXCaptionSourceEnum = typeof RetrieveTikTokTagVideosXCaptionSourceEnum[keyof typeof RetrieveTikTokTagVideosXCaptionSourceEnum];
 
 
 /**
@@ -5740,5831 +3623,12 @@ export class TikTokCaptchasApi extends BaseAPI {
 
 
 /**
- * TikTokLIVEApi - axios parameter creator
- */
-export const TikTokLIVEApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * A bulk-check endpoint to determine if a group of TikTok users (up to 50 at once) are live. It uses a highly optimized job-based system for checking large numbers of users quickly.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  A user whose status could not be determined is left out of the response; retry for that user.
-         * @param {RetrieveBulkLiveCheckRequest} retrieveBulkLiveCheckRequest The body of the request containing user numeric IDs (e.g. 7602356191083907865).
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveBulkLiveCheck: async (retrieveBulkLiveCheckRequest: RetrieveBulkLiveCheckRequest, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'retrieveBulkLiveCheckRequest' is not null or undefined
-            assertParamExists('retrieveBulkLiveCheck', 'retrieveBulkLiveCheckRequest', retrieveBulkLiveCheckRequest)
-            const localVarPath = `/webcast/bulk_live_check`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(retrieveBulkLiveCheckRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of available hashtags for TikTok LIVE streams.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveHashtagList: async (xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/hashtags`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
-         * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastFeed: async (region: PooledProxyRegion, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('retrieveWebcastFeed', 'region', region)
-            const localVarPath = `/webcast/feed`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (region !== undefined) {
-                localVarQueryParameter['region'] = region;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve TikTok LIVE rankings for a specific region. This is NOT a catalogue endpoint, and is available with any paid plan.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-         * @param {RetrieveWebcastRankingsRankTypeEnum} rankType The type of ranking to fetch. See documentation for more details.
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-         * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastRankings: async (region: PooledProxyRegion, rankType: RetrieveWebcastRankingsRankTypeEnum, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('retrieveWebcastRankings', 'region', region)
-            // verify required parameter 'rankType' is not null or undefined
-            assertParamExists('retrieveWebcastRankings', 'rankType', rankType)
-            const localVarPath = `/webcast/rankings`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (region !== undefined) {
-                localVarQueryParameter['region'] = region;
-            }
-
-            if (rankType !== undefined) {
-                localVarQueryParameter['rank_type'] = rankType;
-            }
-
-            if (sessionId !== undefined) {
-                localVarQueryParameter['session_id'] = sessionId;
-            }
-
-            if (ttTargetIdc !== undefined) {
-                localVarQueryParameter['tt_target_idc'] = ttTargetIdc;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEApi - functional programming interface
- */
-export const TikTokLIVEApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * A bulk-check endpoint to determine if a group of TikTok users (up to 50 at once) are live. It uses a highly optimized job-based system for checking large numbers of users quickly.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  A user whose status could not be determined is left out of the response; retry for that user.
-         * @param {RetrieveBulkLiveCheckRequest} retrieveBulkLiveCheckRequest The body of the request containing user numeric IDs (e.g. 7602356191083907865).
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveBulkLiveCheck(retrieveBulkLiveCheckRequest: RetrieveBulkLiveCheckRequest, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveBulkLiveCheckResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveBulkLiveCheck(retrieveBulkLiveCheckRequest, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEApi.retrieveBulkLiveCheck']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of available hashtags for TikTok LIVE streams.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveHashtagList(xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HashtagListAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveHashtagList(xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEApi.retrieveHashtagList']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
-         * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastFeed(region: PooledProxyRegion, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastFeedRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastFeed(region, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEApi.retrieveWebcastFeed']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve TikTok LIVE rankings for a specific region. This is NOT a catalogue endpoint, and is available with any paid plan.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-         * @param {RetrieveWebcastRankingsRankTypeEnum} rankType The type of ranking to fetch. See documentation for more details.
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-         * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastRankings(region: PooledProxyRegion, rankType: RetrieveWebcastRankingsRankTypeEnum, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRegionRankingsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastRankings(region, rankType, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEApi.retrieveWebcastRankings']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEApi - factory interface
- */
-export const TikTokLIVEApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEApiFp(configuration)
-    return {
-        /**
-         * A bulk-check endpoint to determine if a group of TikTok users (up to 50 at once) are live. It uses a highly optimized job-based system for checking large numbers of users quickly.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  A user whose status could not be determined is left out of the response; retry for that user.
-         * @param {RetrieveBulkLiveCheckRequest} retrieveBulkLiveCheckRequest The body of the request containing user numeric IDs (e.g. 7602356191083907865).
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveBulkLiveCheck(retrieveBulkLiveCheckRequest: RetrieveBulkLiveCheckRequest, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveBulkLiveCheckResponse> {
-            return localVarFp.retrieveBulkLiveCheck(retrieveBulkLiveCheckRequest, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of available hashtags for TikTok LIVE streams.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveHashtagList(xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<HashtagListAPIResponse> {
-            return localVarFp.retrieveHashtagList(xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
-         * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastFeed(region: PooledProxyRegion, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastFeedRouteResponse> {
-            return localVarFp.retrieveWebcastFeed(region, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve TikTok LIVE rankings for a specific region. This is NOT a catalogue endpoint, and is available with any paid plan.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-         * @param {RetrieveWebcastRankingsRankTypeEnum} rankType The type of ranking to fetch. See documentation for more details.
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-         * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastRankings(region: PooledProxyRegion, rankType: RetrieveWebcastRankingsRankTypeEnum, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRegionRankingsResponse> {
-            return localVarFp.retrieveWebcastRankings(region, rankType, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEApi - object-oriented interface
- */
-export class TikTokLIVEApi extends BaseAPI {
-    /**
-     * A bulk-check endpoint to determine if a group of TikTok users (up to 50 at once) are live. It uses a highly optimized job-based system for checking large numbers of users quickly.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  A user whose status could not be determined is left out of the response; retry for that user.
-     * @param {RetrieveBulkLiveCheckRequest} retrieveBulkLiveCheckRequest The body of the request containing user numeric IDs (e.g. 7602356191083907865).
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveBulkLiveCheck(retrieveBulkLiveCheckRequest: RetrieveBulkLiveCheckRequest, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEApiFp(this.configuration).retrieveBulkLiveCheck(retrieveBulkLiveCheckRequest, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of available hashtags for TikTok LIVE streams.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveHashtagList(xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEApiFp(this.configuration).retrieveHashtagList(xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
-     * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastFeed(region: PooledProxyRegion, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEApiFp(this.configuration).retrieveWebcastFeed(region, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve TikTok LIVE rankings for a specific region. This is NOT a catalogue endpoint, and is available with any paid plan.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
-     * @param {RetrieveWebcastRankingsRankTypeEnum} rankType The type of ranking to fetch. See documentation for more details.
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-     * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastRankings(region: PooledProxyRegion, rankType: RetrieveWebcastRankingsRankTypeEnum, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEApiFp(this.configuration).retrieveWebcastRankings(region, rankType, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-export const RetrieveWebcastRankingsRankTypeEnum = {
-    DailyRank: 'DAILY_RANK',
-    FansTeamRank: 'FANS_TEAM_RANK',
-} as const;
-export type RetrieveWebcastRankingsRankTypeEnum = typeof RetrieveWebcastRankingsRankTypeEnum[keyof typeof RetrieveWebcastRankingsRankTypeEnum];
-
-
-/**
- * TikTokLIVEAgenciesApi - axios parameter creator
- */
-export const TikTokLIVEAgenciesApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Retrieve a single TikTok LIVE agency by its numeric catalog id.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {number} agencyId The numeric catalog id of the agency.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAgency: async (agencyId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'agencyId' is not null or undefined
-            assertParamExists('retrieveAgency', 'agencyId', agencyId)
-            const localVarPath = `/webcast/agencies/catalog/{agency_id}`
-                .replace('{agency_id}', encodeURIComponent(String(agencyId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the application (recruitment) URL for a TikTok LIVE agency. This is the URL an agency\'s QR code points prospective creators at.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {number} agencyId The numeric catalog id of the agency.
-         * @param {boolean} [redirect] Whether to redirect directly or return a JSON response.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAgencyApplyUrl: async (agencyId: number, redirect?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'agencyId' is not null or undefined
-            assertParamExists('retrieveAgencyApplyUrl', 'agencyId', agencyId)
-            const localVarPath = `/webcast/agencies/catalog/{agency_id}/apply_url`
-                .replace('{agency_id}', encodeURIComponent(String(agencyId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (redirect !== undefined) {
-                localVarQueryParameter['redirect'] = redirect;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} numericId The numeric TikTok user id of the agency\&#39;s creator.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAgencyByAnchorId: async (numericId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('retrieveAgencyByAnchorId', 'numericId', numericId)
-            const localVarPath = `/webcast/agencies/catalog/anchors/{numeric_id}`
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Search the TikTok LIVE agency catalog by agency name.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} query The agency name substring to search for (minimum 3 characters).
-         * @param {number} [page] 1-based page number. Defaults to 1. Pages hold 25 results.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        searchAgencyCatalog: async (query: string, page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'query' is not null or undefined
-            assertParamExists('searchAgencyCatalog', 'query', query)
-            const localVarPath = `/webcast/agencies/catalog/search`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
-            }
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEAgenciesApi - functional programming interface
- */
-export const TikTokLIVEAgenciesApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEAgenciesApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Retrieve a single TikTok LIVE agency by its numeric catalog id.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {number} agencyId The numeric catalog id of the agency.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveAgency(agencyId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgencyCatalogEntryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveAgency(agencyId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAgenciesApi.retrieveAgency']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the application (recruitment) URL for a TikTok LIVE agency. This is the URL an agency\'s QR code points prospective creators at.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {number} agencyId The numeric catalog id of the agency.
-         * @param {boolean} [redirect] Whether to redirect directly or return a JSON response.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveAgencyApplyUrl(agencyId: number, redirect?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgencyApplyUrlResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveAgencyApplyUrl(agencyId, redirect, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAgenciesApi.retrieveAgencyApplyUrl']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} numericId The numeric TikTok user id of the agency\&#39;s creator.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveAgencyByAnchorId(numericId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgencyCatalogEntryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveAgencyByAnchorId(numericId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAgenciesApi.retrieveAgencyByAnchorId']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Search the TikTok LIVE agency catalog by agency name.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} query The agency name substring to search for (minimum 3 characters).
-         * @param {number} [page] 1-based page number. Defaults to 1. Pages hold 25 results.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async searchAgencyCatalog(query: string, page?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgencyCatalogSearchResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.searchAgencyCatalog(query, page, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAgenciesApi.searchAgencyCatalog']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEAgenciesApi - factory interface
- */
-export const TikTokLIVEAgenciesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEAgenciesApiFp(configuration)
-    return {
-        /**
-         * Retrieve a single TikTok LIVE agency by its numeric catalog id.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {number} agencyId The numeric catalog id of the agency.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAgency(agencyId: number, options?: RawAxiosRequestConfig): AxiosPromise<AgencyCatalogEntryResponse> {
-            return localVarFp.retrieveAgency(agencyId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the application (recruitment) URL for a TikTok LIVE agency. This is the URL an agency\'s QR code points prospective creators at.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {number} agencyId The numeric catalog id of the agency.
-         * @param {boolean} [redirect] Whether to redirect directly or return a JSON response.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAgencyApplyUrl(agencyId: number, redirect?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<AgencyApplyUrlResponse> {
-            return localVarFp.retrieveAgencyApplyUrl(agencyId, redirect, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} numericId The numeric TikTok user id of the agency\&#39;s creator.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAgencyByAnchorId(numericId: string, options?: RawAxiosRequestConfig): AxiosPromise<AgencyCatalogEntryResponse> {
-            return localVarFp.retrieveAgencyByAnchorId(numericId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Search the TikTok LIVE agency catalog by agency name.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} query The agency name substring to search for (minimum 3 characters).
-         * @param {number} [page] 1-based page number. Defaults to 1. Pages hold 25 results.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        searchAgencyCatalog(query: string, page?: number, options?: RawAxiosRequestConfig): AxiosPromise<AgencyCatalogSearchResponse> {
-            return localVarFp.searchAgencyCatalog(query, page, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEAgenciesApi - object-oriented interface
- */
-export class TikTokLIVEAgenciesApi extends BaseAPI {
-    /**
-     * Retrieve a single TikTok LIVE agency by its numeric catalog id.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {number} agencyId The numeric catalog id of the agency.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveAgency(agencyId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAgenciesApiFp(this.configuration).retrieveAgency(agencyId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the application (recruitment) URL for a TikTok LIVE agency. This is the URL an agency\'s QR code points prospective creators at.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {number} agencyId The numeric catalog id of the agency.
-     * @param {boolean} [redirect] Whether to redirect directly or return a JSON response.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveAgencyApplyUrl(agencyId: number, redirect?: boolean, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAgenciesApiFp(this.configuration).retrieveAgencyApplyUrl(agencyId, redirect, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {string} numericId The numeric TikTok user id of the agency\&#39;s creator.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveAgencyByAnchorId(numericId: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAgenciesApiFp(this.configuration).retrieveAgencyByAnchorId(numericId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Search the TikTok LIVE agency catalog by agency name.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {string} query The agency name substring to search for (minimum 3 characters).
-     * @param {number} [page] 1-based page number. Defaults to 1. Pages hold 25 results.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public searchAgencyCatalog(query: string, page?: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAgenciesApiFp(this.configuration).searchAgencyCatalog(query, page, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVEAlertTargetsApi - axios parameter creator
- */
-export const TikTokLIVEAlertTargetsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Create a target for an alert. This is the HTTP endpoint that will be called when an alert is triggered.
-         * @param {number} accountId The ID of the account to create the alert target for
-         * @param {number} alertId The ID of the alert to create the target for
-         * @param {CreateAlertTargetPayload} createAlertTargetPayload Configuration for the alert target
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createAlertTarget: async (accountId: number, alertId: number, createAlertTargetPayload: CreateAlertTargetPayload, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('createAlertTarget', 'accountId', accountId)
-            // verify required parameter 'alertId' is not null or undefined
-            assertParamExists('createAlertTarget', 'alertId', alertId)
-            // verify required parameter 'createAlertTargetPayload' is not null or undefined
-            assertParamExists('createAlertTarget', 'createAlertTargetPayload', createAlertTargetPayload)
-            const localVarPath = `/accounts/{account_id}/alerts/{alert_id}/targets/create`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{alert_id}', encodeURIComponent(String(alertId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(createAlertTargetPayload, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Delete an alert target from the Euler Stream API
-         * @param {number} accountId The ID of the account to delete the alert target from
-         * @param {number} alertId The ID of the alert to delete the target from
-         * @param {number} targetId The ID of the target to delete
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteAlertTarget: async (accountId: number, alertId: number, targetId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('deleteAlertTarget', 'accountId', accountId)
-            // verify required parameter 'alertId' is not null or undefined
-            assertParamExists('deleteAlertTarget', 'alertId', alertId)
-            // verify required parameter 'targetId' is not null or undefined
-            assertParamExists('deleteAlertTarget', 'targetId', targetId)
-            const localVarPath = `/accounts/{account_id}/alerts/{alert_id}/targets/{target_id}/delete`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{alert_id}', encodeURIComponent(String(alertId)))
-                .replace('{target_id}', encodeURIComponent(String(targetId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * List all alert targets for a specific alert
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The alert to list targets for
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listAlertTargets: async (accountId: number, alertId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('listAlertTargets', 'accountId', accountId)
-            // verify required parameter 'alertId' is not null or undefined
-            assertParamExists('listAlertTargets', 'alertId', alertId)
-            const localVarPath = `/accounts/{account_id}/alerts/{alert_id}/targets/list`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{alert_id}', encodeURIComponent(String(alertId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Test an alert target
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The alert that the target belongs to
-         * @param {number} targetId The target to test
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        testAlertTarget: async (accountId: number, alertId: number, targetId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('testAlertTarget', 'accountId', accountId)
-            // verify required parameter 'alertId' is not null or undefined
-            assertParamExists('testAlertTarget', 'alertId', alertId)
-            // verify required parameter 'targetId' is not null or undefined
-            assertParamExists('testAlertTarget', 'targetId', targetId)
-            const localVarPath = `/accounts/{account_id}/alerts/{alert_id}/targets/{target_id}/test`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{alert_id}', encodeURIComponent(String(alertId)))
-                .replace('{target_id}', encodeURIComponent(String(targetId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEAlertTargetsApi - functional programming interface
- */
-export const TikTokLIVEAlertTargetsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEAlertTargetsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Create a target for an alert. This is the HTTP endpoint that will be called when an alert is triggered.
-         * @param {number} accountId The ID of the account to create the alert target for
-         * @param {number} alertId The ID of the alert to create the target for
-         * @param {CreateAlertTargetPayload} createAlertTargetPayload Configuration for the alert target
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async createAlertTarget(accountId: number, alertId: number, createAlertTargetPayload: CreateAlertTargetPayload, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateAlertTargetResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createAlertTarget(accountId, alertId, createAlertTargetPayload, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertTargetsApi.createAlertTarget']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Delete an alert target from the Euler Stream API
-         * @param {number} accountId The ID of the account to delete the alert target from
-         * @param {number} alertId The ID of the alert to delete the target from
-         * @param {number} targetId The ID of the target to delete
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deleteAlertTarget(accountId: number, alertId: number, targetId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteAlertTargetResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAlertTarget(accountId, alertId, targetId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertTargetsApi.deleteAlertTarget']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * List all alert targets for a specific alert
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The alert to list targets for
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async listAlertTargets(accountId: number, alertId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListAlertTargetsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listAlertTargets(accountId, alertId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertTargetsApi.listAlertTargets']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Test an alert target
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The alert that the target belongs to
-         * @param {number} targetId The target to test
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async testAlertTarget(accountId: number, alertId: number, targetId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TestAlertTargetResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.testAlertTarget(accountId, alertId, targetId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertTargetsApi.testAlertTarget']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEAlertTargetsApi - factory interface
- */
-export const TikTokLIVEAlertTargetsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEAlertTargetsApiFp(configuration)
-    return {
-        /**
-         * Create a target for an alert. This is the HTTP endpoint that will be called when an alert is triggered.
-         * @param {number} accountId The ID of the account to create the alert target for
-         * @param {number} alertId The ID of the alert to create the target for
-         * @param {CreateAlertTargetPayload} createAlertTargetPayload Configuration for the alert target
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createAlertTarget(accountId: number, alertId: number, createAlertTargetPayload: CreateAlertTargetPayload, options?: RawAxiosRequestConfig): AxiosPromise<CreateAlertTargetResponse> {
-            return localVarFp.createAlertTarget(accountId, alertId, createAlertTargetPayload, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Delete an alert target from the Euler Stream API
-         * @param {number} accountId The ID of the account to delete the alert target from
-         * @param {number} alertId The ID of the alert to delete the target from
-         * @param {number} targetId The ID of the target to delete
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteAlertTarget(accountId: number, alertId: number, targetId: number, options?: RawAxiosRequestConfig): AxiosPromise<DeleteAlertTargetResponse> {
-            return localVarFp.deleteAlertTarget(accountId, alertId, targetId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * List all alert targets for a specific alert
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The alert to list targets for
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listAlertTargets(accountId: number, alertId: number, options?: RawAxiosRequestConfig): AxiosPromise<ListAlertTargetsResponse> {
-            return localVarFp.listAlertTargets(accountId, alertId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Test an alert target
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The alert that the target belongs to
-         * @param {number} targetId The target to test
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        testAlertTarget(accountId: number, alertId: number, targetId: number, options?: RawAxiosRequestConfig): AxiosPromise<TestAlertTargetResponse> {
-            return localVarFp.testAlertTarget(accountId, alertId, targetId, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEAlertTargetsApi - object-oriented interface
- */
-export class TikTokLIVEAlertTargetsApi extends BaseAPI {
-    /**
-     * Create a target for an alert. This is the HTTP endpoint that will be called when an alert is triggered.
-     * @param {number} accountId The ID of the account to create the alert target for
-     * @param {number} alertId The ID of the alert to create the target for
-     * @param {CreateAlertTargetPayload} createAlertTargetPayload Configuration for the alert target
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public createAlertTarget(accountId: number, alertId: number, createAlertTargetPayload: CreateAlertTargetPayload, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertTargetsApiFp(this.configuration).createAlertTarget(accountId, alertId, createAlertTargetPayload, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Delete an alert target from the Euler Stream API
-     * @param {number} accountId The ID of the account to delete the alert target from
-     * @param {number} alertId The ID of the alert to delete the target from
-     * @param {number} targetId The ID of the target to delete
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deleteAlertTarget(accountId: number, alertId: number, targetId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertTargetsApiFp(this.configuration).deleteAlertTarget(accountId, alertId, targetId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * List all alert targets for a specific alert
-     * @param {number} accountId The account that the alert belongs to
-     * @param {number} alertId The alert to list targets for
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listAlertTargets(accountId: number, alertId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertTargetsApiFp(this.configuration).listAlertTargets(accountId, alertId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Test an alert target
-     * @param {number} accountId The account that the alert belongs to
-     * @param {number} alertId The alert that the target belongs to
-     * @param {number} targetId The target to test
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public testAlertTarget(accountId: number, alertId: number, targetId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertTargetsApiFp(this.configuration).testAlertTarget(accountId, alertId, targetId, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVEAlertsApi - axios parameter creator
- */
-export const TikTokLIVEAlertsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Create a creator alert. These Alerts are used to notify users of a new livestream.
-         * @param {number} accountId The ID of the account to create the alert for
-         * @param {CreateAlertRequest} createAlertRequest Configuration for the alert
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createAlert: async (accountId: number, createAlertRequest: CreateAlertRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('createAlert', 'accountId', accountId)
-            // verify required parameter 'createAlertRequest' is not null or undefined
-            assertParamExists('createAlert', 'createAlertRequest', createAlertRequest)
-            const localVarPath = `/accounts/{account_id}/alerts/create`
-                .replace('{account_id}', encodeURIComponent(String(accountId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(createAlertRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Delete an alert from the Euler Stream API
-         * @param {number} accountId The ID of the account to delete the alert from
-         * @param {number} alertId The ID of the alert to delete
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteAlert: async (accountId: number, alertId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('deleteAlert', 'accountId', accountId)
-            // verify required parameter 'alertId' is not null or undefined
-            assertParamExists('deleteAlert', 'alertId', alertId)
-            const localVarPath = `/accounts/{account_id}/alerts/{alert_id}/delete`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{alert_id}', encodeURIComponent(String(alertId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {number} accountId 
-         * @param {number} [page] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listAlerts: async (accountId: number, page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('listAlerts', 'accountId', accountId)
-            const localVarPath = `/accounts/{account_id}/alerts/list`
-                .replace('{account_id}', encodeURIComponent(String(accountId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve a specific alert by its ID
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The ID of the alert to retrieve
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAlert: async (accountId: number, alertId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('retrieveAlert', 'accountId', accountId)
-            // verify required parameter 'alertId' is not null or undefined
-            assertParamExists('retrieveAlert', 'alertId', alertId)
-            const localVarPath = `/accounts/{account_id}/alerts/{alert_id}/retrieve`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{alert_id}', encodeURIComponent(String(alertId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEAlertsApi - functional programming interface
- */
-export const TikTokLIVEAlertsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEAlertsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Create a creator alert. These Alerts are used to notify users of a new livestream.
-         * @param {number} accountId The ID of the account to create the alert for
-         * @param {CreateAlertRequest} createAlertRequest Configuration for the alert
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async createAlert(accountId: number, createAlertRequest: CreateAlertRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateAlertResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createAlert(accountId, createAlertRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertsApi.createAlert']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Delete an alert from the Euler Stream API
-         * @param {number} accountId The ID of the account to delete the alert from
-         * @param {number} alertId The ID of the alert to delete
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deleteAlert(accountId: number, alertId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteAlertResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAlert(accountId, alertId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertsApi.deleteAlert']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {number} accountId 
-         * @param {number} [page] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async listAlerts(accountId: number, page?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListAlertsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listAlerts(accountId, page, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertsApi.listAlerts']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve a specific alert by its ID
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The ID of the alert to retrieve
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveAlert(accountId: number, alertId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveAlertResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveAlert(accountId, alertId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAlertsApi.retrieveAlert']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEAlertsApi - factory interface
- */
-export const TikTokLIVEAlertsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEAlertsApiFp(configuration)
-    return {
-        /**
-         * Create a creator alert. These Alerts are used to notify users of a new livestream.
-         * @param {number} accountId The ID of the account to create the alert for
-         * @param {CreateAlertRequest} createAlertRequest Configuration for the alert
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createAlert(accountId: number, createAlertRequest: CreateAlertRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateAlertResponse> {
-            return localVarFp.createAlert(accountId, createAlertRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Delete an alert from the Euler Stream API
-         * @param {number} accountId The ID of the account to delete the alert from
-         * @param {number} alertId The ID of the alert to delete
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteAlert(accountId: number, alertId: number, options?: RawAxiosRequestConfig): AxiosPromise<DeleteAlertResponse> {
-            return localVarFp.deleteAlert(accountId, alertId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {number} accountId 
-         * @param {number} [page] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listAlerts(accountId: number, page?: number, options?: RawAxiosRequestConfig): AxiosPromise<ListAlertsResponse> {
-            return localVarFp.listAlerts(accountId, page, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve a specific alert by its ID
-         * @param {number} accountId The account that the alert belongs to
-         * @param {number} alertId The ID of the alert to retrieve
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveAlert(accountId: number, alertId: number, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveAlertResponse> {
-            return localVarFp.retrieveAlert(accountId, alertId, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEAlertsApi - object-oriented interface
- */
-export class TikTokLIVEAlertsApi extends BaseAPI {
-    /**
-     * Create a creator alert. These Alerts are used to notify users of a new livestream.
-     * @param {number} accountId The ID of the account to create the alert for
-     * @param {CreateAlertRequest} createAlertRequest Configuration for the alert
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public createAlert(accountId: number, createAlertRequest: CreateAlertRequest, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertsApiFp(this.configuration).createAlert(accountId, createAlertRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Delete an alert from the Euler Stream API
-     * @param {number} accountId The ID of the account to delete the alert from
-     * @param {number} alertId The ID of the alert to delete
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deleteAlert(accountId: number, alertId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertsApiFp(this.configuration).deleteAlert(accountId, alertId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} accountId 
-     * @param {number} [page] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listAlerts(accountId: number, page?: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertsApiFp(this.configuration).listAlerts(accountId, page, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve a specific alert by its ID
-     * @param {number} accountId The account that the alert belongs to
-     * @param {number} alertId The ID of the alert to retrieve
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveAlert(accountId: number, alertId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAlertsApiFp(this.configuration).retrieveAlert(accountId, alertId, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVEAnchorsApi - axios parameter creator
- */
-export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Add a moderator in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} toUserId The user ID to add as moderator
-         * @param {string} numericId The streamer\&#39;s user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        addRoomModerator: async (toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'toUserId' is not null or undefined
-            assertParamExists('addRoomModerator', 'toUserId', toUserId)
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('addRoomModerator', 'numericId', numericId)
-            const localVarPath = `/webcast/anchors/{numeric_id}/moderation/moderators`
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (toUserId !== undefined) {
-                localVarQueryParameter['to_user_id'] = toUserId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given the anchor\'s unique ID (handle).  Resolves the handle to its current Room ID, then behaves exactly as fetching by Room ID. Requires the Business plan.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user whose LIVE room to connect to.
-         * @param {string} [client] The client library identifier. Used for metrics.
-         * @param {string} [cursor] Starting cursor for the webcast connection, if any
-         * @param {string} [userAgent] Override the user agent used for signing and fetching
-         * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-         * @param {WebcastFetchPlatform} [platform] Platform to connect with
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        fetchWebcastURLByUniqueId: async (uniqueId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'uniqueId' is not null or undefined
-            assertParamExists('fetchWebcastURLByUniqueId', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/connect`
-                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (client !== undefined) {
-                localVarQueryParameter['client'] = client;
-            }
-
-            if (cursor !== undefined) {
-                localVarQueryParameter['cursor'] = cursor;
-            }
-
-            if (userAgent !== undefined) {
-                localVarQueryParameter['user_agent'] = userAgent;
-            }
-
-            if (clientEnter !== undefined) {
-                localVarQueryParameter['client_enter'] = clientEnter;
-            }
-
-            if (platform !== undefined) {
-                localVarQueryParameter['platform'] = platform;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/protobuf,application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Remove a moderator from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} toUserId The user ID to remove as moderator
-         * @param {string} numericId The streamer\&#39;s user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        removeRoomModerator: async (toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'toUserId' is not null or undefined
-            assertParamExists('removeRoomModerator', 'toUserId', toUserId)
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('removeRoomModerator', 'numericId', numericId)
-            const localVarPath = `/webcast/anchors/{numeric_id}/moderation/moderators`
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (toUserId !== undefined) {
-                localVarQueryParameter['to_user_id'] = toUserId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Find out how long a user watched your stream, the # of comments sent, likes, the comments themselves, and more analytics data.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  Returns details about a user\'s activity in a room including comments, likes, shares, and watch duration.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The numeric user ID to get interactions for
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveLiveAnalyticsUserInteractions: async (roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveLiveAnalyticsUserInteractions', 'roomId', roomId)
-            // verify required parameter 'userId' is not null or undefined
-            assertParamExists('retrieveLiveAnalyticsUserInteractions', 'userId', userId)
-            const localVarPath = `/webcast/anchors/me/rooms/{room_id}/interactions`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (userId !== undefined) {
-                localVarQueryParameter['user_id'] = userId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve detailed analytics for a specific past livestream.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream to get analytics for
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveLiveAnalyticsVideoDetail: async (roomId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveLiveAnalyticsVideoDetail', 'roomId', roomId)
-            const localVarPath = `/webcast/anchors/me/rooms/{room_id}/details`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of past livestreams with analytics for the authenticated user.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {number} [count] Number of videos to retrieve (default: 10)
-         * @param {number} [offset] Pagination offset (default: 0)
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveLiveAnalyticsVideoList: async (count?: number, offset?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/anchors/me/rooms`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (count !== undefined) {
-                localVarQueryParameter['count'] = count;
-            }
-
-            if (offset !== undefined) {
-                localVarQueryParameter['offset'] = offset;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Fetch TikTok LIVE Stream Cover URL given a uniqueId.
-         * @param {string} uniqueId The unique ID of the TikTok to fetch the cover for.
-         * @param {boolean} [redirect] Whether to redirect to the URL directly
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomCover: async (uniqueId: string, redirect?: boolean, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'uniqueId' is not null or undefined
-            assertParamExists('retrieveRoomCover', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/room_cover`
-                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (redirect !== undefined) {
-                localVarQueryParameter['redirect'] = redirect;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Fetch the Room ID for a creator, by handle or numeric user ID, and whether they are live.
-         * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-         * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomId: async (creatorId: string, creatorIdType?: CreatorIdType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'creatorId' is not null or undefined
-            assertParamExists('retrieveRoomId', 'creatorId', creatorId)
-            const localVarPath = `/webcast/anchors/{creator_id}/room_id`
-                .replace('{creator_id}', encodeURIComponent(String(creatorId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (creatorIdType !== undefined) {
-                localVarQueryParameter['creator_id_type'] = creatorIdType;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve TikTok Live Room Information for a creator, by handle or numeric user ID.
-         * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-         * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomInfo: async (creatorId: string, creatorIdType?: CreatorIdType, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'creatorId' is not null or undefined
-            assertParamExists('retrieveRoomInfo', 'creatorId', creatorId)
-            const localVarPath = `/webcast/anchors/{creator_id}/room_info`
-                .replace('{creator_id}', encodeURIComponent(String(creatorId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (creatorIdType !== undefined) {
-                localVarQueryParameter['creator_id_type'] = creatorIdType;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve TikTok Live Room Information from the state the creator\'s LIVE page (`tiktok.com/@{unique_id}/live`) renders. `data.raw` is that page\'s `LiveRoom` state.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomInfoFromHtml: async (uniqueId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'uniqueId' is not null or undefined
-            assertParamExists('retrieveRoomInfoFromHtml', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/room_info/crawled`
-                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of moderators in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} numericId The streamer\&#39;s numeric user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomModerators: async (numericId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('retrieveRoomModerators', 'numericId', numericId)
-            const localVarPath = `/webcast/anchors/{numeric_id}/moderation/moderators`
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the TikTok LIVE gift gallery (sponsorable gifts, special gift lists and sponsorship progress) for a creator, live or not.  The gallery is rendered per-viewer, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} uniqueId The creator\&#39;s unique ID (handle).
-         * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastGiftGallery: async (uniqueId: string, webcastLanguage?: WebcastLanguage, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'uniqueId' is not null or undefined
-            assertParamExists('retrieveWebcastGiftGallery', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/gift_gallery`
-                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (webcastLanguage !== undefined) {
-                localVarQueryParameter['webcast_language'] = webcastLanguage;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve TikTok LIVE earnings for a specific user.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} uniqueId The unique ID (username) of the user to fetch earnings for.
-         * @param {WebcastUserEarningsOutputPeriod} [period] Earnings period
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-         * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastUserEarnings: async (uniqueId: string, period?: WebcastUserEarningsOutputPeriod, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'uniqueId' is not null or undefined
-            assertParamExists('retrieveWebcastUserEarnings', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/earnings`
-                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (period !== undefined) {
-                localVarQueryParameter['period'] = period;
-            }
-
-            if (sessionId !== undefined) {
-                localVarQueryParameter['session_id'] = sessionId;
-            }
-
-            if (ttTargetIdc !== undefined) {
-                localVarQueryParameter['tt_target_idc'] = ttTargetIdc;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Resolve a TikTok @unique_id (handle) to its numeric TikTok user ID.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastUserId: async (uniqueId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'uniqueId' is not null or undefined
-            assertParamExists('retrieveWebcastUserId', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/user_id`
-                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEAnchorsApi - functional programming interface
- */
-export const TikTokLIVEAnchorsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEAnchorsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Add a moderator in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} toUserId The user ID to add as moderator
-         * @param {string} numericId The streamer\&#39;s user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async addRoomModerator(toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomAdminUpdateAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.addRoomModerator']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given the anchor\'s unique ID (handle).  Resolves the handle to its current Room ID, then behaves exactly as fetching by Room ID. Requires the Business plan.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user whose LIVE room to connect to.
-         * @param {string} [client] The client library identifier. Used for metrics.
-         * @param {string} [cursor] Starting cursor for the webcast connection, if any
-         * @param {string} [userAgent] Override the user agent used for signing and fetching
-         * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-         * @param {WebcastFetchPlatform} [platform] Platform to connect with
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async fetchWebcastURLByUniqueId(uniqueId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.fetchWebcastURLByUniqueId(uniqueId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.fetchWebcastURLByUniqueId']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Remove a moderator from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} toUserId The user ID to remove as moderator
-         * @param {string} numericId The streamer\&#39;s user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async removeRoomModerator(toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomAdminUpdateAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.removeRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.removeRoomModerator']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Find out how long a user watched your stream, the # of comments sent, likes, the comments themselves, and more analytics data.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  Returns details about a user\'s activity in a room including comments, likes, shares, and watch duration.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The numeric user ID to get interactions for
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveLiveAnalyticsUserInteractions(roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LiveAnalyticsUserInteractionsAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveLiveAnalyticsUserInteractions(roomId, userId, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveLiveAnalyticsUserInteractions']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve detailed analytics for a specific past livestream.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream to get analytics for
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveLiveAnalyticsVideoDetail(roomId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LiveAnalyticsVideoDetailAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveLiveAnalyticsVideoDetail(roomId, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveLiveAnalyticsVideoDetail']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of past livestreams with analytics for the authenticated user.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {number} [count] Number of videos to retrieve (default: 10)
-         * @param {number} [offset] Pagination offset (default: 0)
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveLiveAnalyticsVideoList(count?: number, offset?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LiveAnalyticsVideoListAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveLiveAnalyticsVideoList(count, offset, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveLiveAnalyticsVideoList']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Fetch TikTok LIVE Stream Cover URL given a uniqueId.
-         * @param {string} uniqueId The unique ID of the TikTok to fetch the cover for.
-         * @param {boolean} [redirect] Whether to redirect to the URL directly
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomCover(uniqueId: string, redirect?: boolean, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveRoomCoverResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomCover(uniqueId, redirect, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveRoomCover']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Fetch the Room ID for a creator, by handle or numeric user ID, and whether they are live.
-         * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-         * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomId(creatorId: string, creatorIdType?: CreatorIdType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomIdRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomId(creatorId, creatorIdType, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveRoomId']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve TikTok Live Room Information for a creator, by handle or numeric user ID.
-         * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-         * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomInfo(creatorId: string, creatorIdType?: CreatorIdType, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomInfoRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomInfo(creatorId, creatorIdType, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveRoomInfo']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve TikTok Live Room Information from the state the creator\'s LIVE page (`tiktok.com/@{unique_id}/live`) renders. `data.raw` is that page\'s `LiveRoom` state.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomInfoFromHtml(uniqueId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomInfoFromHtmlRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomInfoFromHtml(uniqueId, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveRoomInfoFromHtml']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of moderators in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} numericId The streamer\&#39;s numeric user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomModerators(numericId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomModeratorsAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomModerators(numericId, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveRoomModerators']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the TikTok LIVE gift gallery (sponsorable gifts, special gift lists and sponsorship progress) for a creator, live or not.  The gallery is rendered per-viewer, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} uniqueId The creator\&#39;s unique ID (handle).
-         * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastGiftGallery(uniqueId: string, webcastLanguage?: WebcastLanguage, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastGiftGalleryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastGiftGallery(uniqueId, webcastLanguage, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveWebcastGiftGallery']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve TikTok LIVE earnings for a specific user.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} uniqueId The unique ID (username) of the user to fetch earnings for.
-         * @param {WebcastUserEarningsOutputPeriod} [period] Earnings period
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-         * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastUserEarnings(uniqueId: string, period?: WebcastUserEarningsOutputPeriod, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastUserEarningsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastUserEarnings(uniqueId, period, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveWebcastUserEarnings']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Resolve a TikTok @unique_id (handle) to its numeric TikTok user ID.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastUserId(uniqueId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastUserIdResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastUserId(uniqueId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEAnchorsApi.retrieveWebcastUserId']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEAnchorsApi - factory interface
- */
-export const TikTokLIVEAnchorsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEAnchorsApiFp(configuration)
-    return {
-        /**
-         * Add a moderator in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} toUserId The user ID to add as moderator
-         * @param {string} numericId The streamer\&#39;s user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        addRoomModerator(toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomAdminUpdateAPIResponse> {
-            return localVarFp.addRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given the anchor\'s unique ID (handle).  Resolves the handle to its current Room ID, then behaves exactly as fetching by Room ID. Requires the Business plan.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user whose LIVE room to connect to.
-         * @param {string} [client] The client library identifier. Used for metrics.
-         * @param {string} [cursor] Starting cursor for the webcast connection, if any
-         * @param {string} [userAgent] Override the user agent used for signing and fetching
-         * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-         * @param {WebcastFetchPlatform} [platform] Platform to connect with
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        fetchWebcastURLByUniqueId(uniqueId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.fetchWebcastURLByUniqueId(uniqueId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Remove a moderator from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} toUserId The user ID to remove as moderator
-         * @param {string} numericId The streamer\&#39;s user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        removeRoomModerator(toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomAdminUpdateAPIResponse> {
-            return localVarFp.removeRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Find out how long a user watched your stream, the # of comments sent, likes, the comments themselves, and more analytics data.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  Returns details about a user\'s activity in a room including comments, likes, shares, and watch duration.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The numeric user ID to get interactions for
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveLiveAnalyticsUserInteractions(roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<LiveAnalyticsUserInteractionsAPIResponse> {
-            return localVarFp.retrieveLiveAnalyticsUserInteractions(roomId, userId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve detailed analytics for a specific past livestream.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream to get analytics for
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveLiveAnalyticsVideoDetail(roomId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<LiveAnalyticsVideoDetailAPIResponse> {
-            return localVarFp.retrieveLiveAnalyticsVideoDetail(roomId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of past livestreams with analytics for the authenticated user.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {number} [count] Number of videos to retrieve (default: 10)
-         * @param {number} [offset] Pagination offset (default: 0)
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveLiveAnalyticsVideoList(count?: number, offset?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<LiveAnalyticsVideoListAPIResponse> {
-            return localVarFp.retrieveLiveAnalyticsVideoList(count, offset, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Fetch TikTok LIVE Stream Cover URL given a uniqueId.
-         * @param {string} uniqueId The unique ID of the TikTok to fetch the cover for.
-         * @param {boolean} [redirect] Whether to redirect to the URL directly
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomCover(uniqueId: string, redirect?: boolean, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveRoomCoverResponse> {
-            return localVarFp.retrieveRoomCover(uniqueId, redirect, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Fetch the Room ID for a creator, by handle or numeric user ID, and whether they are live.
-         * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-         * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomId(creatorId: string, creatorIdType?: CreatorIdType, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomIdRouteResponse> {
-            return localVarFp.retrieveRoomId(creatorId, creatorIdType, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve TikTok Live Room Information for a creator, by handle or numeric user ID.
-         * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-         * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomInfo(creatorId: string, creatorIdType?: CreatorIdType, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomInfoRouteResponse> {
-            return localVarFp.retrieveRoomInfo(creatorId, creatorIdType, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve TikTok Live Room Information from the state the creator\'s LIVE page (`tiktok.com/@{unique_id}/live`) renders. `data.raw` is that page\'s `LiveRoom` state.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomInfoFromHtml(uniqueId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomInfoFromHtmlRouteResponse> {
-            return localVarFp.retrieveRoomInfoFromHtml(uniqueId, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of moderators in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} numericId The streamer\&#39;s numeric user ID
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomModerators(numericId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<RoomModeratorsAPIResponse> {
-            return localVarFp.retrieveRoomModerators(numericId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the TikTok LIVE gift gallery (sponsorable gifts, special gift lists and sponsorship progress) for a creator, live or not.  The gallery is rendered per-viewer, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} uniqueId The creator\&#39;s unique ID (handle).
-         * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastGiftGallery(uniqueId: string, webcastLanguage?: WebcastLanguage, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastGiftGalleryResponse> {
-            return localVarFp.retrieveWebcastGiftGallery(uniqueId, webcastLanguage, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve TikTok LIVE earnings for a specific user.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} uniqueId The unique ID (username) of the user to fetch earnings for.
-         * @param {WebcastUserEarningsOutputPeriod} [period] Earnings period
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-         * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastUserEarnings(uniqueId: string, period?: WebcastUserEarningsOutputPeriod, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastUserEarningsResponse> {
-            return localVarFp.retrieveWebcastUserEarnings(uniqueId, period, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Resolve a TikTok @unique_id (handle) to its numeric TikTok user ID.
-         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastUserId(uniqueId: string, options?: RawAxiosRequestConfig): AxiosPromise<WebcastUserIdResponse> {
-            return localVarFp.retrieveWebcastUserId(uniqueId, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEAnchorsApi - object-oriented interface
- */
-export class TikTokLIVEAnchorsApi extends BaseAPI {
-    /**
-     * Add a moderator in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} toUserId The user ID to add as moderator
-     * @param {string} numericId The streamer\&#39;s user ID
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public addRoomModerator(toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).addRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given the anchor\'s unique ID (handle).  Resolves the handle to its current Room ID, then behaves exactly as fetching by Room ID. Requires the Business plan.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-     * @param {string} uniqueId The unique ID (handle) of the TikTok user whose LIVE room to connect to.
-     * @param {string} [client] The client library identifier. Used for metrics.
-     * @param {string} [cursor] Starting cursor for the webcast connection, if any
-     * @param {string} [userAgent] Override the user agent used for signing and fetching
-     * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-     * @param {WebcastFetchPlatform} [platform] Platform to connect with
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public fetchWebcastURLByUniqueId(uniqueId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).fetchWebcastURLByUniqueId(uniqueId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Remove a moderator from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} toUserId The user ID to remove as moderator
-     * @param {string} numericId The streamer\&#39;s user ID
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public removeRoomModerator(toUserId: string, numericId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).removeRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Find out how long a user watched your stream, the # of comments sent, likes, the comments themselves, and more analytics data.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  Returns details about a user\'s activity in a room including comments, likes, shares, and watch duration.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} userId The numeric user ID to get interactions for
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveLiveAnalyticsUserInteractions(roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveLiveAnalyticsUserInteractions(roomId, userId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve detailed analytics for a specific past livestream.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream to get analytics for
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveLiveAnalyticsVideoDetail(roomId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveLiveAnalyticsVideoDetail(roomId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of past livestreams with analytics for the authenticated user.  **Note:** The session you attach must own the livestream to check analytics for a given `room_id`.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {number} [count] Number of videos to retrieve (default: 10)
-     * @param {number} [offset] Pagination offset (default: 0)
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveLiveAnalyticsVideoList(count?: number, offset?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveLiveAnalyticsVideoList(count, offset, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Fetch TikTok LIVE Stream Cover URL given a uniqueId.
-     * @param {string} uniqueId The unique ID of the TikTok to fetch the cover for.
-     * @param {boolean} [redirect] Whether to redirect to the URL directly
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomCover(uniqueId: string, redirect?: boolean, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveRoomCover(uniqueId, redirect, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Fetch the Room ID for a creator, by handle or numeric user ID, and whether they are live.
-     * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-     * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomId(creatorId: string, creatorIdType?: CreatorIdType, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveRoomId(creatorId, creatorIdType, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve TikTok Live Room Information for a creator, by handle or numeric user ID.
-     * @param {string} creatorId The creator: a TikTok handle (unique_id) by default, or a numeric TikTok user ID when creator_id_type is numeric_id.
-     * @param {CreatorIdType} [creatorIdType] What creator_id is: unique_id (a handle, the default) or numeric_id (a numeric TikTok user ID). A numeric ID skips the handle lookup and still finds the creator after a handle change.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomInfo(creatorId: string, creatorIdType?: CreatorIdType, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveRoomInfo(creatorId, creatorIdType, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve TikTok Live Room Information from the state the creator\'s LIVE page (`tiktok.com/@{unique_id}/live`) renders. `data.raw` is that page\'s `LiveRoom` state.
-     * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomInfoFromHtml(uniqueId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveRoomInfoFromHtml(uniqueId, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of moderators in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} numericId The streamer\&#39;s numeric user ID
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomModerators(numericId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveRoomModerators(numericId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the TikTok LIVE gift gallery (sponsorable gifts, special gift lists and sponsorship progress) for a creator, live or not.  The gallery is rendered per-viewer, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} uniqueId The creator\&#39;s unique ID (handle).
-     * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastGiftGallery(uniqueId: string, webcastLanguage?: WebcastLanguage, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveWebcastGiftGallery(uniqueId, webcastLanguage, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve TikTok LIVE earnings for a specific user.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} uniqueId The unique ID (username) of the user to fetch earnings for.
-     * @param {WebcastUserEarningsOutputPeriod} [period] Earnings period
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {string} [sessionId] Use x-oauth-token or x-cookie-header instead
-     * @param {string} [ttTargetIdc] Use x-oauth-token or x-cookie-header instead
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastUserEarnings(uniqueId: string, period?: WebcastUserEarningsOutputPeriod, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveWebcastUserEarnings(uniqueId, period, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Resolve a TikTok @unique_id (handle) to its numeric TikTok user ID.
-     * @param {string} uniqueId The unique ID (handle) of the TikTok user.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastUserId(uniqueId: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEAnchorsApiFp(this.configuration).retrieveWebcastUserId(uniqueId, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVEEventsApi - axios parameter creator
- */
-export const TikTokLIVEEventsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} numericId The anchor\&#39;s numeric TikTok user ID.
-         * @param {number} [page] Zero-based page of events (20 per page).
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastAnchorEvents: async (numericId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('retrieveWebcastAnchorEvents', 'numericId', numericId)
-            const localVarPath = `/webcast/events/anchors/{numeric_id}`
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve a single TikTok LIVE event (a scheduled/subscription stream) by its event ID.
-         * @param {string} eventId The numeric ID of the LIVE event.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastEvent: async (eventId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'eventId' is not null or undefined
-            assertParamExists('retrieveWebcastEvent', 'eventId', eventId)
-            const localVarPath = `/webcast/events/{event_id}`
-                .replace('{event_id}', encodeURIComponent(String(eventId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEEventsApi - functional programming interface
- */
-export const TikTokLIVEEventsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEEventsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} numericId The anchor\&#39;s numeric TikTok user ID.
-         * @param {number} [page] Zero-based page of events (20 per page).
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastAnchorEvents(numericId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveWebcastAnchorEventsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastAnchorEvents(numericId, page, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEEventsApi.retrieveWebcastAnchorEvents']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve a single TikTok LIVE event (a scheduled/subscription stream) by its event ID.
-         * @param {string} eventId The numeric ID of the LIVE event.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastEvent(eventId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveWebcastEventResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastEvent(eventId, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEEventsApi.retrieveWebcastEvent']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEEventsApi - factory interface
- */
-export const TikTokLIVEEventsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEEventsApiFp(configuration)
-    return {
-        /**
-         * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} numericId The anchor\&#39;s numeric TikTok user ID.
-         * @param {number} [page] Zero-based page of events (20 per page).
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastAnchorEvents(numericId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveWebcastAnchorEventsResponse> {
-            return localVarFp.retrieveWebcastAnchorEvents(numericId, page, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve a single TikTok LIVE event (a scheduled/subscription stream) by its event ID.
-         * @param {string} eventId The numeric ID of the LIVE event.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastEvent(eventId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveWebcastEventResponse> {
-            return localVarFp.retrieveWebcastEvent(eventId, xImageSource, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEEventsApi - object-oriented interface
- */
-export class TikTokLIVEEventsApi extends BaseAPI {
-    /**
-     * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} numericId The anchor\&#39;s numeric TikTok user ID.
-     * @param {number} [page] Zero-based page of events (20 per page).
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastAnchorEvents(numericId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEEventsApiFp(this.configuration).retrieveWebcastAnchorEvents(numericId, page, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve a single TikTok LIVE event (a scheduled/subscription stream) by its event ID.
-     * @param {string} eventId The numeric ID of the LIVE event.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastEvent(eventId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEEventsApiFp(this.configuration).retrieveWebcastEvent(eventId, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVEGiftsApi - axios parameter creator
- */
-export const TikTokLIVEGiftsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * List the full TikTok LIVE gift catalog, paginated.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {number} [pageSize] Results per page (1–100, server-clamped). Defaults to 50.
-         * @param {number} [pageNumber] 1-based page number. Defaults to 1.
-         * @param {GiftCatalogOrderBy} [orderBy] Sort order for the catalog. Defaults to price ascending.
-         * @param {boolean} [ascending] Whether to sort ascending or descending. Defaults to true.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listWebcastGifts: async (pageSize?: number, pageNumber?: number, orderBy?: GiftCatalogOrderBy, ascending?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/gifts/catalog`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (pageSize !== undefined) {
-                localVarQueryParameter['pageSize'] = pageSize;
-            }
-
-            if (pageNumber !== undefined) {
-                localVarQueryParameter['pageNumber'] = pageNumber;
-            }
-
-            if (orderBy !== undefined) {
-                localVarQueryParameter['orderBy'] = orderBy;
-            }
-
-            if (ascending !== undefined) {
-                localVarQueryParameter['ascending'] = ascending;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve a single TikTok LIVE gift by its numeric gift ID.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {number} giftId The numeric gift ID to look up
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastGift: async (giftId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'giftId' is not null or undefined
-            assertParamExists('retrieveWebcastGift', 'giftId', giftId)
-            const localVarPath = `/webcast/gifts/catalog/{gift_id}`
-                .replace('{gift_id}', encodeURIComponent(String(giftId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve Webcast gifts for a given region
-         * @param {PooledProxyRegion} [region] The region to fetch gifts for
-         * @param {RetrieveWebcastGiftsWebcastLanguageEnum} [webcastLanguage] Webcast language for locale-based fields
-         * @param {boolean} [redirect] Whether to redirect directly or return a JSON response
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastGifts: async (region?: PooledProxyRegion, webcastLanguage?: RetrieveWebcastGiftsWebcastLanguageEnum, redirect?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/gifts`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (region !== undefined) {
-                localVarQueryParameter['region'] = region;
-            }
-
-            if (webcastLanguage !== undefined) {
-                localVarQueryParameter['webcast_language'] = webcastLanguage;
-            }
-
-            if (redirect !== undefined) {
-                localVarQueryParameter['redirect'] = redirect;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Search the TikTok LIVE gift catalogue by gift name.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {string} query The search query
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        searchWebcastGifts: async (query: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'query' is not null or undefined
-            assertParamExists('searchWebcastGifts', 'query', query)
-            const localVarPath = `/webcast/gifts/catalog/search`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEGiftsApi - functional programming interface
- */
-export const TikTokLIVEGiftsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEGiftsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * List the full TikTok LIVE gift catalog, paginated.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {number} [pageSize] Results per page (1–100, server-clamped). Defaults to 50.
-         * @param {number} [pageNumber] 1-based page number. Defaults to 1.
-         * @param {GiftCatalogOrderBy} [orderBy] Sort order for the catalog. Defaults to price ascending.
-         * @param {boolean} [ascending] Whether to sort ascending or descending. Defaults to true.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async listWebcastGifts(pageSize?: number, pageNumber?: number, orderBy?: GiftCatalogOrderBy, ascending?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastGiftcatalogResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listWebcastGifts(pageSize, pageNumber, orderBy, ascending, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEGiftsApi.listWebcastGifts']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve a single TikTok LIVE gift by its numeric gift ID.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {number} giftId The numeric gift ID to look up
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastGift(giftId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastGiftResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastGift(giftId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEGiftsApi.retrieveWebcastGift']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve Webcast gifts for a given region
-         * @param {PooledProxyRegion} [region] The region to fetch gifts for
-         * @param {RetrieveWebcastGiftsWebcastLanguageEnum} [webcastLanguage] Webcast language for locale-based fields
-         * @param {boolean} [redirect] Whether to redirect directly or return a JSON response
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebcastGifts(region?: PooledProxyRegion, webcastLanguage?: RetrieveWebcastGiftsWebcastLanguageEnum, redirect?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastGiftsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastGifts(region, webcastLanguage, redirect, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEGiftsApi.retrieveWebcastGifts']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Search the TikTok LIVE gift catalogue by gift name.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {string} query The search query
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async searchWebcastGifts(query: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastGiftSearchResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.searchWebcastGifts(query, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEGiftsApi.searchWebcastGifts']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEGiftsApi - factory interface
- */
-export const TikTokLIVEGiftsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEGiftsApiFp(configuration)
-    return {
-        /**
-         * List the full TikTok LIVE gift catalog, paginated.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {number} [pageSize] Results per page (1–100, server-clamped). Defaults to 50.
-         * @param {number} [pageNumber] 1-based page number. Defaults to 1.
-         * @param {GiftCatalogOrderBy} [orderBy] Sort order for the catalog. Defaults to price ascending.
-         * @param {boolean} [ascending] Whether to sort ascending or descending. Defaults to true.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        listWebcastGifts(pageSize?: number, pageNumber?: number, orderBy?: GiftCatalogOrderBy, ascending?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<WebcastGiftcatalogResponse> {
-            return localVarFp.listWebcastGifts(pageSize, pageNumber, orderBy, ascending, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve a single TikTok LIVE gift by its numeric gift ID.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {number} giftId The numeric gift ID to look up
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastGift(giftId: number, options?: RawAxiosRequestConfig): AxiosPromise<WebcastGiftResponse> {
-            return localVarFp.retrieveWebcastGift(giftId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve Webcast gifts for a given region
-         * @param {PooledProxyRegion} [region] The region to fetch gifts for
-         * @param {RetrieveWebcastGiftsWebcastLanguageEnum} [webcastLanguage] Webcast language for locale-based fields
-         * @param {boolean} [redirect] Whether to redirect directly or return a JSON response
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebcastGifts(region?: PooledProxyRegion, webcastLanguage?: RetrieveWebcastGiftsWebcastLanguageEnum, redirect?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<WebcastGiftsResponse> {
-            return localVarFp.retrieveWebcastGifts(region, webcastLanguage, redirect, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Search the TikTok LIVE gift catalogue by gift name.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-         * @param {string} query The search query
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        searchWebcastGifts(query: string, options?: RawAxiosRequestConfig): AxiosPromise<WebcastGiftSearchResponse> {
-            return localVarFp.searchWebcastGifts(query, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEGiftsApi - object-oriented interface
- */
-export class TikTokLIVEGiftsApi extends BaseAPI {
-    /**
-     * List the full TikTok LIVE gift catalog, paginated.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-     * @param {number} [pageSize] Results per page (1–100, server-clamped). Defaults to 50.
-     * @param {number} [pageNumber] 1-based page number. Defaults to 1.
-     * @param {GiftCatalogOrderBy} [orderBy] Sort order for the catalog. Defaults to price ascending.
-     * @param {boolean} [ascending] Whether to sort ascending or descending. Defaults to true.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listWebcastGifts(pageSize?: number, pageNumber?: number, orderBy?: GiftCatalogOrderBy, ascending?: boolean, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEGiftsApiFp(this.configuration).listWebcastGifts(pageSize, pageNumber, orderBy, ascending, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve a single TikTok LIVE gift by its numeric gift ID.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-     * @param {number} giftId The numeric gift ID to look up
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastGift(giftId: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEGiftsApiFp(this.configuration).retrieveWebcastGift(giftId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve Webcast gifts for a given region
-     * @param {PooledProxyRegion} [region] The region to fetch gifts for
-     * @param {RetrieveWebcastGiftsWebcastLanguageEnum} [webcastLanguage] Webcast language for locale-based fields
-     * @param {boolean} [redirect] Whether to redirect directly or return a JSON response
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebcastGifts(region?: PooledProxyRegion, webcastLanguage?: RetrieveWebcastGiftsWebcastLanguageEnum, redirect?: boolean, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEGiftsApiFp(this.configuration).retrieveWebcastGifts(region, webcastLanguage, redirect, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Search the TikTok LIVE gift catalogue by gift name.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
-     * @param {string} query The search query
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public searchWebcastGifts(query: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEGiftsApiFp(this.configuration).searchWebcastGifts(query, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-export const RetrieveWebcastGiftsWebcastLanguageEnum = {
-    En: 'en',
-} as const;
-export type RetrieveWebcastGiftsWebcastLanguageEnum = typeof RetrieveWebcastGiftsWebcastLanguageEnum[keyof typeof RetrieveWebcastGiftsWebcastLanguageEnum];
-
-
-/**
- * TikTokLIVEModerationApi - axios parameter creator
- */
-export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Add a sensitive word to a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} word The sensitive word to add
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        addSensitiveWord: async (word: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'word' is not null or undefined
-            assertParamExists('addSensitiveWord', 'word', word)
-            // verify required parameter 'secAnchorId' is not null or undefined
-            assertParamExists('addSensitiveWord', 'secAnchorId', secAnchorId)
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('addSensitiveWord', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/sensitive-words`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (word !== undefined) {
-                localVarQueryParameter['word'] = word;
-            }
-
-            if (secAnchorId !== undefined) {
-                localVarQueryParameter['sec_anchor_id'] = secAnchorId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Delete a sensitive word from a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} wordId The ID of the sensitive word to delete
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteSensitiveWord: async (wordId: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'wordId' is not null or undefined
-            assertParamExists('deleteSensitiveWord', 'wordId', wordId)
-            // verify required parameter 'secAnchorId' is not null or undefined
-            assertParamExists('deleteSensitiveWord', 'secAnchorId', secAnchorId)
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('deleteSensitiveWord', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/sensitive-words`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (wordId !== undefined) {
-                localVarQueryParameter['word_id'] = wordId;
-            }
-
-            if (secAnchorId !== undefined) {
-                localVarQueryParameter['sec_anchor_id'] = secAnchorId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of sensitive words for a TikTok LIVE room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getSensitiveWords: async (secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'secAnchorId' is not null or undefined
-            assertParamExists('getSensitiveWords', 'secAnchorId', secAnchorId)
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('getSensitiveWords', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/sensitive-words`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (secAnchorId !== undefined) {
-                localVarQueryParameter['sec_anchor_id'] = secAnchorId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Kick a user from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} tiktokUserId The numeric user ID for the individual to kick
-         * @param {string} [commentMsgId] Optional comment message ID that triggered the kick
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        kickRoomUser: async (roomId: string, tiktokUserId: string, commentMsgId?: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('kickRoomUser', 'roomId', roomId)
-            // verify required parameter 'tiktokUserId' is not null or undefined
-            assertParamExists('kickRoomUser', 'tiktokUserId', tiktokUserId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/bans`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (tiktokUserId !== undefined) {
-                localVarQueryParameter['tiktok_user_id'] = tiktokUserId;
-            }
-
-            if (commentMsgId !== undefined) {
-                localVarQueryParameter['comment_msg_id'] = commentMsgId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Mute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The user ID to mute
-         * @param {MuteDuration} [duration] Mute duration in seconds (-1 &#x3D; permanent, 5, 30, 60, 300)
-         * @param {number} [commentMsgId] Optional comment message ID that triggered the mute
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        muteRoomUser: async (roomId: string, userId: string, duration?: MuteDuration, commentMsgId?: number, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('muteRoomUser', 'roomId', roomId)
-            // verify required parameter 'userId' is not null or undefined
-            assertParamExists('muteRoomUser', 'userId', userId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/mutes`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (userId !== undefined) {
-                localVarQueryParameter['user_id'] = userId;
-            }
-
-            if (duration !== undefined) {
-                localVarQueryParameter['duration'] = duration;
-            }
-
-            if (commentMsgId !== undefined) {
-                localVarQueryParameter['comment_msg_id'] = commentMsgId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of banned users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {number} [page] Page number for pagination
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomBannedUsers: async (roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveRoomBannedUsers', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/bans`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of muted users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {number} [page] Page number for pagination
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomMutedUsers: async (roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveRoomMutedUsers', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/mutes`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Toggle comments on/off in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {boolean} enabled Whether comments should be enabled (true) or disabled (false)
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        toggleRoomComments: async (roomId: string, enabled: boolean, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('toggleRoomComments', 'roomId', roomId)
-            // verify required parameter 'enabled' is not null or undefined
-            assertParamExists('toggleRoomComments', 'enabled', enabled)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/toggle_comments`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (enabled !== undefined) {
-                localVarQueryParameter['enabled'] = enabled;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Unkick a user from a livestream room (allow them back).  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} tiktokUserId The numeric user ID of the person to unkick
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        unbanRoomUser: async (roomId: string, tiktokUserId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('unbanRoomUser', 'roomId', roomId)
-            // verify required parameter 'tiktokUserId' is not null or undefined
-            assertParamExists('unbanRoomUser', 'tiktokUserId', tiktokUserId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/bans`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (tiktokUserId !== undefined) {
-                localVarQueryParameter['tiktok_user_id'] = tiktokUserId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Unmute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The user ID to unmute
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        unmuteRoomUser: async (roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('unmuteRoomUser', 'roomId', roomId)
-            // verify required parameter 'userId' is not null or undefined
-            assertParamExists('unmuteRoomUser', 'userId', userId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/mutes`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (userId !== undefined) {
-                localVarQueryParameter['user_id'] = userId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVEModerationApi - functional programming interface
- */
-export const TikTokLIVEModerationApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVEModerationApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Add a sensitive word to a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} word The sensitive word to add
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async addSensitiveWord(word: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomAddSensitiveWordAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addSensitiveWord(word, secAnchorId, roomId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.addSensitiveWord']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Delete a sensitive word from a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} wordId The ID of the sensitive word to delete
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deleteSensitiveWord(wordId: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomDelSensitiveWordAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteSensitiveWord(wordId, secAnchorId, roomId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.deleteSensitiveWord']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of sensitive words for a TikTok LIVE room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getSensitiveWords(secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomGetSensitiveWordsAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSensitiveWords(secAnchorId, roomId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.getSensitiveWords']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Kick a user from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} tiktokUserId The numeric user ID for the individual to kick
-         * @param {string} [commentMsgId] Optional comment message ID that triggered the kick
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async kickRoomUser(roomId: string, tiktokUserId: string, commentMsgId?: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomKickUserAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.kickRoomUser(roomId, tiktokUserId, commentMsgId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.kickRoomUser']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Mute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The user ID to mute
-         * @param {MuteDuration} [duration] Mute duration in seconds (-1 &#x3D; permanent, 5, 30, 60, 300)
-         * @param {number} [commentMsgId] Optional comment message ID that triggered the mute
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async muteRoomUser(roomId: string, userId: string, duration?: MuteDuration, commentMsgId?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomMuteUserAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.muteRoomUser(roomId, userId, duration, commentMsgId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.muteRoomUser']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of banned users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {number} [page] Page number for pagination
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomBannedUsers(roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomKickedUsersAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomBannedUsers(roomId, page, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.retrieveRoomBannedUsers']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of muted users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {number} [page] Page number for pagination
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomMutedUsers(roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomMutedUsersAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomMutedUsers(roomId, page, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.retrieveRoomMutedUsers']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Toggle comments on/off in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {boolean} enabled Whether comments should be enabled (true) or disabled (false)
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async toggleRoomComments(roomId: string, enabled: boolean, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomCommentsToggleAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.toggleRoomComments(roomId, enabled, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.toggleRoomComments']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Unkick a user from a livestream room (allow them back).  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} tiktokUserId The numeric user ID of the person to unkick
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async unbanRoomUser(roomId: string, tiktokUserId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomUnkickUserAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.unbanRoomUser(roomId, tiktokUserId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.unbanRoomUser']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Unmute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The user ID to unmute
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async unmuteRoomUser(roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomUnmuteUserAPIResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.unmuteRoomUser(roomId, userId, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEModerationApi.unmuteRoomUser']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVEModerationApi - factory interface
- */
-export const TikTokLIVEModerationApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVEModerationApiFp(configuration)
-    return {
-        /**
-         * Add a sensitive word to a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} word The sensitive word to add
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        addSensitiveWord(word: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomAddSensitiveWordAPIResponse> {
-            return localVarFp.addSensitiveWord(word, secAnchorId, roomId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Delete a sensitive word from a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} wordId The ID of the sensitive word to delete
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteSensitiveWord(wordId: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomDelSensitiveWordAPIResponse> {
-            return localVarFp.deleteSensitiveWord(wordId, secAnchorId, roomId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of sensitive words for a TikTok LIVE room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} secAnchorId The sec_anchor_id of the room owner
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getSensitiveWords(secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomGetSensitiveWordsAPIResponse> {
-            return localVarFp.getSensitiveWords(secAnchorId, roomId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Kick a user from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} tiktokUserId The numeric user ID for the individual to kick
-         * @param {string} [commentMsgId] Optional comment message ID that triggered the kick
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        kickRoomUser(roomId: string, tiktokUserId: string, commentMsgId?: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomKickUserAPIResponse> {
-            return localVarFp.kickRoomUser(roomId, tiktokUserId, commentMsgId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Mute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The user ID to mute
-         * @param {MuteDuration} [duration] Mute duration in seconds (-1 &#x3D; permanent, 5, 30, 60, 300)
-         * @param {number} [commentMsgId] Optional comment message ID that triggered the mute
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        muteRoomUser(roomId: string, userId: string, duration?: MuteDuration, commentMsgId?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomMuteUserAPIResponse> {
-            return localVarFp.muteRoomUser(roomId, userId, duration, commentMsgId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of banned users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {number} [page] Page number for pagination
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomBannedUsers(roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomKickedUsersAPIResponse> {
-            return localVarFp.retrieveRoomBannedUsers(roomId, page, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of muted users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {number} [page] Page number for pagination
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomMutedUsers(roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<RoomMutedUsersAPIResponse> {
-            return localVarFp.retrieveRoomMutedUsers(roomId, page, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Toggle comments on/off in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {boolean} enabled Whether comments should be enabled (true) or disabled (false)
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        toggleRoomComments(roomId: string, enabled: boolean, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomCommentsToggleAPIResponse> {
-            return localVarFp.toggleRoomComments(roomId, enabled, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Unkick a user from a livestream room (allow them back).  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} tiktokUserId The numeric user ID of the person to unkick
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        unbanRoomUser(roomId: string, tiktokUserId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomUnkickUserAPIResponse> {
-            return localVarFp.unbanRoomUser(roomId, tiktokUserId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Unmute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The room ID of the livestream
-         * @param {string} userId The user ID to unmute
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        unmuteRoomUser(roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<RoomUnmuteUserAPIResponse> {
-            return localVarFp.unmuteRoomUser(roomId, userId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVEModerationApi - object-oriented interface
- */
-export class TikTokLIVEModerationApi extends BaseAPI {
-    /**
-     * Add a sensitive word to a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} word The sensitive word to add
-     * @param {string} secAnchorId The sec_anchor_id of the room owner
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public addSensitiveWord(word: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).addSensitiveWord(word, secAnchorId, roomId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Delete a sensitive word from a TikTok LIVE room\'s filter list.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} wordId The ID of the sensitive word to delete
-     * @param {string} secAnchorId The sec_anchor_id of the room owner
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deleteSensitiveWord(wordId: string, secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).deleteSensitiveWord(wordId, secAnchorId, roomId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of sensitive words for a TikTok LIVE room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} secAnchorId The sec_anchor_id of the room owner
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getSensitiveWords(secAnchorId: string, roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).getSensitiveWords(secAnchorId, roomId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Kick a user from a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} tiktokUserId The numeric user ID for the individual to kick
-     * @param {string} [commentMsgId] Optional comment message ID that triggered the kick
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public kickRoomUser(roomId: string, tiktokUserId: string, commentMsgId?: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).kickRoomUser(roomId, tiktokUserId, commentMsgId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Mute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} userId The user ID to mute
-     * @param {MuteDuration} [duration] Mute duration in seconds (-1 &#x3D; permanent, 5, 30, 60, 300)
-     * @param {number} [commentMsgId] Optional comment message ID that triggered the mute
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public muteRoomUser(roomId: string, userId: string, duration?: MuteDuration, commentMsgId?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).muteRoomUser(roomId, userId, duration, commentMsgId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of banned users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {number} [page] Page number for pagination
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomBannedUsers(roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).retrieveRoomBannedUsers(roomId, page, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of muted users in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {number} [page] Page number for pagination
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomMutedUsers(roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).retrieveRoomMutedUsers(roomId, page, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Toggle comments on/off in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {boolean} enabled Whether comments should be enabled (true) or disabled (false)
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public toggleRoomComments(roomId: string, enabled: boolean, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).toggleRoomComments(roomId, enabled, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Unkick a user from a livestream room (allow them back).  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} tiktokUserId The numeric user ID of the person to unkick
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public unbanRoomUser(roomId: string, tiktokUserId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).unbanRoomUser(roomId, tiktokUserId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Unmute a user in a livestream room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The room ID of the livestream
-     * @param {string} userId The user ID to unmute
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public unmuteRoomUser(roomId: string, userId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVEModerationApiFp(this.configuration).unmuteRoomUser(roomId, userId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVERankingsApi - axios parameter creator
- */
-export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Retrieve the list of dates that have leaderboard data for a given rank type and region.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-         * @param {RankingLeagueName} [league] League level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Required for RANKING_LEAGUE, must not be provided for other rank types.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAvailableDates: async (rankName: AvailableWebcastRankName, region: LeaderboardRegion, league?: RankingLeagueName, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'rankName' is not null or undefined
-            assertParamExists('getAvailableDates', 'rankName', rankName)
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('getAvailableDates', 'region', region)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/dates`
-                .replace('{rank_name}', encodeURIComponent(String(rankName)))
-                .replace('{region}', encodeURIComponent(String(region)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (league !== undefined) {
-                localVarQueryParameter['league'] = league;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Returns the available ranking types and league tiers for each tracked region, based on each leaderboard\'s most recent day of data in the ranking service (boards with no data for several days age out of the catalog).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAvailableRankings: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/rankings/catalog/leaderboards`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the most recent leaderboard snapshot for a given rank type, region, and date.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-         * @param {string} [date] The UTC date to retrieve the snapshot for (e.g. \&quot;2026-03-09\&quot;). Omitted &#x3D; the board\&#39;s most recent snapshot (matching what the catalog advertises).
-         * @param {RankingLeagueName} [league] Optional league level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Only applicable to RANKING_LEAGUE.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getLeaderboard: async (rankName: AvailableWebcastRankName, region: LeaderboardRegion, date?: string, league?: RankingLeagueName, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'rankName' is not null or undefined
-            assertParamExists('getLeaderboard', 'rankName', rankName)
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('getLeaderboard', 'region', region)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}`
-                .replace('{rank_name}', encodeURIComponent(String(rankName)))
-                .replace('{region}', encodeURIComponent(String(region)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (date !== undefined) {
-                localVarQueryParameter['date'] = (date as any instanceof Date) ?
-                    (date as any).toISOString() :
-                    date;
-            }
-
-            if (league !== undefined) {
-                localVarQueryParameter['league'] = league;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day\'s cumulative score as it grew — the deltas between them are the creator\'s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;).
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserDayHistory: async (rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, date: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'rankName' is not null or undefined
-            assertParamExists('getUserDayHistory', 'rankName', rankName)
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('getUserDayHistory', 'region', region)
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('getUserDayHistory', 'numericId', numericId)
-            // verify required parameter 'date' is not null or undefined
-            assertParamExists('getUserDayHistory', 'date', date)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}`
-                .replace('{rank_name}', encodeURIComponent(String(rankName)))
-                .replace('{region}', encodeURIComponent(String(region)))
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)))
-                .replace('{date}', encodeURIComponent(String(date)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve a creator\'s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserHistory: async (rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'rankName' is not null or undefined
-            assertParamExists('getUserHistory', 'rankName', rankName)
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('getUserHistory', 'region', region)
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('getUserHistory', 'numericId', numericId)
-            // verify required parameter 'from' is not null or undefined
-            assertParamExists('getUserHistory', 'from', from)
-            // verify required parameter 'to' is not null or undefined
-            assertParamExists('getUserHistory', 'to', to)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history`
-                .replace('{rank_name}', encodeURIComponent(String(rankName)))
-                .replace('{region}', encodeURIComponent(String(region)))
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (from !== undefined) {
-                localVarQueryParameter['from'] = (from as any instanceof Date) ?
-                    (from as any).toISOString() :
-                    from;
-            }
-
-            if (to !== undefined) {
-                localVarQueryParameter['to'] = (to as any instanceof Date) ?
-                    (to as any).toISOString() :
-                    to;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserLeaderboardsOverTimespan: async (numericId: string, from: string, to: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('getUserLeaderboardsOverTimespan', 'numericId', numericId)
-            // verify required parameter 'from' is not null or undefined
-            assertParamExists('getUserLeaderboardsOverTimespan', 'from', from)
-            // verify required parameter 'to' is not null or undefined
-            assertParamExists('getUserLeaderboardsOverTimespan', 'to', to)
-            const localVarPath = `/webcast/rankings/catalog/anchors/{numeric_id}/rank_names`
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (from !== undefined) {
-                localVarQueryParameter['from'] = (from as any instanceof Date) ?
-                    (from as any).toISOString() :
-                    from;
-            }
-
-            if (to !== undefined) {
-                localVarQueryParameter['to'] = (to as any instanceof Date) ?
-                    (to as any).toISOString() :
-                    to;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserStreams: async (rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'rankName' is not null or undefined
-            assertParamExists('getUserStreams', 'rankName', rankName)
-            // verify required parameter 'region' is not null or undefined
-            assertParamExists('getUserStreams', 'region', region)
-            // verify required parameter 'numericId' is not null or undefined
-            assertParamExists('getUserStreams', 'numericId', numericId)
-            // verify required parameter 'from' is not null or undefined
-            assertParamExists('getUserStreams', 'from', from)
-            // verify required parameter 'to' is not null or undefined
-            assertParamExists('getUserStreams', 'to', to)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams`
-                .replace('{rank_name}', encodeURIComponent(String(rankName)))
-                .replace('{region}', encodeURIComponent(String(region)))
-                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (from !== undefined) {
-                localVarQueryParameter['from'] = (from as any instanceof Date) ?
-                    (from as any).toISOString() :
-                    from;
-            }
-
-            if (to !== undefined) {
-                localVarQueryParameter['to'] = (to as any instanceof Date) ?
-                    (to as any).toISOString() :
-                    to;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Search for users in the rankings data by username or nickname prefix.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} query The username or nickname substring to search for (minimum 3 characters).
-         * @param {number} [limit] Maximum number of results to return (default 1, max 10).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        searchUser: async (query: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'query' is not null or undefined
-            assertParamExists('searchUser', 'query', query)
-            const localVarPath = `/webcast/rankings/catalog/anchors/search`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
-            }
-
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVERankingsApi - functional programming interface
- */
-export const TikTokLIVERankingsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVERankingsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Retrieve the list of dates that have leaderboard data for a given rank type and region.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-         * @param {RankingLeagueName} [league] League level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Required for RANKING_LEAGUE, must not be provided for other rank types.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getAvailableDates(rankName: AvailableWebcastRankName, region: LeaderboardRegion, league?: RankingLeagueName, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AvailableDatesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAvailableDates(rankName, region, league, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getAvailableDates']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Returns the available ranking types and league tiers for each tracked region, based on each leaderboard\'s most recent day of data in the ranking service (boards with no data for several days age out of the catalog).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getAvailableRankings(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AvailableRankingsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAvailableRankings(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getAvailableRankings']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the most recent leaderboard snapshot for a given rank type, region, and date.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-         * @param {string} [date] The UTC date to retrieve the snapshot for (e.g. \&quot;2026-03-09\&quot;). Omitted &#x3D; the board\&#39;s most recent snapshot (matching what the catalog advertises).
-         * @param {RankingLeagueName} [league] Optional league level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Only applicable to RANKING_LEAGUE.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getLeaderboard(rankName: AvailableWebcastRankName, region: LeaderboardRegion, date?: string, league?: RankingLeagueName, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboard(rankName, region, date, league, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getLeaderboard']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day\'s cumulative score as it grew — the deltas between them are the creator\'s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;).
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getUserDayHistory(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, date: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserDayHistoryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUserDayHistory(rankName, region, numericId, date, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getUserDayHistory']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve a creator\'s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getUserHistory(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserHistoryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUserHistory(rankName, region, numericId, from, to, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getUserHistory']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getUserLeaderboardsOverTimespan(numericId: string, from: string, to: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserLeaderboardsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUserLeaderboardsOverTimespan(numericId, from, to, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getUserLeaderboardsOverTimespan']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getUserStreams(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserStreamsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUserStreams(rankName, region, numericId, from, to, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.getUserStreams']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Search for users in the rankings data by username or nickname prefix.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} query The username or nickname substring to search for (minimum 3 characters).
-         * @param {number} [limit] Maximum number of results to return (default 1, max 10).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async searchUser(query: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchUserResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.searchUser(query, limit, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERankingsApi.searchUser']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVERankingsApi - factory interface
- */
-export const TikTokLIVERankingsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVERankingsApiFp(configuration)
-    return {
-        /**
-         * Retrieve the list of dates that have leaderboard data for a given rank type and region.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-         * @param {RankingLeagueName} [league] League level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Required for RANKING_LEAGUE, must not be provided for other rank types.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAvailableDates(rankName: AvailableWebcastRankName, region: LeaderboardRegion, league?: RankingLeagueName, options?: RawAxiosRequestConfig): AxiosPromise<AvailableDatesResponse> {
-            return localVarFp.getAvailableDates(rankName, region, league, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Returns the available ranking types and league tiers for each tracked region, based on each leaderboard\'s most recent day of data in the ranking service (boards with no data for several days age out of the catalog).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAvailableRankings(options?: RawAxiosRequestConfig): AxiosPromise<AvailableRankingsResponse> {
-            return localVarFp.getAvailableRankings(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the most recent leaderboard snapshot for a given rank type, region, and date.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-         * @param {string} [date] The UTC date to retrieve the snapshot for (e.g. \&quot;2026-03-09\&quot;). Omitted &#x3D; the board\&#39;s most recent snapshot (matching what the catalog advertises).
-         * @param {RankingLeagueName} [league] Optional league level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Only applicable to RANKING_LEAGUE.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getLeaderboard(rankName: AvailableWebcastRankName, region: LeaderboardRegion, date?: string, league?: RankingLeagueName, options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardResponse> {
-            return localVarFp.getLeaderboard(rankName, region, date, league, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day\'s cumulative score as it grew — the deltas between them are the creator\'s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;).
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserDayHistory(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, date: string, options?: RawAxiosRequestConfig): AxiosPromise<UserDayHistoryResponse> {
-            return localVarFp.getUserDayHistory(rankName, region, numericId, date, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve a creator\'s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserHistory(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options?: RawAxiosRequestConfig): AxiosPromise<UserHistoryResponse> {
-            return localVarFp.getUserHistory(rankName, region, numericId, from, to, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserLeaderboardsOverTimespan(numericId: string, from: string, to: string, options?: RawAxiosRequestConfig): AxiosPromise<UserLeaderboardsResponse> {
-            return localVarFp.getUserLeaderboardsOverTimespan(numericId, from, to, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {AvailableWebcastRankName} rankName 
-         * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-         * @param {string} numericId TikTok numeric user id of the creator.
-         * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-         * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getUserStreams(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options?: RawAxiosRequestConfig): AxiosPromise<UserStreamsResponse> {
-            return localVarFp.getUserStreams(rankName, region, numericId, from, to, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Search for users in the rankings data by username or nickname prefix.  Requests to catalogue endpoints do NOT count towards normal API limits.
-         * @param {string} query The username or nickname substring to search for (minimum 3 characters).
-         * @param {number} [limit] Maximum number of results to return (default 1, max 10).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        searchUser(query: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<SearchUserResponse> {
-            return localVarFp.searchUser(query, limit, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVERankingsApi - object-oriented interface
- */
-export class TikTokLIVERankingsApi extends BaseAPI {
-    /**
-     * Retrieve the list of dates that have leaderboard data for a given rank type and region.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {AvailableWebcastRankName} rankName 
-     * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-     * @param {RankingLeagueName} [league] League level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Required for RANKING_LEAGUE, must not be provided for other rank types.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getAvailableDates(rankName: AvailableWebcastRankName, region: LeaderboardRegion, league?: RankingLeagueName, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getAvailableDates(rankName, region, league, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Returns the available ranking types and league tiers for each tracked region, based on each leaderboard\'s most recent day of data in the ranking service (boards with no data for several days age out of the catalog).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getAvailableRankings(options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getAvailableRankings(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the most recent leaderboard snapshot for a given rank type, region, and date.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {AvailableWebcastRankName} rankName 
-     * @param {LeaderboardRegion} region The region to query (or \&quot;WW\&quot; for worldwide).
-     * @param {string} [date] The UTC date to retrieve the snapshot for (e.g. \&quot;2026-03-09\&quot;). Omitted &#x3D; the board\&#39;s most recent snapshot (matching what the catalog advertises).
-     * @param {RankingLeagueName} [league] Optional league level filter (e.g. \&quot;D5\&quot;, \&quot;A1\&quot;). Only applicable to RANKING_LEAGUE.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getLeaderboard(rankName: AvailableWebcastRankName, region: LeaderboardRegion, date?: string, league?: RankingLeagueName, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getLeaderboard(rankName, region, date, league, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day\'s cumulative score as it grew — the deltas between them are the creator\'s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {AvailableWebcastRankName} rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;).
-     * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-     * @param {string} numericId TikTok numeric user id of the creator.
-     * @param {string} date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getUserDayHistory(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, date: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getUserDayHistory(rankName, region, numericId, date, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve a creator\'s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {AvailableWebcastRankName} rankName 
-     * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-     * @param {string} numericId TikTok numeric user id of the creator.
-     * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-     * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getUserHistory(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getUserHistory(rankName, region, numericId, from, to, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-     * @param {string} numericId TikTok numeric user id of the creator.
-     * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-     * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getUserLeaderboardsOverTimespan(numericId: string, from: string, to: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getUserLeaderboardsOverTimespan(numericId, from, to, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {AvailableWebcastRankName} rankName 
-     * @param {RankingRegion} region The leaderboard region (e.g. \&quot;US\&quot;).
-     * @param {string} numericId TikTok numeric user id of the creator.
-     * @param {string} from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;).
-     * @param {string} to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getUserStreams(rankName: AvailableWebcastRankName, region: RankingRegion, numericId: string, from: string, to: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).getUserStreams(rankName, region, numericId, from, to, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Search for users in the rankings data by username or nickname prefix.  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param {string} query The username or nickname substring to search for (minimum 3 characters).
-     * @param {number} [limit] Maximum number of results to return (default 1, max 10).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public searchUser(query: string, limit?: number, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERankingsApiFp(this.configuration).searchUser(query, limit, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLIVERoomsApi - axios parameter creator
- */
-export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-         * @param {string} roomId The room ID to fetch the Webcast URL for. Must be a numeric string.
-         * @param {string} [client] The client library identifier. Used for metrics.
-         * @param {string} [cursor] Starting cursor for the webcast connection, if any
-         * @param {string} [userAgent] Override the user agent used for signing and fetching
-         * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-         * @param {WebcastFetchPlatform} [platform] Platform to connect with
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        fetchWebcastURL: async (roomId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('fetchWebcastURL', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/connect`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication jwt_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (client !== undefined) {
-                localVarQueryParameter['client'] = client;
-            }
-
-            if (cursor !== undefined) {
-                localVarQueryParameter['cursor'] = cursor;
-            }
-
-            if (userAgent !== undefined) {
-                localVarQueryParameter['user_agent'] = userAgent;
-            }
-
-            if (clientEnter !== undefined) {
-                localVarQueryParameter['client_enter'] = clientEnter;
-            }
-
-            if (platform !== undefined) {
-                localVarQueryParameter['platform'] = platform;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/protobuf,application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
-         * @param {string} roomId The room ID of the TikTok LIVE session
-         * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomGifts: async (roomId: string, webcastLanguage?: WebcastLanguage, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveRoomGifts', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/gifts`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (webcastLanguage !== undefined) {
-                localVarQueryParameter['webcast_language'] = webcastLanguage;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve TikTok LIVE room information by room ID.
-         * @param {string} roomId The TikTok LIVE room ID.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomInfoByRoomId: async (roomId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveRoomInfoByRoomId', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/room_info`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. `total` is the audience count TikTok reports; `ranks` lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The numeric room ID of the LIVE.
-         * @param {string} anchorId The numeric user ID of the room\&#39;s host.
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomRankings: async (roomId: string, anchorId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('retrieveRoomRankings', 'roomId', roomId)
-            // verify required parameter 'anchorId' is not null or undefined
-            assertParamExists('retrieveRoomRankings', 'anchorId', anchorId)
-            const localVarPath = `/webcast/rooms/{room_id}/rankings`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (anchorId !== undefined) {
-                localVarQueryParameter['anchor_id'] = anchorId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId Room ID
-         * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        sendRoomChat: async (roomId: string, sendRoomChatRequest: SendRoomChatRequest, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'roomId' is not null or undefined
-            assertParamExists('sendRoomChat', 'roomId', roomId)
-            // verify required parameter 'sendRoomChatRequest' is not null or undefined
-            assertParamExists('sendRoomChat', 'sendRoomChatRequest', sendRoomChatRequest)
-            const localVarPath = `/webcast/rooms/{room_id}/chat`
-                .replace('{room_id}', encodeURIComponent(String(roomId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xOauthToken != null) {
-                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
-            }
-            if (xCookieHeader != null) {
-                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(sendRoomChatRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLIVERoomsApi - functional programming interface
- */
-export const TikTokLIVERoomsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLIVERoomsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-         * @param {string} roomId The room ID to fetch the Webcast URL for. Must be a numeric string.
-         * @param {string} [client] The client library identifier. Used for metrics.
-         * @param {string} [cursor] Starting cursor for the webcast connection, if any
-         * @param {string} [userAgent] Override the user agent used for signing and fetching
-         * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-         * @param {WebcastFetchPlatform} [platform] Platform to connect with
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async fetchWebcastURL(roomId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.fetchWebcastURL(roomId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERoomsApi.fetchWebcastURL']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
-         * @param {string} roomId The room ID of the TikTok LIVE session
-         * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomGifts(roomId: string, webcastLanguage?: WebcastLanguage, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RoomGiftsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomGifts(roomId, webcastLanguage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERoomsApi.retrieveRoomGifts']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve TikTok LIVE room information by room ID.
-         * @param {string} roomId The TikTok LIVE room ID.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomInfoByRoomId(roomId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomInfoByRoomIdRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomInfoByRoomId(roomId, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERoomsApi.retrieveRoomInfoByRoomId']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. `total` is the audience count TikTok reports; `ranks` lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The numeric room ID of the LIVE.
-         * @param {string} anchorId The numeric user ID of the room\&#39;s host.
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveRoomRankings(roomId: string, anchorId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomRankingsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomRankings(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERoomsApi.retrieveRoomRankings']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId Room ID
-         * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async sendRoomChat(roomId: string, sendRoomChatRequest: SendRoomChatRequest, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomChatRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.sendRoomChat(roomId, sendRoomChatRequest, xOauthToken, xCookieHeader, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERoomsApi.sendRoomChat']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLIVERoomsApi - factory interface
- */
-export const TikTokLIVERoomsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLIVERoomsApiFp(configuration)
-    return {
-        /**
-         * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-         * @param {string} roomId The room ID to fetch the Webcast URL for. Must be a numeric string.
-         * @param {string} [client] The client library identifier. Used for metrics.
-         * @param {string} [cursor] Starting cursor for the webcast connection, if any
-         * @param {string} [userAgent] Override the user agent used for signing and fetching
-         * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-         * @param {WebcastFetchPlatform} [platform] Platform to connect with
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        fetchWebcastURL(roomId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.fetchWebcastURL(roomId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
-         * @param {string} roomId The room ID of the TikTok LIVE session
-         * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomGifts(roomId: string, webcastLanguage?: WebcastLanguage, options?: RawAxiosRequestConfig): AxiosPromise<RoomGiftsResponse> {
-            return localVarFp.retrieveRoomGifts(roomId, webcastLanguage, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve TikTok LIVE room information by room ID.
-         * @param {string} roomId The TikTok LIVE room ID.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomInfoByRoomId(roomId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomInfoByRoomIdRouteResponse> {
-            return localVarFp.retrieveRoomInfoByRoomId(roomId, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. `total` is the audience count TikTok reports; `ranks` lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId The numeric room ID of the LIVE.
-         * @param {string} anchorId The numeric user ID of the room\&#39;s host.
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveRoomRankings(roomId: string, anchorId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomRankingsResponse> {
-            return localVarFp.retrieveRoomRankings(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-         * @param {string} roomId Room ID
-         * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
-         * @param {string} [xOauthToken] OAuth access token for session resolution
-         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        sendRoomChat(roomId: string, sendRoomChatRequest: SendRoomChatRequest, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomChatRouteResponse> {
-            return localVarFp.sendRoomChat(roomId, sendRoomChatRequest, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLIVERoomsApi - object-oriented interface
- */
-export class TikTokLIVERoomsApi extends BaseAPI {
-    /**
-     * Fetch the WebSocket URL & first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.  With a JWT, encode the session in the JWT instead (`websockets.config.oauthToken`, or `sessionId` and `ttTargetIdc`); a JWT request may not send these headers. The `mobile` platform requires a session.
-     * @param {string} roomId The room ID to fetch the Webcast URL for. Must be a numeric string.
-     * @param {string} [client] The client library identifier. Used for metrics.
-     * @param {string} [cursor] Starting cursor for the webcast connection, if any
-     * @param {string} [userAgent] Override the user agent used for signing and fetching
-     * @param {boolean} [clientEnter] Whether the client enters a room after connecting, or if it\&#39;s done by query parameters
-     * @param {WebcastFetchPlatform} [platform] Platform to connect with
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public fetchWebcastURL(roomId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERoomsApiFp(this.configuration).fetchWebcastURL(roomId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
-     * @param {string} roomId The room ID of the TikTok LIVE session
-     * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomGifts(roomId: string, webcastLanguage?: WebcastLanguage, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERoomsApiFp(this.configuration).retrieveRoomGifts(roomId, webcastLanguage, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve TikTok LIVE room information by room ID.
-     * @param {string} roomId The TikTok LIVE room ID.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomInfoByRoomId(roomId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERoomsApiFp(this.configuration).retrieveRoomInfoByRoomId(roomId, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. `total` is the audience count TikTok reports; `ranks` lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId The numeric room ID of the LIVE.
-     * @param {string} anchorId The numeric user ID of the room\&#39;s host.
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveRoomRankings(roomId: string, anchorId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERoomsApiFp(this.configuration).retrieveRoomRankings(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
-     * @param {string} roomId Room ID
-     * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
-     * @param {string} [xOauthToken] OAuth access token for session resolution
-     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public sendRoomChat(roomId: string, sendRoomChatRequest: SendRoomChatRequest, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
-        return TikTokLIVERoomsApiFp(this.configuration).sendRoomChat(roomId, sendRoomChatRequest, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TikTokLinksApi - axios parameter creator
- */
-export const TikTokLinksApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read.
-         * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        resolveTikTokShortLink: async (url: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'url' is not null or undefined
-            assertParamExists('resolveTikTokShortLink', 'url', url)
-            const localVarPath = `/tiktok/links/resolve`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (url !== undefined) {
-                localVarQueryParameter['url'] = url;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokLinksApi - functional programming interface
- */
-export const TikTokLinksApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokLinksApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read.
-         * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async resolveTikTokShortLink(url: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResolveTikTokShortLinkResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.resolveTikTokShortLink(url, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokLinksApi.resolveTikTokShortLink']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokLinksApi - factory interface
- */
-export const TikTokLinksApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokLinksApiFp(configuration)
-    return {
-        /**
-         * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read.
-         * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        resolveTikTokShortLink(url: string, options?: RawAxiosRequestConfig): AxiosPromise<ResolveTikTokShortLinkResponse> {
-            return localVarFp.resolveTikTokShortLink(url, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokLinksApi - object-oriented interface
- */
-export class TikTokLinksApi extends BaseAPI {
-    /**
-     * Resolve a TikTok short link, such as a vm.tiktok.com or vt.tiktok.com share link, to the full TikTok URL it points at. Only the URL is resolved: nothing about the video, user or page behind it is read.
-     * @param {string} url The TikTok short link to resolve, e.g. https://vm.tiktok.com/ZMabc123/ or https://www.tiktok.com/t/ZTabc123/.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public resolveTikTokShortLink(url: string, options?: RawAxiosRequestConfig) {
-        return TikTokLinksApiFp(this.configuration).resolveTikTokShortLink(url, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
  * TikTokOAuthApi - axios parameter creator
  */
 export const TikTokOAuthApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+         * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
          * @param {ExchangeTokenRequest} exchangeTokenRequest Token request parameters
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -11775,7 +3839,7 @@ export const TikTokOAuthApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TikTokOAuthApiAxiosParamCreator(configuration)
     return {
         /**
-         * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+         * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
          * @param {ExchangeTokenRequest} exchangeTokenRequest Token request parameters
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -11856,7 +3920,7 @@ export const TikTokOAuthApiFactory = function (configuration?: Configuration, ba
     const localVarFp = TikTokOAuthApiFp(configuration)
     return {
         /**
-         * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+         * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
          * @param {ExchangeTokenRequest} exchangeTokenRequest Token request parameters
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -11917,7 +3981,7 @@ export const TikTokOAuthApiFactory = function (configuration?: Configuration, ba
  */
 export class TikTokOAuthApi extends BaseAPI {
     /**
-     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
      * @param {ExchangeTokenRequest} exchangeTokenRequest Token request parameters
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -12749,7 +4813,7 @@ export const TikTokSigningApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+         * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
          * @param {SignTikTokUrlBody} signTikTokUrlBody Config for the signature generation
          * @param {string} [client] The TikTokLive client making the request
          * @param {*} [options] Override http request option.
@@ -12877,7 +4941,7 @@ export const TikTokSigningApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+         * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
          * @param {SignTikTokUrlBody} signTikTokUrlBody Config for the signature generation
          * @param {string} [client] The TikTokLive client making the request
          * @param {*} [options] Override http request option.
@@ -12955,7 +5019,7 @@ export const TikTokSigningApiFactory = function (configuration?: Configuration, 
             return localVarFp.decryptTikTokXGnarly(decryptXGnarlyBody, version, options).then((request) => request(axios, basePath));
         },
         /**
-         * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+         * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
          * @param {SignTikTokUrlBody} signTikTokUrlBody Config for the signature generation
          * @param {string} [client] The TikTokLive client making the request
          * @param {*} [options] Override http request option.
@@ -13034,7 +5098,7 @@ export class TikTokSigningApi extends BaseAPI {
     }
 
     /**
-     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+     * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param {SignTikTokUrlBody} signTikTokUrlBody Config for the signature generation
      * @param {string} [client] The TikTokLive client making the request
      * @param {*} [options] Override http request option.
@@ -13045,351 +5109,6 @@ export class TikTokSigningApi extends BaseAPI {
     }
 }
 
-
-
-/**
- * TikTokSoundsApi - axios parameter creator
- */
-export const TikTokSoundsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
-         * @param {string} soundId The numeric TikTok sound ID.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveTikTokSound: async (soundId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'soundId' is not null or undefined
-            assertParamExists('retrieveTikTokSound', 'soundId', soundId)
-            const localVarPath = `/tiktok/sounds/{sound_id}`
-                .replace('{sound_id}', encodeURIComponent(String(soundId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
-         * @param {string} soundId The numeric TikTok sound ID.
-         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveTikTokSoundVideos: async (soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'soundId' is not null or undefined
-            assertParamExists('retrieveTikTokSoundVideos', 'soundId', soundId)
-            const localVarPath = `/tiktok/sounds/{sound_id}/videos`
-                .replace('{sound_id}', encodeURIComponent(String(soundId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            if (xCaptionSource != null) {
-                localVarHeaderParameter['x-caption-source'] = String(xCaptionSource);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokSoundsApi - functional programming interface
- */
-export const TikTokSoundsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokSoundsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
-         * @param {string} soundId The numeric TikTok sound ID.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveTikTokSound(soundId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokSoundResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokSound(soundId, xImageSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokSoundsApi.retrieveTikTokSound']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
-         * @param {string} soundId The numeric TikTok sound ID.
-         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveTikTokSoundVideos(soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokSoundVideosResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokSoundVideos(soundId, page, xImageSource, xCaptionSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokSoundsApi.retrieveTikTokSoundVideos']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokSoundsApi - factory interface
- */
-export const TikTokSoundsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokSoundsApiFp(configuration)
-    return {
-        /**
-         * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
-         * @param {string} soundId The numeric TikTok sound ID.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveTikTokSound(soundId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokSoundResponse> {
-            return localVarFp.retrieveTikTokSound(soundId, xImageSource, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
-         * @param {string} soundId The numeric TikTok sound ID.
-         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveTikTokSoundVideos(soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokSoundVideosResponse> {
-            return localVarFp.retrieveTikTokSoundVideos(soundId, page, xImageSource, xCaptionSource, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokSoundsApi - object-oriented interface
- */
-export class TikTokSoundsApi extends BaseAPI {
-    /**
-     * Retrieve a TikTok sound by its numeric sound ID: title, author, duration, covers, audio URL and how many videos use it.
-     * @param {string} soundId The numeric TikTok sound ID.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveTikTokSound(soundId: string, xImageSource?: RouteImageSource, options?: RawAxiosRequestConfig) {
-        return TikTokSoundsApiFp(this.configuration).retrieveTikTokSound(soundId, xImageSource, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the videos that use a TikTok sound, by its numeric sound ID. The first page is open to any API key; later pages require the Business plan.
-     * @param {string} soundId The numeric TikTok sound ID.
-     * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {RetrieveTikTokSoundVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveTikTokSoundVideos(soundId: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokSoundVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig) {
-        return TikTokSoundsApiFp(this.configuration).retrieveTikTokSoundVideos(soundId, page, xImageSource, xCaptionSource, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-export const RetrieveTikTokSoundVideosXCaptionSourceEnum = {
-    Origin: 'ORIGIN',
-    Cdn: 'CDN',
-    CdnCname: 'CDN_CNAME',
-} as const;
-export type RetrieveTikTokSoundVideosXCaptionSourceEnum = typeof RetrieveTikTokSoundVideosXCaptionSourceEnum[keyof typeof RetrieveTikTokSoundVideosXCaptionSourceEnum];
-
-
-/**
- * TikTokTagsApi - axios parameter creator
- */
-export const TikTokTagsApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
-         * @param {string} hashtag The hashtag, with or without its #.
-         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveTikTokTagVideos: async (hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'hashtag' is not null or undefined
-            assertParamExists('retrieveTikTokTagVideos', 'hashtag', hashtag)
-            const localVarPath = `/tiktok/tags/{hashtag}/videos`
-                .replace('{hashtag}', encodeURIComponent(String(hashtag)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            if (page !== undefined) {
-                localVarQueryParameter['page'] = page;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            if (xImageSource != null) {
-                localVarHeaderParameter['x-image-source'] = typeof xImageSource === 'string'
-                    ? xImageSource
-                    : JSON.stringify(xImageSource, replaceWithSerializableTypeIfNeeded);
-            }
-            if (xCaptionSource != null) {
-                localVarHeaderParameter['x-caption-source'] = String(xCaptionSource);
-            }
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokTagsApi - functional programming interface
- */
-export const TikTokTagsApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokTagsApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
-         * @param {string} hashtag The hashtag, with or without its #.
-         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveTikTokTagVideos(hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokTagVideosResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokTagVideos(hashtag, page, xImageSource, xCaptionSource, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokTagsApi.retrieveTikTokTagVideos']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokTagsApi - factory interface
- */
-export const TikTokTagsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokTagsApiFp(configuration)
-    return {
-        /**
-         * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
-         * @param {string} hashtag The hashtag, with or without its #.
-         * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-         * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveTikTokTagVideos(hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokTagVideosResponse> {
-            return localVarFp.retrieveTikTokTagVideos(hashtag, page, xImageSource, xCaptionSource, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokTagsApi - object-oriented interface
- */
-export class TikTokTagsApi extends BaseAPI {
-    /**
-     * Retrieve the videos under a TikTok hashtag, by the hashtag\'s name. The first page is open to any API key; later pages require the Business plan.
-     * @param {string} hashtag The hashtag, with or without its #.
-     * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
-     * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {RetrieveTikTokTagVideosXCaptionSourceEnum} [xCaptionSource] Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME).
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveTikTokTagVideos(hashtag: string, page?: number, xImageSource?: RouteImageSource, xCaptionSource?: RetrieveTikTokTagVideosXCaptionSourceEnum, options?: RawAxiosRequestConfig) {
-        return TikTokTagsApiFp(this.configuration).retrieveTikTokTagVideos(hashtag, page, xImageSource, xCaptionSource, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-export const RetrieveTikTokTagVideosXCaptionSourceEnum = {
-    Origin: 'ORIGIN',
-    Cdn: 'CDN',
-    CdnCname: 'CDN_CNAME',
-} as const;
-export type RetrieveTikTokTagVideosXCaptionSourceEnum = typeof RetrieveTikTokTagVideosXCaptionSourceEnum[keyof typeof RetrieveTikTokTagVideosXCaptionSourceEnum];
 
 
 /**
@@ -13686,6 +5405,45 @@ export const TikTokUsersApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
+         * Find a TikTok user\'s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: `US`, `EU` or `ROW` (rest of world). Requires the Business Premium Routes add-on.
+         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokUserRegion: async (uniqueId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'uniqueId' is not null or undefined
+            assertParamExists('retrieveTikTokUserRegion', 'uniqueId', uniqueId)
+            const localVarPath = `/tiktok/users/{unique_id}/profile/region`
+                .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
          * @param {string} uniqueId The unique ID (handle) of the TikTok user.
          * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
@@ -13926,7 +5684,7 @@ export const TikTokUsersApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
          * @param {string} query The handle or display name text to search for: 3 to 256 characters.
          * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
          * @param {*} [options] Override http request option.
@@ -14064,6 +5822,18 @@ export const TikTokUsersApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Find a TikTok user\'s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: `US`, `EU` or `ROW` (rest of world). Requires the Business Premium Routes add-on.
+         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveTikTokUserRegion(uniqueId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveTikTokUserRegionResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveTikTokUserRegion(uniqueId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokUsersApi.retrieveTikTokUserRegion']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
          * @param {string} uniqueId The unique ID (handle) of the TikTok user.
          * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
@@ -14133,7 +5903,7 @@ export const TikTokUsersApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
          * @param {string} query The handle or display name text to search for: 3 to 256 characters.
          * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
          * @param {*} [options] Override http request option.
@@ -14219,6 +5989,15 @@ export const TikTokUsersApiFactory = function (configuration?: Configuration, ba
             return localVarFp.retrieveTikTokUserProfileCrawled(uniqueId, xImageSource, options).then((request) => request(axios, basePath));
         },
         /**
+         * Find a TikTok user\'s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: `US`, `EU` or `ROW` (rest of world). Requires the Business Premium Routes add-on.
+         * @param {string} uniqueId The unique ID (handle) of the TikTok user.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveTikTokUserRegion(uniqueId: string, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveTikTokUserRegionResponse> {
+            return localVarFp.retrieveTikTokUserRegion(uniqueId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
          * @param {string} uniqueId The unique ID (handle) of the TikTok user.
          * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
@@ -14273,7 +6052,7 @@ export const TikTokUsersApiFactory = function (configuration?: Configuration, ba
             return localVarFp.retrieveTikTokUsersCatalogUsername(uniqueId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+         * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
          * @param {string} query The handle or display name text to search for: 3 to 256 characters.
          * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
          * @param {*} [options] Override http request option.
@@ -14360,6 +6139,16 @@ export class TikTokUsersApi extends BaseAPI {
     }
 
     /**
+     * Find a TikTok user\'s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: `US`, `EU` or `ROW` (rest of world). Requires the Business Premium Routes add-on.
+     * @param {string} uniqueId The unique ID (handle) of the TikTok user.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveTikTokUserRegion(uniqueId: string, options?: RawAxiosRequestConfig) {
+        return TikTokUsersApiFp(this.configuration).retrieveTikTokUserRegion(uniqueId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
      * @param {string} uniqueId The unique ID (handle) of the TikTok user.
      * @param {number} [page] Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan.
@@ -14419,7 +6208,7 @@ export class TikTokUsersApi extends BaseAPI {
     }
 
     /**
-     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog\'s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by `match`: the handle (`unique_id`, the default) or the display name (`nickname`). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
      * @param {string} query The handle or display name text to search for: 3 to 256 characters.
      * @param {UserCatalogSearchMatch} [match] The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;.
      * @param {*} [options] Override http request option.
@@ -14938,185 +6727,5 @@ export const RetrieveTikTokVideoDetailedXCaptionSourceEnum = {
     CdnCname: 'CDN_CNAME',
 } as const;
 export type RetrieveTikTokVideoDetailedXCaptionSourceEnum = typeof RetrieveTikTokVideoDetailedXCaptionSourceEnum[keyof typeof RetrieveTikTokVideoDetailedXCaptionSourceEnum];
-
-
-/**
- * TikTokWebSocketAPIApi - axios parameter creator
- */
-export const TikTokWebSocketAPIApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Retrieve the currently connected WebSocket clients for your account.
-         * @param {number} accountId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getWebSockets: async (accountId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('getWebSockets', 'accountId', accountId)
-            const localVarPath = `/webcast/websockets/{account_id}`
-                .replace('{account_id}', encodeURIComponent(String(accountId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Retrieve the currently connected WebSocket clients for your account.
-         * @param {number} accountId 
-         * @param {string} websocketId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebSocketState: async (accountId: number, websocketId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'accountId' is not null or undefined
-            assertParamExists('retrieveWebSocketState', 'accountId', accountId)
-            // verify required parameter 'websocketId' is not null or undefined
-            assertParamExists('retrieveWebSocketState', 'websocketId', websocketId)
-            const localVarPath = `/webcast/websockets/{account_id}/{websocket_id}`
-                .replace('{account_id}', encodeURIComponent(String(accountId)))
-                .replace('{websocket_id}', encodeURIComponent(String(websocketId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication api_key_query required
-            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
-
-            // authentication api_key_header required
-            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TikTokWebSocketAPIApi - functional programming interface
- */
-export const TikTokWebSocketAPIApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TikTokWebSocketAPIApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * Retrieve the currently connected WebSocket clients for your account.
-         * @param {number} accountId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getWebSockets(accountId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveWebSocketsRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getWebSockets(accountId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokWebSocketAPIApi.getWebSockets']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Retrieve the currently connected WebSocket clients for your account.
-         * @param {number} accountId 
-         * @param {string} websocketId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async retrieveWebSocketState(accountId: number, websocketId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveWebSocketRouteResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebSocketState(accountId, websocketId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TikTokWebSocketAPIApi.retrieveWebSocketState']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TikTokWebSocketAPIApi - factory interface
- */
-export const TikTokWebSocketAPIApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TikTokWebSocketAPIApiFp(configuration)
-    return {
-        /**
-         * Retrieve the currently connected WebSocket clients for your account.
-         * @param {number} accountId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getWebSockets(accountId: number, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveWebSocketsRouteResponse> {
-            return localVarFp.getWebSockets(accountId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Retrieve the currently connected WebSocket clients for your account.
-         * @param {number} accountId 
-         * @param {string} websocketId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        retrieveWebSocketState(accountId: number, websocketId: string, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveWebSocketRouteResponse> {
-            return localVarFp.retrieveWebSocketState(accountId, websocketId, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TikTokWebSocketAPIApi - object-oriented interface
- */
-export class TikTokWebSocketAPIApi extends BaseAPI {
-    /**
-     * Retrieve the currently connected WebSocket clients for your account.
-     * @param {number} accountId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public getWebSockets(accountId: number, options?: RawAxiosRequestConfig) {
-        return TikTokWebSocketAPIApiFp(this.configuration).getWebSockets(accountId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Retrieve the currently connected WebSocket clients for your account.
-     * @param {number} accountId 
-     * @param {string} websocketId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public retrieveWebSocketState(accountId: number, websocketId: string, options?: RawAxiosRequestConfig) {
-        return TikTokWebSocketAPIApiFp(this.configuration).retrieveWebSocketState(accountId, websocketId, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
 
 

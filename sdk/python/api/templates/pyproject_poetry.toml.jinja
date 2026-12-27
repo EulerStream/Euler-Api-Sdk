@@ -7,12 +7,12 @@
 [tool.poetry]
 name = "{{ project_name }}"
 version = "{{ package_version | in_double_quote_literal }}"
-description = "TikTok API SDK for Python. Typed sync and async client for the EulerStream TikTok API: user profiles, videos, OAuth, request signing and captcha solving, plus the full TikTok LIVE API for real-time chat, gifts, rooms, rankings, alerts and moderation."
+description = "TikTok API SDK for Python. Typed sync and async client for the EulerStream TikTok API: user profiles, videos, comments, search, sounds, hashtags, OAuth, request signing and captcha solving."
 authors = ["EulerStream"]
 license = "MIT"
 readme = "README.md"
 homepage = "https://www.eulerstream.com"
-repository = "https://github.com/EulerStream/TikTok-Api-Sdk"
+repository = "https://github.com/EulerStream/Euler-Api-Sdk"
 documentation = "https://www.eulerstream.com/docs/intro"
 keywords = [
     "tiktok",
@@ -24,6 +24,10 @@ keywords = [
     "tiktok api client",
     "tiktok user api",
     "tiktok video api",
+    "tiktok search api",
+    "tiktok comments",
+    "tiktok hashtag",
+    "tiktok sounds",
     "tiktok oauth",
     "tiktok signing",
     "tiktok captcha",
@@ -31,8 +35,6 @@ keywords = [
     "tiktok scraper",
     "tiktok data",
     "unofficial tiktok api",
-    "tiktok live",
-    "tiktok live api",
     "eulerstream",
     "euler stream",
     "api",
@@ -49,7 +51,6 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "Topic :: Communications :: Chat",
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Multimedia :: Video",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -71,8 +72,8 @@ include = [
 "OpenAPI Reference" = "https://www.eulerstream.com/docs/openapi"
 "Pricing" = "https://www.eulerstream.com/pricing"
 "Discord" = "https://www.eulerstream.com/discord"
-"Repository" = "https://github.com/EulerStream/TikTok-Api-Sdk"
-"Issues" = "https://github.com/EulerStream/TikTok-Api-Sdk/issues"
+"Repository" = "https://github.com/EulerStream/Euler-Api-Sdk"
+"Issues" = "https://github.com/EulerStream/Euler-Api-Sdk/issues"
 
 [tool.poetry.dependencies]
 python = "^3.11"

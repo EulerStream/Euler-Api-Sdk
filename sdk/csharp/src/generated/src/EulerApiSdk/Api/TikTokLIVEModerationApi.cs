@@ -1028,8 +1028,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/sensitive-words"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/sensitive-words");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/sensitive-words"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/sensitive-words");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -1098,7 +1098,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/sensitive-words", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/sensitive-words", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1118,7 +1118,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorAddSensitiveWordDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/sensitive-words", uriBuilderLocalVar.Path, word, secAnchorId, roomId, xOauthToken, xCookieHeader);
+                OnErrorAddSensitiveWordDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/sensitive-words", uriBuilderLocalVar.Path, word, secAnchorId, roomId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorAddSensitiveWord(e);
                 throw;
             }
@@ -1471,8 +1471,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/sensitive-words"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/sensitive-words");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/sensitive-words"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/sensitive-words");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -1541,7 +1541,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/sensitive-words", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/sensitive-words", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1561,7 +1561,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorDeleteSensitiveWordDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/sensitive-words", uriBuilderLocalVar.Path, wordId, secAnchorId, roomId, xOauthToken, xCookieHeader);
+                OnErrorDeleteSensitiveWordDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/sensitive-words", uriBuilderLocalVar.Path, wordId, secAnchorId, roomId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorDeleteSensitiveWord(e);
                 throw;
             }
@@ -1904,8 +1904,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/sensitive-words"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/sensitive-words");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/sensitive-words"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/sensitive-words");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -1973,7 +1973,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/sensitive-words", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/sensitive-words", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1993,7 +1993,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorGetSensitiveWordsDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/sensitive-words", uriBuilderLocalVar.Path, secAnchorId, roomId, xOauthToken, xCookieHeader);
+                OnErrorGetSensitiveWordsDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/sensitive-words", uriBuilderLocalVar.Path, secAnchorId, roomId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorGetSensitiveWords(e);
                 throw;
             }
@@ -2346,8 +2346,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/bans"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/bans");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/bans"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/bans");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -2418,7 +2418,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/bans", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/bans", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -2438,7 +2438,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorKickRoomUserDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/bans", uriBuilderLocalVar.Path, roomId, tiktokUserId, commentMsgId, xOauthToken, xCookieHeader);
+                OnErrorKickRoomUserDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/bans", uriBuilderLocalVar.Path, roomId, tiktokUserId, commentMsgId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorKickRoomUser(e);
                 throw;
             }
@@ -2793,8 +2793,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/mutes"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/mutes");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/mutes"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/mutes");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -2868,7 +2868,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/mutes", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/mutes", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -2888,7 +2888,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorMuteRoomUserDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/mutes", uriBuilderLocalVar.Path, roomId, userId, duration, commentMsgId, xOauthToken, xCookieHeader);
+                OnErrorMuteRoomUserDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/mutes", uriBuilderLocalVar.Path, roomId, userId, duration, commentMsgId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorMuteRoomUser(e);
                 throw;
             }
@@ -3227,8 +3227,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/bans"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/bans");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/bans"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/bans");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -3297,7 +3297,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/bans", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/bans", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -3317,7 +3317,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveRoomBannedUsersDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/bans", uriBuilderLocalVar.Path, roomId, page, xOauthToken, xCookieHeader);
+                OnErrorRetrieveRoomBannedUsersDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/bans", uriBuilderLocalVar.Path, roomId, page, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorRetrieveRoomBannedUsers(e);
                 throw;
             }
@@ -3662,8 +3662,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/mutes"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/mutes");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/mutes"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/mutes");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -3745,7 +3745,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/mutes", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/mutes", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -3765,7 +3765,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveRoomMutedUsersDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/mutes", uriBuilderLocalVar.Path, roomId, page, xOauthToken, xCookieHeader, xImageSource);
+                OnErrorRetrieveRoomMutedUsersDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/mutes", uriBuilderLocalVar.Path, roomId, page, xOauthToken, xCookieHeader, xImageSource);
                 Events.ExecuteOnErrorRetrieveRoomMutedUsers(e);
                 throw;
             }
@@ -4104,8 +4104,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/toggle_comments"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/toggle_comments");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/toggle_comments"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/toggle_comments");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -4173,7 +4173,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/toggle_comments", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/toggle_comments", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -4193,7 +4193,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorToggleRoomCommentsDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/toggle_comments", uriBuilderLocalVar.Path, roomId, enabled, xOauthToken, xCookieHeader);
+                OnErrorToggleRoomCommentsDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/toggle_comments", uriBuilderLocalVar.Path, roomId, enabled, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorToggleRoomComments(e);
                 throw;
             }
@@ -4536,8 +4536,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/bans"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/bans");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/bans"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/bans");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -4605,7 +4605,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/bans", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/bans", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -4625,7 +4625,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorUnbanRoomUserDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/bans", uriBuilderLocalVar.Path, roomId, tiktokUserId, xOauthToken, xCookieHeader);
+                OnErrorUnbanRoomUserDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/bans", uriBuilderLocalVar.Path, roomId, tiktokUserId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorUnbanRoomUser(e);
                 throw;
             }
@@ -4968,8 +4968,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/moderation/mutes"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/moderation/mutes");
+                        ? "/tiktok/live/rooms/{room_id}/moderation/mutes"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/moderation/mutes");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -5037,7 +5037,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/moderation/mutes", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/moderation/mutes", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -5057,7 +5057,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorUnmuteRoomUserDefaultImplementation(e, "/webcast/rooms/{room_id}/moderation/mutes", uriBuilderLocalVar.Path, roomId, userId, xOauthToken, xCookieHeader);
+                OnErrorUnmuteRoomUserDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/moderation/mutes", uriBuilderLocalVar.Path, roomId, userId, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorUnmuteRoomUser(e);
                 throw;
             }

@@ -493,8 +493,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/gifts/catalog"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/gifts/catalog");
+                        ? "/tiktok/live/gifts/catalog"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/gifts/catalog");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -549,7 +549,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/gifts/catalog", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/gifts/catalog", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -569,7 +569,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorListWebcastGiftsDefaultImplementation(e, "/webcast/gifts/catalog", uriBuilderLocalVar.Path, pageSize, pageNumber, orderBy, ascending);
+                OnErrorListWebcastGiftsDefaultImplementation(e, "/tiktok/live/gifts/catalog", uriBuilderLocalVar.Path, pageSize, pageNumber, orderBy, ascending);
                 Events.ExecuteOnErrorListWebcastGifts(e);
                 throw;
             }
@@ -869,8 +869,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/gifts/catalog/{gift_id}"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/gifts/catalog/{gift_id}");
+                        ? "/tiktok/live/gifts/catalog/{gift_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/gifts/catalog/{gift_id}");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bgift_id%7D", Uri.EscapeDataString(giftId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -912,7 +912,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/gifts/catalog/{gift_id}", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/gifts/catalog/{gift_id}", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -932,7 +932,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveWebcastGiftDefaultImplementation(e, "/webcast/gifts/catalog/{gift_id}", uriBuilderLocalVar.Path, giftId);
+                OnErrorRetrieveWebcastGiftDefaultImplementation(e, "/tiktok/live/gifts/catalog/{gift_id}", uriBuilderLocalVar.Path, giftId);
                 Events.ExecuteOnErrorRetrieveWebcastGift(e);
                 throw;
             }
@@ -1257,8 +1257,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/gifts"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/gifts");
+                        ? "/tiktok/live/gifts"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/gifts");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -1310,7 +1310,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/gifts", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/gifts", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1330,7 +1330,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveWebcastGiftsDefaultImplementation(e, "/webcast/gifts", uriBuilderLocalVar.Path, region, webcastLanguage, redirect);
+                OnErrorRetrieveWebcastGiftsDefaultImplementation(e, "/tiktok/live/gifts", uriBuilderLocalVar.Path, region, webcastLanguage, redirect);
                 Events.ExecuteOnErrorRetrieveWebcastGifts(e);
                 throw;
             }
@@ -1643,8 +1643,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/gifts/catalog/search"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/gifts/catalog/search");
+                        ? "/tiktok/live/gifts/catalog/search"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/gifts/catalog/search");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -1689,7 +1689,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/gifts/catalog/search", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/gifts/catalog/search", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1709,7 +1709,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorSearchWebcastGiftsDefaultImplementation(e, "/webcast/gifts/catalog/search", uriBuilderLocalVar.Path, query);
+                OnErrorSearchWebcastGiftsDefaultImplementation(e, "/tiktok/live/gifts/catalog/search", uriBuilderLocalVar.Path, query);
                 Events.ExecuteOnErrorSearchWebcastGifts(e);
                 throw;
             }

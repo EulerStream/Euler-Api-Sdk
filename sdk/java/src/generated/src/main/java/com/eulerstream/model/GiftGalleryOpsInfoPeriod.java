@@ -48,7 +48,7 @@ import com.eulerstream.JSON;
 /**
  * Unix seconds; both 0 when there is no campaign.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class GiftGalleryOpsInfoPeriod {
   public static final String SERIALIZED_NAME_STARTS_AT_S = "starts_at_s";
   @SerializedName(SERIALIZED_NAME_STARTS_AT_S)

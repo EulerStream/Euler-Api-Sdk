@@ -1,7 +1,7 @@
 {
   "name": "tiktok-api-sdk",
   "version": "0.0.0",
-  "description": "TikTok API SDK for Node.js & TypeScript. Typed client for the EulerStream TikTok API: user profiles, videos, OAuth, request signing and captcha solving, plus the full TikTok LIVE API for real-time chat, gifts, rooms, rankings, alerts and moderation.",
+  "description": "TikTok API SDK for Node.js & TypeScript. Typed client for the EulerStream TikTok API: user profiles, videos, comments, search, sounds, hashtags, OAuth, request signing and captcha solving.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "type": "module",
@@ -20,11 +20,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EulerStream/TikTok-Api-Sdk.git",
+    "url": "git+https://github.com/EulerStream/Euler-Api-Sdk.git",
     "directory": "sdk/typescript/api"
   },
   "bugs": {
-    "url": "https://github.com/EulerStream/TikTok-Api-Sdk/issues"
+    "url": "https://github.com/EulerStream/Euler-Api-Sdk/issues"
   },
   "keywords": [
     "tiktok",
@@ -36,6 +36,10 @@
     "tiktok api client",
     "tiktok user api",
     "tiktok video api",
+    "tiktok search api",
+    "tiktok comments",
+    "tiktok hashtag",
+    "tiktok sounds",
     "tiktok oauth",
     "tiktok signing",
     "tiktok captcha",
@@ -43,8 +47,6 @@
     "tiktok scraper",
     "tiktok data",
     "unofficial tiktok api",
-    "tiktok live",
-    "tiktok live api",
     "messages api",
     "unofficial api",
     "oauth",
@@ -53,9 +55,7 @@
     "scraper",
     "signature",
     "automation",
-    "tiktok-live",
     "tiktok-comment",
-    "live",
     "eulerstream",
     "euler stream",
     "api",

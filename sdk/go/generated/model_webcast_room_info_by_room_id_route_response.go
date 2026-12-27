@@ -28,6 +28,8 @@ type WebcastRoomInfoByRoomIdRouteResponse struct {
 	// Which source produced `data`. `CACHE` means the room came from the cache.
 	Source NullableRoomInfoFetchApiRoute `json:"source"`
 	Data NullableStableTikTokLiveUser `json:"data"`
+	// Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer's `code` is then 403, or 451 where the region is the cause.
+	Detail *ConnectRefusalDetail `json:"detail,omitempty"`
 }
 
 type _WebcastRoomInfoByRoomIdRouteResponse WebcastRoomInfoByRoomIdRouteResponse
@@ -210,6 +212,38 @@ func (o *WebcastRoomInfoByRoomIdRouteResponse) SetData(v StableTikTokLiveUser) {
 	o.Data.Set(&v)
 }
 
+// GetDetail returns the Detail field value if set, zero value otherwise.
+func (o *WebcastRoomInfoByRoomIdRouteResponse) GetDetail() ConnectRefusalDetail {
+	if o == nil || IsNil(o.Detail) {
+		var ret ConnectRefusalDetail
+		return ret
+	}
+	return *o.Detail
+}
+
+// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebcastRoomInfoByRoomIdRouteResponse) GetDetailOk() (*ConnectRefusalDetail, bool) {
+	if o == nil || IsNil(o.Detail) {
+		return nil, false
+	}
+	return o.Detail, true
+}
+
+// HasDetail returns a boolean if a field has been set.
+func (o *WebcastRoomInfoByRoomIdRouteResponse) HasDetail() bool {
+	if o != nil && !IsNil(o.Detail) {
+		return true
+	}
+
+	return false
+}
+
+// SetDetail gets a reference to the given ConnectRefusalDetail and assigns it to the Detail field.
+func (o *WebcastRoomInfoByRoomIdRouteResponse) SetDetail(v ConnectRefusalDetail) {
+	o.Detail = &v
+}
+
 func (o WebcastRoomInfoByRoomIdRouteResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -228,6 +262,9 @@ func (o WebcastRoomInfoByRoomIdRouteResponse) ToMap() (map[string]interface{}, e
 	toSerialize["routes_attempted"] = o.RoutesAttempted
 	toSerialize["source"] = o.Source.Get()
 	toSerialize["data"] = o.Data.Get()
+	if !IsNil(o.Detail) {
+		toSerialize["detail"] = o.Detail
+	}
 	return toSerialize, nil
 }
 

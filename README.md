@@ -1,23 +1,24 @@
-# TikTok API & TikTok LIVE API SDK (Unofficial)
+# Euler Stream API SDK: TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay & Whatnot (Unofficial)
 
-The [TikTok API](https://www.eulerstream.com/) SDK gives you typed clients for TikTok **user profiles, videos, OAuth, request signing and captcha solving**, plus the complete **TikTok LIVE API**: connect to any TikTok LIVE stream and receive real-time chat messages, gifts, likes, follows, shares, viewer counts, room stats and PK battles over a single managed WebSocket. Official SDKs for Node.js/TypeScript, Python, C#, Java and Go. Powered by [EulerStream](https://www.eulerstream.com), the managed backend behind the popular [`TikTokLive`](https://github.com/isaackogan/TikTokLive) library.
+The official SDKs for the [Euler Stream API](https://www.eulerstream.com/): one API key and one typed client for **TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot**. Check who is live, read room info and viewer counts, look up creators and sellers, search TikTok, and receive TikTok LIVE chat, gifts, likes and follows in real time. Available for Node.js/TypeScript, Python, C#, Java and Go. Powered by [Euler Stream](https://www.eulerstream.com), the managed backend behind the popular [`TikTokLive`](https://github.com/isaackogan/TikTokLive) library.
 
-[![Stars](https://img.shields.io/github/stars/EulerStream/TikTok-Api-Sdk?style=flat&color=0274b5)](https://github.com/EulerStream/TikTok-Api-Sdk)
-[![Issues](https://img.shields.io/github/issues/EulerStream/TikTok-Api-Sdk)](https://github.com/EulerStream/TikTok-Api-Sdk/issues)
+> Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok, ByteDance, Kick, Twitch, YouTube, Shopee, eBay or Whatnot.
+
+[![Stars](https://img.shields.io/github/stars/EulerStream/Euler-Api-Sdk?style=flat&color=0274b5)](https://github.com/EulerStream/Euler-Api-Sdk)
+[![Issues](https://img.shields.io/github/issues/EulerStream/Euler-Api-Sdk)](https://github.com/EulerStream/Euler-Api-Sdk/issues)
 [![Patrons](https://www.eulerstream.com/api/pips/patrons?v=002)](https://www.eulerstream.com/)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-> Updated for 2026. One TikTok API for data and LIVE, hosted and kept working when TikTok changes. No signature code to maintain, no protobuf parsing, no reverse engineering on your side.
+> Updated for 2026. One API for every platform, hosted and kept working when a platform changes. No signature code to maintain, no protobuf parsing, no reverse engineering on your side.
 
 ---
 
 ## Contents
 
-- [What the TikTok API Covers](#what-the-tiktok-api-covers)
-- [Why EulerStream](#why-eulerstream)
+- [Supported Platforms](#supported-platforms)
+- [Why Euler Stream](#why-euler-stream)
 - [SDKs & Supported Languages](#sdks--supported-languages)
 - [Quick Start](#quick-start)
-- [TikTok LIVE API Events](#tiktok-live-api-events)
 - [Common Use Cases](#common-use-cases)
 - [Community Libraries](#community-libraries)
 - [Plans & Pricing](#plans--pricing)
@@ -29,40 +30,122 @@ The [TikTok API](https://www.eulerstream.com/) SDK gives you typed clients for T
 
 ---
 
-## What the TikTok API Covers
+## Supported Platforms
 
-One API key and one client cover both sides of TikTok:
+| Platform | What you get |
+|---|---|
+| [**TikTok API**](#tiktok-api) | Users, videos, comments, search, sounds, hashtags, OAuth, request signing and captcha solving |
+| [**TikTok LIVE API**](#tiktok-live-api) | Real-time LIVE events, rooms, creators, gifts, rankings, alerts, moderation and agencies |
+| [**Kick LIVE API**](#kick-live-api) | Channel profiles, live status, viewer count and gift leaderboard |
+| [**Twitch LIVE API**](#twitch-live-api) | Live status, title, category and viewer count |
+| [**YouTube LIVE API**](#youtube-live-api) | Live streams by handle, channel or video |
+| [**Shopee LIVE API**](#shopee-live-api) | Live feed, live rooms and seller profiles |
+| [**eBay LIVE API**](#ebay-live-api) | Live events by seller or event ID |
+| [**Whatnot LIVE API**](#whatnot-live-api) | Live shows and seller profiles |
+
+Every route is in the full SDK for each language. The TypeScript, Python and Go SDKs also come as [smaller packages](#sdks--supported-languages) with only TikTok or only TikTok LIVE. Full documentation and the interactive OpenAPI spec are at [eulerstream.com/docs](https://www.eulerstream.com/docs/intro).
+
+### TikTok API
 
 | | What you get |
 |---|---|
-| **TikTok users** | Public profiles by `@username` or ID, a creator's videos, reposts, stories and playlists, and a searchable users catalog |
-| **TikTok videos** | Video details, comments, replies, captions and thumbnails by video ID |
-| **TikTok search** | Search TikTok videos, users and photos, with autocomplete suggestions |
-| **TikTok sounds and hashtags** | A sound's details, and the videos under a sound or a hashtag |
-| **TikTok OAuth** | Token exchange, introspection, revocation and user info for "Sign in with TikTok" flows |
-| **TikTok request signing** | Sign TikTok web requests and decrypt TikTok payloads through the API |
-| **TikTok captchas** | Puzzle, shapes, icon and whirl captcha solvers |
-| **TikTok LIVE API** | Real-time LIVE events over a WebSocket, plus LIVE rooms, creators, gifts, rankings, LIVE alerts, moderation and agencies |
+| **Users** | Public profiles by `@username` or ID, a creator's videos, reposts, stories and playlists, and a searchable users catalog |
+| **Videos** | Video details, comments, replies, captions and thumbnails by video ID |
+| **Search** | TikTok videos, users and photos, with autocomplete suggestions |
+| **Sounds and hashtags** | A sound's details, and the videos under a sound or a hashtag |
+| **OAuth** | Token exchange, introspection, revocation and user info for "Sign in with TikTok" flows |
+| **Request signing** | Sign TikTok web requests and decrypt TikTok payloads through the API |
+| **Captchas** | Puzzle, shapes, icon and whirl captcha solvers |
 
-Only need LIVE? The TypeScript and Python SDKs also come as a smaller [LIVE-only package](#sdks--supported-languages) with just the TikTok LIVE API.
+### TikTok LIVE API
 
-Full API documentation and the interactive OpenAPI spec live at [eulerstream.com/docs](https://www.eulerstream.com/docs/intro).
+Connect to any TikTok LIVE stream by `@username` and receive every event over a single managed WebSocket:
+
+- **Chat messages**: live comments from viewers
+- **Gifts**: gift name, diamond count, combo/streak data
+- **Likes**: like events and running like totals
+- **Follows and shares**: new followers and stream shares
+- **Member / join**: viewers entering the room
+- **Viewer count**: live and peak viewer counts, room user stats
+- **Subscribe**: new subscriptions
+- **PK battles**: versus battles, scores, and results
+- **Room / stream state**: LIVE start, LIVE end, and room info
+
+The REST side covers the gift catalog, room covers and video URLs, bulk live checks, creator leaderboards and rankings, LIVE start/end alerts, agencies, and moderation (bans, mutes, sensitive words, moderator management).
+
+### Kick LIVE API
+
+Look up any Kick channel by its handle: its public profile, whether it is live, how many are watching, and who has gifted the most Kicks.
+
+| Route | What it returns |
+|---|---|
+| `GET /kick/users/{unique_id}/profile` | Name, pictures, links and follower count |
+| `GET /kick/users/{unique_id}/user_id` | The channel's permanent numeric ID |
+| `GET /kick/live/users/{unique_id}/room_info` | Live status, title, categories, viewer count and stream URL |
+| `GET /kick/live/users/{unique_id}/viewer_count` | How many are watching right now |
+| `GET /kick/live/users/{unique_id}/room_cover` | Cover picture of the live room |
+| `GET /kick/live/rooms/{room_id}/leaderboard` | Top gifters of all time, this month and this week |
+
+### Twitch LIVE API
+
+Check whether a Twitch channel is live by its login name.
+
+| Route | What it returns |
+|---|---|
+| `GET /twitch/live/users/{unique_id}/room_info` | Live status, title, category, viewer count and start time, with the channel's profile |
+
+### YouTube LIVE API
+
+Look up a YouTube live stream by the channel's `@handle`, the channel ID or the video ID.
+
+| Route | What it returns |
+|---|---|
+| `GET /youtube/live/users/{unique_id}/room_info` | Live or upcoming status, video ID, title, viewer count, start time and channel |
+
+### Shopee LIVE API
+
+Browse the Shopee LIVE rooms that are on air in a marketplace, or look up a seller by username. Covers Thailand, Singapore, Malaysia, Indonesia, Vietnam, the Philippines, Taiwan, Brazil, Mexico, Chile and Colombia.
+
+| Route | What it returns |
+|---|---|
+| `GET /shopee/{region}/live/feed` | Rooms that are live right now, with their seller and share links |
+| `GET /shopee/{region}/live/sellers/{unique_id}/room_info` | A seller's room: live status, title, cover, viewer and item counts, stream URLs |
+| `GET /shopee/{region}/sellers/{unique_id}/user_id` | A seller's numeric ID and public profile |
+
+### eBay LIVE API
+
+Find a seller's current eBay Live event by username, or read any event by its ID. Covers the US, UK, Canada, Australia, France, Germany, Italy and Spain.
+
+| Route | What it returns |
+|---|---|
+| `GET /ebay/{region}/live/users/{unique_id}/room_info` | The seller's current live event, with their profile |
+| `GET /ebay/{region}/live/users/{unique_id}/room_id` | The event ID of the seller's current live event |
+| `GET /ebay/{region}/live/rooms/{room_id}/room_info` | Any event by ID: live status, title, state, categories, viewer counts and playback URLs |
+
+### Whatnot LIVE API
+
+Follow Whatnot sellers by username.
+
+| Route | What it returns |
+|---|---|
+| `GET /whatnot/live/users/{unique_id}/room_info` | Live status, title, viewer count and categories, with the seller's followers, items sold and rating |
 
 ---
 
-## Why EulerStream
+## Why Euler Stream
 
-TikTok does not publish a public API for reading LIVE stream interaction data (chat, gifts, likes) in real time, and calling TikTok's web endpoints yourself means maintaining request signatures and solving captchas. EulerStream fills that gap with a managed TikTok API used in production for creator tools, data pipelines, live overlays, stream alerts, TikTok LIVE games, chatbots and analytics dashboards.
+Every platform has its own endpoints, signatures, captchas and page formats, and several offer no public API for live data at all. Collecting it yourself means a scraper per platform and fixing each one when it breaks. Euler Stream hosts that layer and gives you one API with the same shape everywhere: a creator or seller goes in, and their live room comes out.
 
-The core difference from self-hosted libraries is who carries the maintenance burden. Reverse-engineered signatures and connections break whenever TikTok updates its web or webcast protocol, and your own IP is exposed to TikTok directly. With EulerStream, signing, captcha solving and the LIVE connection layer are hosted and maintained for you.
+It goes deepest on TikTok. TikTok does not publish a public API for reading LIVE stream interaction data (chat, gifts, likes) in real time, and calling TikTok's web endpoints yourself means maintaining request signatures and solving captchas. Euler Stream's managed TikTok API is used in production for creator tools, data pipelines, live overlays, stream alerts, TikTok LIVE games, chatbots and analytics dashboards.
 
-| | EulerStream | Self-hosted / reverse-engineered |
+| | Euler Stream | Self-hosted / reverse-engineered |
 |---|:---:|:---:|
+| TikTok, Kick, Twitch, YouTube, Shopee, eBay and Whatnot in one client | Yes | One library per platform |
 | TikTok user and video lookups | Yes | Varies |
 | TikTok request signing and captcha solving | Yes | Needs manual upkeep |
-| Real-time LIVE chat, gifts, likes, follows, viewers, PK battles | Yes | Yes |
+| Real-time TikTok LIVE chat, gifts, likes, follows, viewers, PK battles | Yes | Yes |
 | Managed WebSocket (your IP never touches TikTok) | Yes | No |
-| Keeps working when TikTok updates | Yes | Needs manual upkeep |
+| Keeps working when a platform updates | Yes | Needs manual upkeep |
 | Official SDKs in 5 languages | Yes | Varies |
 | OAuth, JWT auth, LIVE alerts, moderation routes | Yes | No |
 | Free community tier | Yes | Yes |
@@ -73,13 +156,19 @@ The core difference from self-hosted libraries is who carries the maintenance bu
 
 | Language | Package | Install |
 |----------|---------|---------|
-| TypeScript / Node.js | [`tiktok-api-sdk`](https://www.npmjs.com/package/tiktok-api-sdk) (TikTok API + TikTok LIVE API) · [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk) (TikTok LIVE API only) | `npm i tiktok-api-sdk` or `npm i tiktok-live-api-sdk` |
-| Python | [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/) (TikTok API + TikTok LIVE API) · [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/) (TikTok LIVE API only) | `pip install TikTokApiSdk` or `pip install TikTokLiveApiSdk` |
+| TypeScript / Node.js | [`@eulerstream/euler-api-sdk`](https://www.npmjs.com/package/@eulerstream/euler-api-sdk) (everything) · [`tiktok-api-sdk`](https://www.npmjs.com/package/tiktok-api-sdk) (TikTok API only) · [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk) (TikTok LIVE API only) | `npm i @eulerstream/euler-api-sdk`, `npm i tiktok-api-sdk` or `npm i tiktok-live-api-sdk` |
+| Python | [`EulerApiSdk`](https://pypi.org/project/EulerApiSdk/) (everything) · [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/) (TikTok API only) · [`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/) (TikTok LIVE API only) | `pip install EulerApiSdk`, `pip install TikTokApiSdk` or `pip install TikTokLiveApiSdk` |
 | C# / .NET | [`EulerApiSdk`](https://www.nuget.org/packages/EulerApiSdk) | `dotnet add package EulerApiSdk` |
 | Java | [`com.eulerstream:euler-api-sdk`](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) | Maven / Gradle |
-| Go | [`github.com/EulerStream/TikTok-Live-Api/sdk/go`](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go) | `go get github.com/EulerStream/TikTok-Live-Api/sdk/go` |
+| Go | [`github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler`](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler) (everything) · [`github.com/EulerStream/TikTok-Live-Api/sdk/go`](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go) (TikTok LIVE API only) | `go get github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler` or `go get github.com/EulerStream/TikTok-Live-Api/sdk/go` |
 
-TypeScript and Python each come as two packages. The full one (`tiktok-api-sdk` on npm, `TikTokApiSdk` on PyPI) has everything: TikTok user profiles, videos, OAuth, request signing and captcha solving, plus the full TikTok LIVE API. The LIVE one (`tiktok-live-api-sdk` on npm, `TikTokLiveApiSdk` on PyPI) is the same client with only the TikTok LIVE routes. C#, Java and Go ship everything in one package.
+TypeScript, Python and Go come as several packages, so you can install only what you need:
+
+- **Everything**: `@eulerstream/euler-api-sdk` on npm, `EulerApiSdk` on PyPI, `Euler-Api-Sdk/sdk/go/euler` for Go
+- **TikTok without LIVE** (users, videos, search, OAuth, request signing and captcha solving): `tiktok-api-sdk` on npm, `TikTokApiSdk` on PyPI
+- **TikTok LIVE only**: `tiktok-live-api-sdk` on npm, `TikTokLiveApiSdk` on PyPI, `TikTok-Live-Api/sdk/go` for Go
+
+C# and Java ship everything in one package.
 
 Everything else can use the language-agnostic WebSocket directly. A [payload decoder tool](https://www.eulerstream.com/docs/api/client-sdks/websocket-sdk/decoder) is available for debugging.
 
@@ -94,13 +183,17 @@ Everything else can use the language-agnostic WebSocket directly. A [payload dec
 ### TypeScript / Node.js
 
 ```ts
-import TikTokApiSdk from "tiktok-api-sdk";
+import EulerApiSdk from "@eulerstream/euler-api-sdk";
 
-const client = new TikTokApiSdk({ apiKey: "YOUR_API_KEY" });
+const client = new EulerApiSdk({ apiKey: "YOUR_API_KEY" });
 
 // TikTok API: look up any TikTok user by @username
 const user = await client.tikTokUsers.retrieveTikTokUserBasic("tv_asahi_news");
 console.log(user.data.user?.nickname);
+
+// Kick API: a channel's public profile
+const channel = await client.kickLive.retrieveKickUserProfile("xqc");
+console.log(channel.data.user?.followers);
 
 // TikTok LIVE API: list the hashtags LIVE streams are grouped under
 const hashtags = await client.webcast.retrieveHashtagList();
@@ -113,9 +206,10 @@ const webcast = await client.anchors.fetchWebcastURLByUniqueId("tv_asahi_news");
 ### Python
 
 ```python
-from TikTokApiSdk import AuthenticatedClient
-from TikTokApiSdk.api.tik_tok_users import retrieve_tik_tok_user_basic
-from TikTokApiSdk.api.tik_tok_live import retrieve_hashtag_list
+from EulerApiSdk import AuthenticatedClient
+from EulerApiSdk.api.kick_live import retrieve_kick_user_profile
+from EulerApiSdk.api.tik_tok_users import retrieve_tik_tok_user_basic
+from EulerApiSdk.api.tik_tok_live import retrieve_hashtag_list
 
 client = AuthenticatedClient(base_url="https://api.eulerstream.com", token="YOUR_API_KEY")
 
@@ -124,37 +218,35 @@ with client as c:
     user = retrieve_tik_tok_user_basic.sync(unique_id="tv_asahi_news", client=c)
     print(user.user.nickname)
 
+    # Kick API: a channel's public profile
+    channel = retrieve_kick_user_profile.sync(unique_id="xqc", client=c)
+    print(channel.user.followers)
+
     # TikTok LIVE API: list the hashtags LIVE streams are grouped under
     hashtags = retrieve_hashtag_list.sync(client=c)
     print(hashtags.message)
 ```
 
-Both examples use the full package. With the LIVE-only package the LIVE calls are the same apart from the name: `TikTokLiveApiSdk` in place of `TikTokApiSdk`.
+### Any other language
 
-Per-language SDK docs: TypeScript ([TikTok API](./sdk/typescript/api/README.md) · [TikTok LIVE API](./sdk/typescript/live/README.md)) · Python ([TikTok API](https://pypi.org/project/TikTokApiSdk/) · [TikTok LIVE API](https://pypi.org/project/TikTokLiveApiSdk/)) · [C#](./sdk/csharp/README.md) · [Java](./sdk/java/README.md) · [Go](./sdk/go/README.md)
+```bash
+curl -H "X-Api-Key: YOUR_API_KEY" https://api.eulerstream.com/kick/users/xqc/profile
+```
 
----
+The TypeScript and Python examples use the full package. With a smaller package the calls are the same apart from the package and client name, such as `TikTokLiveApiSdk` for LIVE only.
 
-## TikTok LIVE API Events
-
-Subscribe to every real-time event from a TikTok LIVE stream using only the creator's `@username`:
-
-- **Chat messages**: live comments from viewers
-- **Gifts**: gift name, diamond count, combo/streak data
-- **Likes**: like events and running like totals
-- **Follows**: new followers during the stream
-- **Shares**: stream share events
-- **Member / join**: viewers entering the room
-- **Viewer count**: live and peak viewer counts, room user stats
-- **Subscribe**: new subscriptions
-- **PK battles**: versus battles, scores, and results
-- **Room / stream state**: LIVE start, LIVE end, and room info
-
-Beyond the event stream, the TikTok LIVE REST API covers the gift catalog, room covers and video URLs, bulk live checks, creator leaderboards and rankings, and moderation actions (bans, mutes, sensitive words, moderator management). The full route catalog is on the [pricing page](https://www.eulerstream.com/pricing).
+Per-language SDK docs: TypeScript ([full SDK](./sdk/typescript/euler/README.md) · [TikTok API](./sdk/typescript/api/README.md) · [TikTok LIVE API](./sdk/typescript/live/README.md)) · Python ([full SDK](./sdk/python/euler/README.md) · [TikTok API](https://pypi.org/project/TikTokApiSdk/) · [TikTok LIVE API](https://pypi.org/project/TikTokLiveApiSdk/)) · [C#](./sdk/csharp/README.md) · [Java](./sdk/java/README.md) · Go ([full SDK](./sdk/go/euler/README.md) · [TikTok LIVE API](./sdk/go/README.md))
 
 ---
 
 ## Common Use Cases
+
+**Across platforms**
+
+- **Live monitoring**: "is this creator live?" checks and viewer counts across TikTok, Kick, Twitch and YouTube
+- **Live shopping**: follow Shopee, eBay Live, Whatnot and TikTok LIVE sellers
+- **Creator databases and dashboards**: combine profiles, follower counts and stream data from several platforms
+- **Data pipelines**: one client and one API key instead of a scraper per platform
 
 **With the TikTok API**
 
@@ -178,7 +270,7 @@ Beyond the event stream, the TikTok LIVE REST API covers the gift catalog, room 
 
 ## Community Libraries
 
-Several popular open-source TikTok LIVE libraries integrate with EulerStream out of the box:
+Several popular open-source TikTok LIVE libraries integrate with Euler Stream out of the box:
 
 | Library | Language | Repo |
 |---------|----------|------|
@@ -187,7 +279,7 @@ Several popular open-source TikTok LIVE libraries integrate with EulerStream out
 | TikTokLiveSharp | C# / Unity | [frankvHoof93/TikTokLiveSharp](https://github.com/frankvHoof93/TikTokLiveSharp) |
 | TikTokLiveJava | Java | [jwdeveloper/TikTokLiveJava](https://github.com/jwdeveloper/TikTokLiveJava) |
 | TikTokLiveRust | Rust | [jwdeveloper/TikTokLiveRust](https://github.com/jwdeveloper/TikTokLiveRust) |
-| gotiktoklive | Go | [steampoweredtaco/gotiktoklive](https://github.com/steampoweredtaco/gotiktoklive) |
+| gotiktoklive | Go | [`github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler`](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler) (everything) · [`github.com/EulerStream/TikTok-Live-Api/sdk/go`](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go) (TikTok LIVE API only) | `go get github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler` or `go get github.com/EulerStream/TikTok-Live-Api/sdk/go` |
 
 ---
 
@@ -209,7 +301,7 @@ Add-ons such as premium webcast routes, priority API requests, signature routes,
 
 SDKs are generated via GitHub Actions from the OpenAPI document committed at [`spec/openapi.json`](./spec/openapi.json). It is the public document the API server emits from its own source (`openapi:emit -- --public` in the `euler-api-server` app), so a release is generated from a reviewed, versioned spec rather than from whatever a running server happens to serve. Refresh it with `scripts/refresh-spec.sh <path-to-euler-api-server-app>`, which also refreshes the private SDK's full document, then commit the result.
 
-For TypeScript and Python, the same spec produces both packages: the full one from the full document and the LIVE one from the TikTok LIVE subset declared in [`spec/packages.json`](./spec/packages.json).
+For TypeScript, Python and Go, the same spec produces every package: the full one from the full document, and the smaller ones from the subsets declared in [`spec/packages.json`](./spec/packages.json).
 
 | Workflow | Purpose |
 |----------|---------|
@@ -218,27 +310,35 @@ For TypeScript and Python, the same spec produces both packages: the full one fr
 
 Releases are triggered manually via the GitHub Actions "Run workflow" button. Nothing publishes automatically on push.
 
+What changed in each release, and how to migrate across a breaking one, is in the [changelog](./CHANGELOG.md).
+
 ---
 
 ## FAQ
 
-**What is this TikTok API?**
-An unofficial, managed API for TikTok operated by EulerStream. It covers TikTok user profiles, videos, OAuth, request signing and captcha solving, and includes the TikTok LIVE API for real-time stream events. You call it with an API key through one of the SDKs above or over plain HTTP.
+**What is the Euler Stream API?**
+An unofficial, managed API for TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot. You call it with one API key, through one of the SDKs above or over plain HTTP.
 
-**Is this the official TikTok API?**
-No. TikTok's own developer platform offers official APIs to approved apps. This is an independent, unofficial third-party project. It is not affiliated with, endorsed by, or connected to TikTok or ByteDance.
+**Is this an official TikTok, Kick, Twitch or YouTube API?**
+No. This is an independent, unofficial third-party project. It is not affiliated with, endorsed by, or connected to TikTok, ByteDance, Kick, Twitch, YouTube, Shopee, eBay or Whatnot. Some of these platforms offer official APIs to approved apps.
+
+**How do I check if a Kick, Twitch or YouTube channel is live?**
+Call that platform's `room_info` route with the channel's handle, or the matching method in the full SDK. The answer has `is_live`, the title and the viewer count, in the same fields on every platform.
+
+**Is there an API for Shopee LIVE, eBay Live or Whatnot?**
+Yes. The full SDK looks up sellers by username on all three, and lists the Shopee LIVE rooms that are on air in a marketplace.
 
 **How do I look up a TikTok user or video with an API?**
-Install `tiktok-api-sdk` from npm or `TikTokApiSdk` from PyPI (or the C#, Java or Go SDK), add your API key, and call the users or videos client with a `@username` or video ID, as in the Quick Start above.
+Install any full SDK, or the smaller `tiktok-api-sdk` from npm or `TikTokApiSdk` from PyPI. Add your API key, and call the users or videos client with a `@username` or video ID, as in the Quick Start above.
 
 **Does TikTok have an official LIVE API for chat and gifts?**
-No. TikTok does not offer an official public API for reading LIVE stream interaction data (chats, gifts, likes) in real time. EulerStream's TikTok LIVE API connects to TikTok's LIVE (webcast) service so you can receive these events over a WebSocket.
+No. TikTok does not offer an official public API for reading LIVE stream interaction data (chats, gifts, likes) in real time. Euler Stream's TikTok LIVE API connects to TikTok's LIVE (webcast) service so you can receive these events over a WebSocket.
 
 **How do I read TikTok LIVE chat and gifts in real time?**
 Install an SDK above, add your API key, and subscribe to events for any streamer by their `@username`. Chat, gifts, likes, follows, viewer counts, and PK battle events arrive as they happen.
 
-**Should I install the full package or the LIVE-only one?**
-The full package (`tiktok-api-sdk` on npm, `TikTokApiSdk` on PyPI) has everything, including the TikTok LIVE API. The LIVE-only one (`tiktok-live-api-sdk` on npm, `TikTokLiveApiSdk` on PyPI) is smaller, with only the LIVE routes. If you are unsure, install the full package.
+**Should I install the full package or a smaller one?**
+The full package (`@eulerstream/euler-api-sdk` on npm, `EulerApiSdk` on PyPI) has everything. The LIVE-only one (`tiktok-live-api-sdk` on npm, `TikTokLiveApiSdk` on PyPI) has only the TikTok LIVE routes, and the TikTok one (`tiktok-api-sdk` on npm, `TikTokApiSdk` on PyPI) has TikTok without LIVE. If you are unsure, install the full package.
 
 **Which languages are supported?**
 Node.js/TypeScript, Python, C#, Java, and Go, plus a language-agnostic WebSocket for everything else.
@@ -252,10 +352,10 @@ Yes. The Community tier is free forever and includes 2,500 requests per day, 25 
 
 <table>
 <tr>
-    <td><br/><img width="180px" alt="EulerStream TikTok API and TikTok LIVE API" src="https://raw.githubusercontent.com/isaackogan/TikTokLive/master/.github/SquareLogo.png"><br/><br/></td>
+    <td><br/><img width="180px" alt="Euler Stream API" src="https://raw.githubusercontent.com/isaackogan/TikTokLive/master/.github/SquareLogo.png"><br/><br/></td>
     <td>
         <a href="https://www.eulerstream.com">
-            <strong>EulerStream</strong>: managed TikTok API and TikTok LIVE WebSocket connections, 250,000+ requests/day, LIVE alerts, JWT auth, and dedicated support.
+            <strong>Euler Stream</strong>: a managed API for TikTok, TikTok LIVE and six more platforms, with cloud WebSocket connections, 250,000+ requests/day, LIVE alerts, JWT auth, and dedicated support.
         </a>
         <br/><br/>
         Need custom volume or SLAs? <a href="https://www.eulerstream.com/enterprise-inquiries">Schedule a call</a>.
@@ -267,7 +367,7 @@ Yes. The Community tier is free forever and includes 2,500 requests per day, 25 
 
 ## Community
 
-Questions, issues, or feedback? Join the [EulerStream Discord](https://www.eulerstream.com/discord) or open a [GitHub issue](https://github.com/EulerStream/TikTok-Api-Sdk/issues).
+Questions, issues, or feedback? Join the [Euler Stream Discord](https://www.eulerstream.com/discord) or open a [GitHub issue](https://github.com/EulerStream/Euler-Api-Sdk/issues).
 
 ## License
 

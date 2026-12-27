@@ -55,7 +55,7 @@ public class AuthenticationApiTest {
     }
 
     /**
-     * Create a new API key
+     * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
      *
      * @throws ApiException if the Api call fails
      */

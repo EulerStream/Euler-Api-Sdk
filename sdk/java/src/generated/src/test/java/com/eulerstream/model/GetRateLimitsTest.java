@@ -78,4 +78,20 @@ public class GetRateLimitsTest {
         // TODO: test minute
     }
 
+    /**
+     * Test the property 'connections'
+     */
+    @Test
+    public void connectionsTest() {
+        // TODO: test connections
+    }
+
+    /**
+     * Test the property 'subscriptions'
+     */
+    @Test
+    public void subscriptionsTest() {
+        // TODO: test subscriptions
+    }
+
 }

@@ -1,10 +1,10 @@
 """
 Surface tests for the TikTokApiSdk Python package.
 
-TikTokApiSdk ships every API group: the TikTok LIVE and account groups that
-TikTokLiveApiSdk also has, plus the groups that exist only here. No total is
-asserted, so the spec can add groups without touching this test. The package
-must also install nothing but its own import package.
+TikTokApiSdk ships TikTok without TikTok LIVE, plus the account groups. The LIVE
+groups are in TikTokLiveApiSdk, and EulerApiSdk has everything. The split is
+decided by spec/packages.json. These tests pin the outcome, and check that the
+package installs nothing but its own import package.
 
 Run with: python test/test_surface.py
 """
@@ -20,28 +20,26 @@ sys.path.insert(0, PACKAGE_DIR)
 
 PACKAGE = "TikTokApiSdk"
 
-SHARED_WITH_LIVE = [
-    "tik_tok_live",
-    "tik_tok_live_gifts",
-    "tik_tok_live_moderation",
-    "tik_tok_web_socket_api",
+REQUIRED = [
     "accounts",
     "authentication",
-]
-
-GENERAL_ONLY = [
     "analytics",
-    "tik_tok_signing",
-    "tik_tok_captchas",
+    "tik_tok",
     "tik_tok_users",
     "tik_tok_videos",
+    "tik_tok_search",
+    "tik_tok_signing",
+    "tik_tok_captchas",
+    # Respelled for Python in common/tag_names.json; unrespelled it would be
+    # api.tik_tok_o_auth.
+    "tik_tok_oauth",
 ]
 
-# The OAuth group follows its tag: api.tik_tok_general while the committed spec
-# says "TikTok General", api.tik_tok_oauth once it carries the server's
-# "TikTok OAuth" (respelled for Python in common/tag_names.json; unrespelled it
-# would be api.tik_tok_o_auth).
-OAUTH_GROUP = ["tik_tok_oauth", "tik_tok_general"]
+NOT_HERE = ["tik_tok_web_socket_api", "spiral"]
+
+# No total is asserted. A new "TikTok ..." tag joins this package automatically
+# (spec/packages.json), and a fixed count would fail the build, and with it
+# every release, the day the server adds one.
 
 passed = 0
 failed = 0
@@ -65,20 +63,26 @@ def load_api_modules():
         return json.load(fh)["api_modules"]
 
 
-def test_every_group_present():
+def test_tiktok_and_account_groups_present():
     modules = load_api_modules()
-    for name in SHARED_WITH_LIVE + GENERAL_ONLY:
+    for name in REQUIRED:
         assert name in modules, f"{PACKAGE} should include api.{name}"
-    present = [name for name in OAUTH_GROUP if name in modules]
-    assert len(present) == 1, f"{PACKAGE} should include the TikTok OAuth group exactly once, found {present}"
     assert "tik_tok_o_auth" not in modules, "the TikTok OAuth tag reached the generator unrespelled"
+
+
+def test_live_and_other_platform_groups_absent():
+    # Covers the TikTok LIVE groups and every other platform's, which are all
+    # tagged "<Platform> LIVE" in the spec.
+    for name in load_api_modules():
+        assert "_live" not in name, f"{PACKAGE} must not include api.{name}"
+        assert name not in NOT_HERE, f"{PACKAGE} must not include api.{name}"
 
 
 def test_installs_only_its_own_import_package():
     # The package must not install anything under another import name. In
     # particular it must not provide ``EulerApiSdk``: that folder belongs to the
-    # old EulerApiSdk package, and writing into it breaks programs that still
-    # use that package in the same environment.
+    # full SDK, and writing into it breaks programs that use both in the same
+    # environment.
     import tomllib
 
     with open(os.path.join(PACKAGE_DIR, "pyproject.toml"), "rb") as fh:
@@ -100,7 +104,8 @@ def test_version_comes_from_the_package_version_file():
 
 if __name__ == "__main__":
     tests = [
-        ("Every API group is present", test_every_group_present),
+        ("TikTok and account groups are present", test_tiktok_and_account_groups_present),
+        ("LIVE and other platforms' groups are absent", test_live_and_other_platform_groups_absent),
         ("Installs only its own import package", test_installs_only_its_own_import_package),
         ("Version comes from the package's version.txt", test_version_comes_from_the_package_version_file),
     ]

@@ -79,7 +79,34 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+        /// Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="roomId">The numeric room ID of the LIVE.</param>
+        /// <param name="xOauthToken">OAuth access token for session resolution (optional)</param>
+        /// <param name="xCookieHeader">Cookie header containing sessionid and tt-target-idc (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveRoomActivitiesApiResponse"/>&gt;</returns>
+        Task<IRetrieveRoomActivitiesApiResponse> RetrieveRoomActivitiesAsync(string roomId, Option<string> xOauthToken = default, Option<string> xCookieHeader = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        /// </remarks>
+        /// <param name="roomId">The numeric room ID of the LIVE.</param>
+        /// <param name="xOauthToken">OAuth access token for session resolution (optional)</param>
+        /// <param name="xCookieHeader">Cookie header containing sessionid and tt-target-idc (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveRoomActivitiesApiResponse"/>?&gt;</returns>
+        Task<IRetrieveRoomActivitiesApiResponse?> RetrieveRoomActivitiesOrDefaultAsync(string roomId, Option<string> xOauthToken = default, Option<string> xCookieHeader = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="roomId">The room ID of the TikTok LIVE session</param>
@@ -92,7 +119,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+        /// Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
         /// </remarks>
         /// <param name="roomId">The room ID of the TikTok LIVE session</param>
         /// <param name="webcastLanguage">Webcast language for locale-based fields (optional)</param>
@@ -160,7 +187,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        /// Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="roomId">Room ID</param>
@@ -175,7 +202,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        /// Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
         /// </remarks>
         /// <param name="roomId">Room ID</param>
         /// <param name="sendRoomChatRequest">The payload configuration for sending a chat</param>
@@ -189,7 +216,55 @@ namespace EulerApiSdk.Api
     /// <summary>
     /// The <see cref="IFetchWebcastURLApiResponse"/>
     /// </summary>
-    public interface IFetchWebcastURLApiResponse : EulerApiSdk.Client.IApiResponse, IOk<Object?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    public interface IFetchWebcastURLApiResponse : EulerApiSdk.Client.IApiResponse, IOk<Object?>, IForbidden<EulerApiSdk.Model.ConnectRefusalResponse?>, INotFound<EulerApiSdk.Model.ConnectRefusalResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IUnavailableForLegalReasons<EulerApiSdk.Model.ConnectRefusalResponse?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 451 UnavailableForLegalReasons
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnavailableForLegalReasons { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IRetrieveRoomActivitiesApiResponse"/>
+    /// </summary>
+    public interface IRetrieveRoomActivitiesApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastRoomActivitiesResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -249,7 +324,7 @@ namespace EulerApiSdk.Api
     /// <summary>
     /// The <see cref="IRetrieveRoomInfoByRoomIdApiResponse"/>
     /// </summary>
-    public interface IRetrieveRoomInfoByRoomIdApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    public interface IRetrieveRoomInfoByRoomIdApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, IForbidden<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IUnavailableForLegalReasons<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -258,10 +333,22 @@ namespace EulerApiSdk.Api
         bool IsOk { get; }
 
         /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
         /// Returns true if the response is 429 TooManyRequests
         /// </summary>
         /// <returns></returns>
         bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 451 UnavailableForLegalReasons
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnavailableForLegalReasons { get; }
 
         /// <summary>
         /// Returns true if the response is 500 InternalServerError
@@ -359,6 +446,26 @@ namespace EulerApiSdk.Api
         internal void ExecuteOnErrorFetchWebcastURL(Exception exception)
         {
             OnErrorFetchWebcastURL?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnRetrieveRoomActivities;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorRetrieveRoomActivities;
+
+        internal void ExecuteOnRetrieveRoomActivities(TikTokLIVERoomsApi.RetrieveRoomActivitiesApiResponse apiResponse)
+        {
+            OnRetrieveRoomActivities?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorRetrieveRoomActivities(Exception exception)
+        {
+            OnErrorRetrieveRoomActivities?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -645,8 +752,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/connect"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/connect");
+                        ? "/tiktok/live/rooms/{room_id}/connect"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/connect");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -732,7 +839,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/connect", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/connect", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -752,7 +859,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorFetchWebcastURLDefaultImplementation(e, "/webcast/rooms/{room_id}/connect", uriBuilderLocalVar.Path, roomId, varClient, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader);
+                OnErrorFetchWebcastURLDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/connect", uriBuilderLocalVar.Path, roomId, varClient, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorFetchWebcastURL(e);
                 throw;
             }
@@ -826,6 +933,538 @@ namespace EulerApiSdk.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk([NotNullWhen(true)]out Object? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.ConnectRefusalResponse? Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.ConnectRefusalResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out EulerApiSdk.Model.ConnectRefusalResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.ConnectRefusalResponse? NotFound()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.ConnectRefusalResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound([NotNullWhen(true)]out EulerApiSdk.Model.ConnectRefusalResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf429Response? TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf429Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf429Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnavailableForLegalReasons => 451 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.ConnectRefusalResponse? UnavailableForLegalReasons()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnavailableForLegalReasons
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.ConnectRefusalResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnavailableForLegalReasons([NotNullWhen(true)]out EulerApiSdk.Model.ConnectRefusalResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnavailableForLegalReasons();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)451);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf500Response? InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf500Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf500Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.GetAvailableDates503Response? ServiceUnavailable()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.GetAvailableDates503Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out EulerApiSdk.Model.GetAvailableDates503Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatRetrieveRoomActivities(ref string roomId, ref Option<string> xOauthToken, ref Option<string> xCookieHeader);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="roomId"></param>
+        /// <param name="xOauthToken"></param>
+        /// <param name="xCookieHeader"></param>
+        /// <returns></returns>
+        private void ValidateRetrieveRoomActivities(string roomId, Option<string> xOauthToken, Option<string> xCookieHeader)
+        {
+            if (roomId == null)
+                throw new ArgumentNullException(nameof(roomId));
+
+            if (xOauthToken.IsSet && xOauthToken.Value == null)
+                throw new ArgumentNullException(nameof(xOauthToken));
+
+            if (xCookieHeader.IsSet && xCookieHeader.Value == null)
+                throw new ArgumentNullException(nameof(xCookieHeader));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="roomId"></param>
+        /// <param name="xOauthToken"></param>
+        /// <param name="xCookieHeader"></param>
+        private void AfterRetrieveRoomActivitiesDefaultImplementation(IRetrieveRoomActivitiesApiResponse apiResponseLocalVar, string roomId, Option<string> xOauthToken, Option<string> xCookieHeader)
+        {
+            bool suppressDefaultLog = false;
+            AfterRetrieveRoomActivities(ref suppressDefaultLog, apiResponseLocalVar, roomId, xOauthToken, xCookieHeader);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="roomId"></param>
+        /// <param name="xOauthToken"></param>
+        /// <param name="xCookieHeader"></param>
+        partial void AfterRetrieveRoomActivities(ref bool suppressDefaultLog, IRetrieveRoomActivitiesApiResponse apiResponseLocalVar, string roomId, Option<string> xOauthToken, Option<string> xCookieHeader);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="roomId"></param>
+        /// <param name="xOauthToken"></param>
+        /// <param name="xCookieHeader"></param>
+        private void OnErrorRetrieveRoomActivitiesDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string roomId, Option<string> xOauthToken, Option<string> xCookieHeader)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorRetrieveRoomActivities(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, roomId, xOauthToken, xCookieHeader);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="roomId"></param>
+        /// <param name="xOauthToken"></param>
+        /// <param name="xCookieHeader"></param>
+        partial void OnErrorRetrieveRoomActivities(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string roomId, Option<string> xOauthToken, Option<string> xCookieHeader);
+
+        /// <summary>
+        ///  Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        /// </summary>
+        /// <param name="roomId">The numeric room ID of the LIVE.</param>
+        /// <param name="xOauthToken">OAuth access token for session resolution (optional)</param>
+        /// <param name="xCookieHeader">Cookie header containing sessionid and tt-target-idc (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveRoomActivitiesApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveRoomActivitiesApiResponse?> RetrieveRoomActivitiesOrDefaultAsync(string roomId, Option<string> xOauthToken = default, Option<string> xCookieHeader = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await RetrieveRoomActivitiesAsync(roomId, xOauthToken, xCookieHeader, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="roomId">The numeric room ID of the LIVE.</param>
+        /// <param name="xOauthToken">OAuth access token for session resolution (optional)</param>
+        /// <param name="xCookieHeader">Cookie header containing sessionid and tt-target-idc (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveRoomActivitiesApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveRoomActivitiesApiResponse> RetrieveRoomActivitiesAsync(string roomId, Option<string> xOauthToken = default, Option<string> xCookieHeader = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateRetrieveRoomActivities(roomId, xOauthToken, xCookieHeader);
+
+                FormatRetrieveRoomActivities(ref roomId, ref xOauthToken, ref xCookieHeader);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/tiktok/live/rooms/{room_id}/activities"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/activities");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (xOauthToken.IsSet)
+                    {
+                      // Set client side default value of Header Param "x-oauth-token".                    
+                      if (ClientUtils.IsContentHeader("x-oauth-token"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-oauth-token", ClientUtils.ParameterToString(xOauthToken.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("x-oauth-token", ClientUtils.ParameterToString(xOauthToken.Value));
+                      }
+                    }
+
+                    if (xCookieHeader.IsSet)
+                    {
+                      // Set client side default value of Header Param "x-cookie-header".                    
+                      if (ClientUtils.IsContentHeader("x-cookie-header"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-cookie-header", ClientUtils.ParameterToString(xCookieHeader.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("x-cookie-header", ClientUtils.ParameterToString(xCookieHeader.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("apiKey", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+
+                    apiKeyTokenLocalVar1.UseInQuery(httpRequestMessageLocalVar, uriBuilderLocalVar, parseQueryStringLocalVar);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    ApiKeyToken apiKeyTokenLocalVar2 = (ApiKeyToken) await ApiKeyProvider.GetAsync("x-api-key", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar2);
+                    apiKeyTokenLocalVar2.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        RetrieveRoomActivitiesApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/activities", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterRetrieveRoomActivitiesDefaultImplementation(apiResponseLocalVar, roomId, xOauthToken, xCookieHeader);
+
+                        Events.ExecuteOnRetrieveRoomActivities(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorRetrieveRoomActivitiesDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/activities", uriBuilderLocalVar.Path, roomId, xOauthToken, xCookieHeader);
+                Events.ExecuteOnErrorRetrieveRoomActivities(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="RetrieveRoomActivitiesApiResponse"/>
+        /// </summary>
+        public partial class RetrieveRoomActivitiesApiResponse : EulerApiSdk.Client.ApiResponse, IRetrieveRoomActivitiesApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<TikTokLIVERoomsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="RetrieveRoomActivitiesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveRoomActivitiesApiResponse(ILogger<TikTokLIVERoomsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="RetrieveRoomActivitiesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveRoomActivitiesApiResponse(ILogger<TikTokLIVERoomsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastRoomActivitiesResponse? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastRoomActivitiesResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out EulerApiSdk.Model.WebcastRoomActivitiesResponse? result)
             {
                 result = null;
 
@@ -1029,7 +1668,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorRetrieveRoomGifts(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string roomId, Option<WebcastLanguage> webcastLanguage);
 
         /// <summary>
-        ///  Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+        ///  Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
         /// </summary>
         /// <param name="roomId">The room ID of the TikTok LIVE session</param>
         /// <param name="webcastLanguage">Webcast language for locale-based fields (optional)</param>
@@ -1048,7 +1687,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+        ///  Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="roomId">The room ID of the TikTok LIVE session</param>
@@ -1071,8 +1710,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/gifts"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/gifts");
+                        ? "/tiktok/live/rooms/{room_id}/gifts"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/gifts");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -1115,7 +1754,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/gifts", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/gifts", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1135,7 +1774,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveRoomGiftsDefaultImplementation(e, "/webcast/rooms/{room_id}/gifts", uriBuilderLocalVar.Path, roomId, webcastLanguage);
+                OnErrorRetrieveRoomGiftsDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/gifts", uriBuilderLocalVar.Path, roomId, webcastLanguage);
                 Events.ExecuteOnErrorRetrieveRoomGifts(e);
                 throw;
             }
@@ -1454,8 +2093,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/room_info"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/room_info");
+                        ? "/tiktok/live/rooms/{room_id}/room_info"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/room_info");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -1506,7 +2145,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/room_info", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/room_info", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1526,7 +2165,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveRoomInfoByRoomIdDefaultImplementation(e, "/webcast/rooms/{room_id}/room_info", uriBuilderLocalVar.Path, roomId, xImageSource);
+                OnErrorRetrieveRoomInfoByRoomIdDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/room_info", uriBuilderLocalVar.Path, roomId, xImageSource);
                 Events.ExecuteOnErrorRetrieveRoomInfoByRoomId(e);
                 throw;
             }
@@ -1615,6 +2254,44 @@ namespace EulerApiSdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 429 TooManyRequests
             /// </summary>
             /// <returns></returns>
@@ -1647,6 +2324,44 @@ namespace EulerApiSdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnavailableForLegalReasons => 451 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 451 UnavailableForLegalReasons
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? UnavailableForLegalReasons()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnavailableForLegalReasons
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 451 UnavailableForLegalReasons and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnavailableForLegalReasons([NotNullWhen(true)]out EulerApiSdk.Model.WebcastRoomInfoByRoomIdRouteResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnavailableForLegalReasons();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)451);
                 }
 
                 return result != null;
@@ -1875,8 +2590,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/rankings"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/rankings");
+                        ? "/tiktok/live/rooms/{room_id}/rankings"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/rankings");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -1957,7 +2672,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/rankings", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/rankings", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1977,7 +2692,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveRoomRankingsDefaultImplementation(e, "/webcast/rooms/{room_id}/rankings", uriBuilderLocalVar.Path, roomId, anchorId, xOauthToken, xCookieHeader, xImageSource);
+                OnErrorRetrieveRoomRankingsDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/rankings", uriBuilderLocalVar.Path, roomId, anchorId, xOauthToken, xCookieHeader, xImageSource);
                 Events.ExecuteOnErrorRetrieveRoomRankings(e);
                 throw;
             }
@@ -2274,7 +2989,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorSendRoomChat(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string roomId, SendRoomChatRequest sendRoomChatRequest, Option<string> xOauthToken, Option<string> xCookieHeader);
 
         /// <summary>
-        ///  Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        ///  Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
         /// </summary>
         /// <param name="roomId">Room ID</param>
         /// <param name="sendRoomChatRequest">The payload configuration for sending a chat</param>
@@ -2295,7 +3010,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+        ///  Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="roomId">Room ID</param>
@@ -2320,8 +3035,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rooms/{room_id}/chat"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rooms/{room_id}/chat");
+                        ? "/tiktok/live/rooms/{room_id}/chat"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rooms/{room_id}/chat");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Broom_id%7D", Uri.EscapeDataString(roomId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -2398,7 +3113,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rooms/{room_id}/chat", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rooms/{room_id}/chat", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -2418,7 +3133,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorSendRoomChatDefaultImplementation(e, "/webcast/rooms/{room_id}/chat", uriBuilderLocalVar.Path, roomId, sendRoomChatRequest, xOauthToken, xCookieHeader);
+                OnErrorSendRoomChatDefaultImplementation(e, "/tiktok/live/rooms/{room_id}/chat", uriBuilderLocalVar.Path, roomId, sendRoomChatRequest, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorSendRoomChat(e);
                 throw;
             }

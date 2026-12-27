@@ -133,6 +133,18 @@ namespace EulerApiSdk.Test.Api
         }
 
         /// <summary>
+        /// Test RetrieveTikTokUserRegion
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RetrieveTikTokUserRegionAsyncTest()
+        {
+            string uniqueId = default!;
+            var response = await _instance.RetrieveTikTokUserRegionAsync(uniqueId);
+            var model = response.Ok();
+            Assert.IsType<RetrieveTikTokUserRegionResponse>(model);
+        }
+
+        /// <summary>
         /// Test RetrieveTikTokUserReposts
         /// </summary>
         [Fact (Skip = "not implemented")]

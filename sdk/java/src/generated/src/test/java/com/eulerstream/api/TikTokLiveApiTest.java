@@ -22,6 +22,8 @@ import com.eulerstream.model.RetrieveAccountSelf500Response;
 import com.eulerstream.model.RetrieveBulkLiveCheckRequest;
 import com.eulerstream.model.RetrieveBulkLiveCheckResponse;
 import com.eulerstream.model.RouteImageSource;
+import com.eulerstream.model.WebcastActivityAnchorRanksResponse;
+import com.eulerstream.model.WebcastActivityResponse;
 import com.eulerstream.model.WebcastFeedRouteResponse;
 import com.eulerstream.model.WebcastRegionRankingsResponse;
 import org.junit.jupiter.api.Disabled;
@@ -63,6 +65,31 @@ public class TikTokLiveApiTest {
     public void retrieveHashtagListTest() throws ApiException {
         RouteImageSource xImageSource = null;
         HashtagListAPIResponse response = api.retrieveHashtagList(xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveWebcastActivityTest() throws ApiException {
+        String activityCode = null;
+        WebcastActivityResponse response = api.retrieveWebcastActivity(activityCode);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveWebcastActivityAnchorRanksTest() throws ApiException {
+        String activityCode = null;
+        String numericId = null;
+        WebcastActivityAnchorRanksResponse response = api.retrieveWebcastActivityAnchorRanks(activityCode, numericId);
         // TODO: test validations
     }
 

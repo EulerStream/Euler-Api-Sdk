@@ -42,6 +42,26 @@ func TestNewEulerStreamClient_WithMultipleOptions(t *testing.T) {
 	}
 }
 
+func TestWithServerURL_ReplacesTheServer(t *testing.T) {
+	client := eulerstream.NewEulerStreamClient(eulerstream.WithServerURL("https://custom.example.com"))
+	url, err := client.Raw.GetConfig().ServerURL(0, nil)
+	if err != nil || url != "https://custom.example.com" {
+		t.Fatalf("expected the custom server URL, got %q (%v)", url, err)
+	}
+}
+
+func TestWithServerIndex_SelectsTheServer(t *testing.T) {
+	expected, err := eulerstream.NewEulerStreamClient().Raw.GetConfig().ServerURL(1, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := eulerstream.NewEulerStreamClient(eulerstream.WithServerIndex(1))
+	url, err := client.Raw.GetConfig().ServerURL(0, nil)
+	if err != nil || url != expected {
+		t.Fatalf("expected %q, got %q (%v)", expected, url, err)
+	}
+}
+
 func TestNewEulerStreamClient_RawClientAccessible(t *testing.T) {
 	client := eulerstream.NewEulerStreamClient()
 	if client.Raw == nil {

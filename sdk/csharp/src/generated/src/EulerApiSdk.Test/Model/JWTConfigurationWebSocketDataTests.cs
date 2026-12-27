@@ -90,12 +90,12 @@ namespace EulerApiSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'AllowedCreators'
+        /// Test the property 'AllowedChannels'
         /// </summary>
         [Fact]
-        public void AllowedCreatorsTest()
+        public void AllowedChannelsTest()
         {
-            // TODO unit test for the property 'AllowedCreators'
+            // TODO unit test for the property 'AllowedChannels'
         }
     }
 }

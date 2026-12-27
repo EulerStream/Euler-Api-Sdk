@@ -2,16 +2,16 @@
 
 [![npm version](https://img.shields.io/npm/v/tiktok-api-sdk?color=0274b5)](https://www.npmjs.com/package/tiktok-api-sdk)
 [![npm downloads](https://img.shields.io/npm/dm/tiktok-api-sdk)](https://www.npmjs.com/package/tiktok-api-sdk)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`tiktok-api-sdk` is the official Node.js / TypeScript client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**. The complete TikTok LIVE API is included as well, so the same client can read real-time LIVE chat, gifts and viewer counts.
+`tiktok-api-sdk` is the official Node.js / TypeScript client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
 
-The TikTok API behind this SDK is hosted by EulerStream, the managed TikTok backend behind [TikTokLive](https://github.com/isaackogan/TikTokLive) (Python) and [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector) (Node.js). Request signing, captcha solving and the LIVE connection layer are maintained for you, so your integration keeps working when TikTok changes.
+The TikTok API behind this SDK is hosted by EulerStream, the managed TikTok backend behind [TikTokLive](https://github.com/isaackogan/TikTokLive) (Python) and [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector) (Node.js). Request signing and captcha solving are maintained for you, so your integration keeps working when TikTok changes.
 
 > Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok or ByteDance.
 
-Only need TikTok LIVE? [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk) is the same client with just the LIVE groups.
+**Looking for the full SDK?** This package covers TikTok without TikTok LIVE. [`@eulerstream/euler-api-sdk`](https://www.npmjs.com/package/@eulerstream/euler-api-sdk) is the full, unsplit SDK: everything here, plus TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot. Only need TikTok LIVE? Install [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk).
 
 ## Installation
 
@@ -44,9 +44,9 @@ console.log(user.data.user?.nickname);
 const videos = await client.tikTokUsers.retrieveTikTokUserVideos("tv_asahi_news");
 console.log(videos.data.videos?.length);
 
-// TikTok LIVE API (included): list the hashtags LIVE streams are grouped under
-const hashtags = await client.webcast.retrieveHashtagList();
-console.log(hashtags.data.message);
+// TikTok short links: resolve a share link to the full TikTok URL
+const link = await client.tikTok.resolveTikTokShortLink("https://vm.tiktok.com/YOUR_LINK/");
+console.log(link.data.url);
 ```
 
 Every method returns an Axios response (`res.status`, `res.data`, `res.headers`). The client defaults to `https://api.eulerstream.com`; pass `basePath` to override it.
@@ -57,12 +57,12 @@ The client exposes one typed property per API group. Each is generated from the 
 
 | TikTok API | Property | Methods |
 |---|---|---|
-| **TikTok users API** | `client.tikTokUsers` | `retrieveTikTokUserBasic`, `retrieveTikTokUserProfile`, `retrieveTikTokUserVideos`, `retrieveTikTokUserReposts`, `retrieveTikTokUserStories`, `retrieveTikTokUserPlaylists`, `retrieveTikTokPlaylistVideos`, `retrieveTikTokUserInfo`, plus the users catalog (`searchTikTokUsersCatalog`, `retrieveTikTokUsersCatalogUsername`, `retrieveTikTokUsersCatalogNumericId`) |
+| **TikTok users API** | `client.tikTokUsers` | `retrieveTikTokUserBasic`, `retrieveTikTokUserProfile`, `retrieveTikTokUserRegion`, `retrieveTikTokUserVideos`, `retrieveTikTokUserReposts`, `retrieveTikTokUserStories`, `retrieveTikTokUserPlaylists`, `retrieveTikTokPlaylistVideos`, `retrieveTikTokUserInfo`, plus the users catalog (`searchTikTokUsersCatalog`, `retrieveTikTokUsersCatalogUsername`, `retrieveTikTokUsersCatalogNumericId`) |
 | **TikTok videos API** | `client.tikTokVideos` | `retrieveTikTokVideoDetailed`, `retrieveTikTokVideoComments`, `retrieveTikTokVideoCommentReplies`, `retrieveTikTokVideoCaptions`, `retrieveTikTokVideoThumbnail` |
 | **TikTok search API** | `client.tikTokSearch` | `searchTikTokGeneral`, `searchTikTokVideos`, `searchTikTokUsers`, `searchTikTokPhotos`, `searchTikTokAutocomplete` |
-| **TikTok sounds API** | `client.tikTokSounds` | `retrieveTikTokSound`, `retrieveTikTokSoundVideos` |
-| **TikTok hashtags API** | `client.tikTokTags` | `retrieveTikTokTagVideos` |
-| **TikTok short links** | `client.tikTokLinks` | `resolveTikTokShortLink` |
+| **TikTok sounds API** | `client.tikTok` | `retrieveTikTokSound`, `retrieveTikTokSoundVideos` |
+| **TikTok hashtags API** | `client.tikTok` | `retrieveTikTokTagVideos` |
+| **TikTok short links** | `client.tikTok` | `resolveTikTokShortLink`, `resolveTikTokShortLinkMetadata` |
 | **TikTok OAuth** | `client.tikTokOAuth` | `exchangeToken`, `introspectToken`, `revokeToken`, `validateRefreshToken`, `getUserInfo`, `getPublicClient` |
 | **TikTok request signing** | `client.signing` | `signTikTokUrl`, plus decryptors for TikTok's encrypted payloads |
 | **TikTok captcha solving** | `client.captchas` | `completePuzzleCaptcha`, `completeShapesCaptcha`, `completeIconCaptcha`, `completeWhirlCaptcha` |
@@ -70,22 +70,15 @@ The client exposes one typed property per API group. Each is generated from the 
 
 Per-endpoint TypeScript examples for every TikTok API operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
 
-## TikTok LIVE API included
+## TikTok LIVE and other platforms
 
-Everything in [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk) is part of this package too:
-
-| Property | TikTok LIVE API group |
+| Package | What it has |
 |---|---|
-| `client.webcast` | Core TikTok LIVE: bulk live checks, webcast feed, hashtag lists, rankings |
-| `client.anchors` | LIVE creators: webcast URL by `@username`, room info / ID / cover, gift gallery, earnings, moderators, LIVE analytics |
-| `client.rooms` | LIVE rooms: webcast URL by room ID, room info, room gifts, send chat |
-| `client.tikTokLiveEvents` | TikTok LIVE event history for a creator |
-| `client.gifts` | TikTok LIVE gifts: the gift list, the gift catalog, search and single-gift lookup |
-| `client.rankings` | LIVE creator leaderboards, rankings and ranking history |
-| `client.agencies` | TikTok LIVE agency catalog |
-| `client.alerts` / `client.alertTargets` | TikTok LIVE start/end alerts and webhook targets |
-| `client.moderation` | LIVE kicks, bans, mutes, sensitive words and comment toggles |
-| `client.tikTokWebSocketAPI` | Your cloud WebSocket connections and their state |
+| **`tiktok-api-sdk`** | TikTok only, without TikTok LIVE |
+| [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk) | TikTok LIVE only: rooms, creators, gifts, rankings, alerts and moderation |
+| [`@eulerstream/euler-api-sdk`](https://www.npmjs.com/package/@eulerstream/euler-api-sdk) | The full SDK: both of the above, plus Kick, Twitch, YouTube, Shopee, eBay and Whatnot |
+
+All three work the same way and use the same property and method names, so you can switch by changing the package name and the imported class.
 
 ## What you can build with the TikTok API
 
@@ -95,21 +88,10 @@ Everything in [`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-
 - **"Sign in with TikTok" flows** using the OAuth token, introspection and revocation routes
 - **Scrapers and data pipelines** that sign TikTok web requests through the API instead of maintaining signature code
 - **Captcha handling** for your own TikTok automation: puzzle, shapes, icon and whirl solvers
-- **Everything TikTok LIVE**: stream overlays, gift alerts, chat bots, moderation tools and LIVE monitoring
 
-## Migrating
-
-Coming from `tiktok-live-api-sdk` 0.8 or earlier, or from `@eulerstream/euler-api-sdk`? This package is the same client with everything it had, so migrating is a package name change:
-
-```bash
-npm uninstall tiktok-live-api-sdk
-npm install tiktok-api-sdk
-```
-
-Then point your imports at `tiktok-api-sdk`. The client class is now called `TikTokApiSdk`. The old name, `EulerStreamApiClient`, is still exported and still works, but it is deprecated and will be removed in a future major version. Default imports are unaffected, whatever you named them.
 ## Other languages
 
-The TikTok API SDK is also available for [Python](https://pypi.org/project/TikTokApiSdk/), [C# / .NET](https://www.nuget.org/packages/EulerApiSdk), [Java](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) and [Go](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go), and anything else can call the TikTok API over plain HTTP.
+The TikTok API SDK is also available for [Python](https://pypi.org/project/TikTokApiSdk/), [C# / .NET](https://www.nuget.org/packages/EulerApiSdk), [Java](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk) and [Go](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler), and anything else can call the TikTok API over plain HTTP.
 
 ## Links
 
@@ -118,8 +100,8 @@ The TikTok API SDK is also available for [Python](https://pypi.org/project/TikTo
 - OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
-- Source and issues: [github.com/EulerStream/TikTok-Api-Sdk](https://github.com/EulerStream/TikTok-Api-Sdk)
+- Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
 ## License
 
-[MIT](https://github.com/EulerStream/TikTok-Api-Sdk/blob/master/LICENSE) © EulerStream
+[MIT](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE) © EulerStream

@@ -2,8 +2,8 @@
 Surface tests for the TikTokLiveApiSdk Python package.
 
 TikTokLiveApiSdk ships the TikTok LIVE groups plus the account groups a
-LIVE integration needs; everything else lives only in TikTokApiSdk. The split
-is decided by spec/packages.json. These tests pin the outcome, and check that
+LIVE integration needs. The rest of TikTok is in TikTokApiSdk, and EulerApiSdk
+has everything. The split is decided by spec/packages.json. These tests pin the outcome, and check that
 the package installs nothing but its own import package.
 
 Run with: python test/test_surface.py
@@ -31,8 +31,9 @@ REQUIRED = [
 
 # The OAuth group is api.tik_tok_general or api.tik_tok_oauth, whichever tag the
 # committed spec carries; neither belongs here.
-GENERAL_ONLY = [
+NOT_HERE = [
     "analytics",
+    "tik_tok",
     "tik_tok_general",
     "tik_tok_oauth",
     "tik_tok_o_auth",
@@ -40,6 +41,9 @@ GENERAL_ONLY = [
     "tik_tok_captchas",
     "tik_tok_users",
     "tik_tok_videos",
+    "kick_live",
+    "twitch_live",
+    "spiral",
 ]
 
 # No total is asserted. A new "TikTok LIVE ..." tag joins this package
@@ -74,17 +78,17 @@ def test_live_groups_present():
         assert name in modules, f"{PACKAGE} should include api.{name}"
 
 
-def test_general_only_groups_absent():
+def test_other_groups_absent():
     modules = load_api_modules()
-    for name in GENERAL_ONLY:
+    for name in NOT_HERE:
         assert name not in modules, f"{PACKAGE} must not include api.{name}"
 
 
 def test_installs_only_its_own_import_package():
     # The package must not install anything under another import name. In
     # particular it must not provide ``EulerApiSdk``: that folder belongs to the
-    # old EulerApiSdk package, and writing into it breaks programs that still
-    # use that package in the same environment.
+    # full SDK, and writing into it breaks programs that use both in the same
+    # environment.
     import tomllib
 
     with open(os.path.join(PACKAGE_DIR, "pyproject.toml"), "rb") as fh:
@@ -107,7 +111,7 @@ def test_version_comes_from_the_package_version_file():
 if __name__ == "__main__":
     tests = [
         ("LIVE and account groups are present", test_live_groups_present),
-        ("General-only groups are absent", test_general_only_groups_absent),
+        ("Every other group is absent", test_other_groups_absent),
         ("Installs only its own import package", test_installs_only_its_own_import_package),
         ("Version comes from the package's version.txt", test_version_comes_from_the_package_version_file),
     ]

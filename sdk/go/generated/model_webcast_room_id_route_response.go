@@ -29,7 +29,7 @@ type WebcastRoomIdRouteResponse struct {
 	RoomId *string `json:"room_id,omitempty"`
 	RoomStatus *float64 `json:"room_status,omitempty"`
 	Source *string `json:"source,omitempty"`
-	// Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+	// Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
 	Detail NullableRoomResolutionDetail `json:"detail"`
 }
 

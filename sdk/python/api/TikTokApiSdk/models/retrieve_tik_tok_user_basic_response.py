@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.tik_tok_account_restriction_detail import TikTokAccountRestrictionDetail
     from ..models.tik_tok_user_basic_user import TikTokUserBasicUser
 
 
@@ -22,11 +23,13 @@ class RetrieveTikTokUserBasicResponse:
         code (float):
         message (str | Unset):
         user (TikTokUserBasicUser | Unset):
+        detail (TikTokAccountRestrictionDetail | Unset):
     """
 
     code: float
     message: str | Unset = UNSET
     user: TikTokUserBasicUser | Unset = UNSET
+    detail: TikTokAccountRestrictionDetail | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,6 +40,10 @@ class RetrieveTikTokUserBasicResponse:
         user: dict[str, Any] | Unset = UNSET
         if not isinstance(self.user, Unset):
             user = self.user.to_dict()
+
+        detail: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.detail, Unset):
+            detail = self.detail.to_dict()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -49,11 +56,14 @@ class RetrieveTikTokUserBasicResponse:
             field_dict["message"] = message
         if user is not UNSET:
             field_dict["user"] = user
+        if detail is not UNSET:
+            field_dict["detail"] = detail
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.tik_tok_account_restriction_detail import TikTokAccountRestrictionDetail  # noqa: PLC0415
         from ..models.tik_tok_user_basic_user import TikTokUserBasicUser  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -68,10 +78,18 @@ class RetrieveTikTokUserBasicResponse:
         else:
             user = TikTokUserBasicUser.from_dict(_user)
 
+        _detail = d.pop("detail", UNSET)
+        detail: TikTokAccountRestrictionDetail | Unset
+        if isinstance(_detail, Unset):
+            detail = UNSET
+        else:
+            detail = TikTokAccountRestrictionDetail.from_dict(_detail)
+
         retrieve_tik_tok_user_basic_response = cls(
             code=code,
             message=message,
             user=user,
+            detail=detail,
         )
 
         retrieve_tik_tok_user_basic_response.additional_properties = d

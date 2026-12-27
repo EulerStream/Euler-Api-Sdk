@@ -116,7 +116,7 @@ public class TikTokLiveGiftsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/gifts/catalog";
+        String localVarPath = "/tiktok/live/gifts/catalog";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -274,7 +274,7 @@ public class TikTokLiveGiftsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/gifts/catalog/{gift_id}"
+        String localVarPath = "/tiktok/live/gifts/catalog/{gift_id}"
             .replace("{" + "gift_id" + "}", localVarApiClient.escapeString(giftId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -415,7 +415,7 @@ public class TikTokLiveGiftsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/gifts";
+        String localVarPath = "/tiktok/live/gifts";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -566,7 +566,7 @@ public class TikTokLiveGiftsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/gifts/catalog/search";
+        String localVarPath = "/tiktok/live/gifts/catalog/search";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

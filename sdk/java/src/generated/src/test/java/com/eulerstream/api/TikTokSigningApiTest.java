@@ -123,7 +123,7 @@ public class TikTokSigningApiTest {
     }
 
     /**
-     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+     * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      *
      * @throws ApiException if the Api call fails
      */

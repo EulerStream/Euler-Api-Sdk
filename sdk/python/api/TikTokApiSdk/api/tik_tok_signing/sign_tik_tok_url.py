@@ -80,9 +80,9 @@ def sync_detailed(
     body: SignTikTokUrlBody,
     client_query: str | Unset = "ttlive-other",
 ) -> Response[SignTikTokUrlResponse | SignTikTokUrlResponse429 | SignTikTokUrlResponse500]:
-    """Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share
-    routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except
-    /passport.
+    """Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and
+    share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL
+    except /passport.
 
     Args:
         client_query (str | Unset):  Default: 'ttlive-other'.
@@ -114,9 +114,9 @@ def sync(
     body: SignTikTokUrlBody,
     client_query: str | Unset = "ttlive-other",
 ) -> SignTikTokUrlResponse | SignTikTokUrlResponse429 | SignTikTokUrlResponse500 | None:
-    """Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share
-    routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except
-    /passport.
+    """Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and
+    share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL
+    except /passport.
 
     Args:
         client_query (str | Unset):  Default: 'ttlive-other'.
@@ -143,9 +143,9 @@ async def asyncio_detailed(
     body: SignTikTokUrlBody,
     client_query: str | Unset = "ttlive-other",
 ) -> Response[SignTikTokUrlResponse | SignTikTokUrlResponse429 | SignTikTokUrlResponse500]:
-    """Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share
-    routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except
-    /passport.
+    """Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and
+    share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL
+    except /passport.
 
     Args:
         client_query (str | Unset):  Default: 'ttlive-other'.
@@ -175,9 +175,9 @@ async def asyncio(
     body: SignTikTokUrlBody,
     client_query: str | Unset = "ttlive-other",
 ) -> SignTikTokUrlResponse | SignTikTokUrlResponse429 | SignTikTokUrlResponse500 | None:
-    """Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share
-    routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except
-    /passport.
+    """Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and
+    share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL
+    except /passport.
 
     Args:
         client_query (str | Unset):  Default: 'ttlive-other'.

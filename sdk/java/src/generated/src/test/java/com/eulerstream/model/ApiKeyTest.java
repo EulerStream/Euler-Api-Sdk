@@ -47,11 +47,19 @@ public class ApiKeyTest {
     }
 
     /**
-     * Test the property 'value'
+     * Test the property 'prefix'
      */
     @Test
-    public void valueTest() {
-        // TODO: test value
+    public void prefixTest() {
+        // TODO: test prefix
+    }
+
+    /**
+     * Test the property 'suffix'
+     */
+    @Test
+    public void suffixTest() {
+        // TODO: test suffix
     }
 
     /**

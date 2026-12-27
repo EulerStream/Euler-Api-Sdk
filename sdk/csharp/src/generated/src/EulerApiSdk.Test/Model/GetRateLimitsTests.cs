@@ -97,5 +97,23 @@ namespace EulerApiSdk.Test.Model
         {
             // TODO unit test for the property 'Minute'
         }
+
+        /// <summary>
+        /// Test the property 'Connections'
+        /// </summary>
+        [Fact]
+        public void ConnectionsTest()
+        {
+            // TODO unit test for the property 'Connections'
+        }
+
+        /// <summary>
+        /// Test the property 'Subscriptions'
+        /// </summary>
+        [Fact]
+        public void SubscriptionsTest()
+        {
+            // TODO unit test for the property 'Subscriptions'
+        }
     }
 }

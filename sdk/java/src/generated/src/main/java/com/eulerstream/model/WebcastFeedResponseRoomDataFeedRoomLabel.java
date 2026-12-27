@@ -50,7 +50,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastFeedResponseRoomDataFeedRoomLabel
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class WebcastFeedResponseRoomDataFeedRoomLabel {
   public static final String SERIALIZED_NAME_URL_LIST = "url_list";
   @SerializedName(SERIALIZED_NAME_URL_LIST)

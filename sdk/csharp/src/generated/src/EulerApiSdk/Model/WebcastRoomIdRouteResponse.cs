@@ -41,7 +41,7 @@ namespace EulerApiSdk.Model
         /// <param name="roomId">roomId</param>
         /// <param name="roomStatus">roomStatus</param>
         /// <param name="source">source</param>
-        /// <param name="detail">Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.</param>
+        /// <param name="detail">Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.</param>
         [JsonConstructor]
         public WebcastRoomIdRouteResponse(double code, bool ok, List<string> routesAttempted, Option<string?> message = default, Option<bool?> isLive = default, Option<string?> roomId = default, Option<double?> roomStatus = default, Option<string?> source = default, RoomResolutionDetail? detail = default)
         {
@@ -143,9 +143,9 @@ namespace EulerApiSdk.Model
         public string? Source { get { return this.SourceOption.Value; } set { this.SourceOption = new(value); } }
 
         /// <summary>
-        /// Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+        /// Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
         /// </summary>
-        /// <value>Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.</value>
+        /// <value>Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.</value>
         [JsonPropertyName("detail")]
         public RoomResolutionDetail? Detail { get; set; }
 

@@ -85,7 +85,7 @@ jobs:
       # Each package has its own version in sdk/typescript/<package>/version.txt.
       - name: Preview version bump
         run: |
-          for package in live api; do
+          for package in live api euler; do
             CURRENT=$(tr -d ' \n' < "sdk/typescript/$package/version.txt")
             NEXT=$(python3 .github/scripts/next_version.py "$CURRENT" "${{ inputs.typescript_bump }}")
             echo "### TypeScript ($package): $CURRENT → $NEXT" >> "$GITHUB_STEP_SUMMARY"
@@ -101,7 +101,7 @@ jobs:
       # Each package has its own version in sdk/python/<package>/version.txt.
       - name: Preview version bump
         run: |
-          for package in live api; do
+          for package in live api euler; do
             CURRENT=$(tr -d ' \n' < "sdk/python/$package/version.txt")
             NEXT=$(python3 .github/scripts/next_version.py "$CURRENT" "${{ inputs.python_bump }}")
             echo "### Python ($package): $CURRENT → $NEXT" >> "$GITHUB_STEP_SUMMARY"
@@ -158,12 +158,19 @@ jobs:
     if: ${{ inputs.go_bump != 'skip' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: sdk-go
-          path: sdk/go
+          fetch-depth: 0
 
-      - name: Preview version
+      # Each module's version is its latest tag, named after its folder.
+      - name: Preview version bump
+        env:
+          BUMP: ${{ inputs.go_bump }}
         run: |
-          echo "### Go: published via git tag (no version file)" >> $GITHUB_STEP_SUMMARY
+          for module in sdk/go sdk/go/euler; do
+            LATEST=$(git tag --list "$module/v*" --sort=-v:refname | head -1)
+            CURRENT="${LATEST#"$module"/v}"
+            CURRENT="${CURRENT:-0.0.0}"
+            NEXT=$(python3 .github/scripts/next_version.py "$CURRENT" "$BUMP")
+            echo "### Go ($module): $CURRENT → $NEXT" >> "$GITHUB_STEP_SUMMARY"
+          done

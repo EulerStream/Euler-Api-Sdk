@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.eulerstream.model.ConnectRefusalResponse;
 import com.eulerstream.model.GetAvailableDates503Response;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
@@ -35,6 +36,7 @@ import com.eulerstream.model.RouteImageSource;
 import com.eulerstream.model.SendRoomChatRequest;
 import com.eulerstream.model.WebcastFetchPlatform;
 import com.eulerstream.model.WebcastLanguage;
+import com.eulerstream.model.WebcastRoomActivitiesResponse;
 import com.eulerstream.model.WebcastRoomChatRouteResponse;
 import com.eulerstream.model.WebcastRoomInfoByRoomIdRouteResponse;
 import com.eulerstream.model.WebcastRoomRankingsResponse;
@@ -100,7 +102,10 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -122,7 +127,7 @@ public class TikTokLiveRoomsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rooms/{room_id}/connect"
+        String localVarPath = "/tiktok/live/rooms/{room_id}/connect"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -210,7 +215,10 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -238,7 +246,10 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -268,7 +279,10 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -277,6 +291,163 @@ public class TikTokLiveRoomsApi {
 
         okhttp3.Call localVarCall = fetchWebcastURLValidateBeforeCall(roomId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveRoomActivities
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveRoomActivitiesCall(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/live/rooms/{room_id}/activities"
+            .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xOauthToken != null) {
+            localVarHeaderParams.put("x-oauth-token", localVarApiClient.parameterToString(xOauthToken));
+        }
+
+
+        if (xCookieHeader != null) {
+            localVarHeaderParams.put("x-cookie-header", localVarApiClient.parameterToString(xCookieHeader));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveRoomActivitiesValidateBeforeCall(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'roomId' is set
+        if (roomId == null) {
+            throw new ApiException("Missing the required parameter 'roomId' when calling retrieveRoomActivities(Async)");
+        }
+
+        return retrieveRoomActivitiesCall(roomId, xOauthToken, xCookieHeader, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @return WebcastRoomActivitiesResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public WebcastRoomActivitiesResponse retrieveRoomActivities(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader) throws ApiException {
+        ApiResponse<WebcastRoomActivitiesResponse> localVarResp = retrieveRoomActivitiesWithHttpInfo(roomId, xOauthToken, xCookieHeader);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @return ApiResponse&lt;WebcastRoomActivitiesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<WebcastRoomActivitiesResponse> retrieveRoomActivitiesWithHttpInfo(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader) throws ApiException {
+        okhttp3.Call localVarCall = retrieveRoomActivitiesValidateBeforeCall(roomId, xOauthToken, xCookieHeader, null);
+        Type localVarReturnType = new TypeToken<WebcastRoomActivitiesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveRoomActivitiesAsync(@javax.annotation.Nonnull String roomId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback<WebcastRoomActivitiesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveRoomActivitiesValidateBeforeCall(roomId, xOauthToken, xCookieHeader, _callback);
+        Type localVarReturnType = new TypeToken<WebcastRoomActivitiesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -314,7 +485,7 @@ public class TikTokLiveRoomsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rooms/{room_id}/gifts"
+        String localVarPath = "/tiktok/live/rooms/{room_id}/gifts"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -359,7 +530,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      * 
-     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
      * @param roomId The room ID of the TikTok LIVE session (required)
      * @param webcastLanguage Webcast language for locale-based fields (optional)
      * @return RoomGiftsResponse
@@ -381,7 +552,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      * 
-     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
      * @param roomId The room ID of the TikTok LIVE session (required)
      * @param webcastLanguage Webcast language for locale-based fields (optional)
      * @return ApiResponse&lt;RoomGiftsResponse&gt;
@@ -404,7 +575,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      *  (asynchronously)
-     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
      * @param roomId The room ID of the TikTok LIVE session (required)
      * @param webcastLanguage Webcast language for locale-based fields (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -439,7 +610,9 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -461,7 +634,7 @@ public class TikTokLiveRoomsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rooms/{room_id}/room_info"
+        String localVarPath = "/tiktok/live/rooms/{room_id}/room_info"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -517,7 +690,9 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -539,7 +714,9 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -563,7 +740,9 @@ public class TikTokLiveRoomsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -612,7 +791,7 @@ public class TikTokLiveRoomsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rooms/{room_id}/rankings"
+        String localVarPath = "/tiktok/live/rooms/{room_id}/rankings"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -767,7 +946,7 @@ public class TikTokLiveRoomsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> TikTok acknowledged the chat request. Room delivery is unconfirmed. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
@@ -790,7 +969,7 @@ public class TikTokLiveRoomsApi {
         Object localVarPostBody = sendRoomChatRequest;
 
         // create path and map variables
-        String localVarPath = "/webcast/rooms/{room_id}/chat"
+        String localVarPath = "/tiktok/live/rooms/{room_id}/chat"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -847,7 +1026,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      * 
-     * Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
      * @param roomId Room ID (required)
      * @param sendRoomChatRequest The payload configuration for sending a chat (required)
      * @param xOauthToken OAuth access token for session resolution (optional)
@@ -858,7 +1037,7 @@ public class TikTokLiveRoomsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> TikTok acknowledged the chat request. Room delivery is unconfirmed. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
@@ -871,7 +1050,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      * 
-     * Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
      * @param roomId Room ID (required)
      * @param sendRoomChatRequest The payload configuration for sending a chat (required)
      * @param xOauthToken OAuth access token for session resolution (optional)
@@ -882,7 +1061,7 @@ public class TikTokLiveRoomsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> TikTok acknowledged the chat request. Room delivery is unconfirmed. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
@@ -896,7 +1075,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      *  (asynchronously)
-     * Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
      * @param roomId Room ID (required)
      * @param sendRoomChatRequest The payload configuration for sending a chat (required)
      * @param xOauthToken OAuth access token for session resolution (optional)
@@ -908,7 +1087,7 @@ public class TikTokLiveRoomsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> TikTok acknowledged the chat request. Room delivery is unconfirmed. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>

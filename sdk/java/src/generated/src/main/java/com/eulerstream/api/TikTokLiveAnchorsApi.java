@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.eulerstream.model.ConnectRefusalResponse;
 import com.eulerstream.model.CreatorIdType;
 import com.eulerstream.model.GetAvailableDates503Response;
 import com.eulerstream.model.LiveAnalyticsUserInteractionsAPIResponse;
@@ -127,7 +128,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{numeric_id}/moderation/moderators"
+        String localVarPath = "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -279,7 +280,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -301,7 +305,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/connect"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/connect"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -389,7 +393,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -417,7 +424,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -447,7 +457,10 @@ public class TikTokLiveAnchorsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The JWT was not created with this capability enabled.  The LIVE is on, but it is not open to this viewer. &#x60;detail.reason&#x60; says why. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The room has ended, or TikTok gave no stream for it and did not say why in time. &#x60;detail.reason&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 451 </td><td> The LIVE is on, but it is not available in the region it was requested from. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
@@ -495,7 +508,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{numeric_id}/moderation/moderators"
+        String localVarPath = "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -666,7 +679,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/me/rooms/{room_id}/interactions"
+        String localVarPath = "/tiktok/live/anchors/me/rooms/{room_id}/interactions"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -844,7 +857,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/me/rooms/{room_id}/details"
+        String localVarPath = "/tiktok/live/anchors/me/rooms/{room_id}/details"
             .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1011,7 +1024,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/me/rooms";
+        String localVarPath = "/tiktok/live/anchors/me/rooms";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1181,7 +1194,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/room_cover"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/room_cover"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1336,7 +1349,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{creator_id}/room_id"
+        String localVarPath = "/tiktok/live/anchors/{creator_id}/room_id"
             .replace("{" + "creator_id" + "}", localVarApiClient.escapeString(creatorId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1484,7 +1497,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{creator_id}/room_info"
+        String localVarPath = "/tiktok/live/anchors/{creator_id}/room_info"
             .replace("{" + "creator_id" + "}", localVarApiClient.escapeString(creatorId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1639,7 +1652,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/room_info/crawled"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/room_info/crawled"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1789,7 +1802,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{numeric_id}/moderation/moderators"
+        String localVarPath = "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1956,7 +1969,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/gift_gallery"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/gift_gallery"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -2132,7 +2145,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/earnings"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/earnings"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -2316,7 +2329,7 @@ public class TikTokLiveAnchorsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/anchors/{unique_id}/user_id"
+        String localVarPath = "/tiktok/live/anchors/{unique_id}/user_id"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();

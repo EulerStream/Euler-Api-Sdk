@@ -24,7 +24,8 @@ type JWTConfigurationWebSocketData struct {
 	OauthToken *string `json:"oauthToken,omitempty"`
 	TtTargetIdc *string `json:"ttTargetIdc,omitempty"`
 	SessionId *string `json:"sessionId,omitempty"`
-	AllowedCreators []string `json:"allowedCreators"`
+	// The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+	AllowedChannels map[string][]string `json:"allowedChannels,omitempty"`
 	MaxWebSockets float64 `json:"maxWebSockets"`
 }
 
@@ -34,9 +35,8 @@ type _JWTConfigurationWebSocketData JWTConfigurationWebSocketData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJWTConfigurationWebSocketData(allowedCreators []string, maxWebSockets float64) *JWTConfigurationWebSocketData {
+func NewJWTConfigurationWebSocketData(maxWebSockets float64) *JWTConfigurationWebSocketData {
 	this := JWTConfigurationWebSocketData{}
-	this.AllowedCreators = allowedCreators
 	this.MaxWebSockets = maxWebSockets
 	return &this
 }
@@ -145,30 +145,37 @@ func (o *JWTConfigurationWebSocketData) SetSessionId(v string) {
 	o.SessionId = &v
 }
 
-// GetAllowedCreators returns the AllowedCreators field value
-// If the value is explicit nil, the zero value for []string will be returned
-func (o *JWTConfigurationWebSocketData) GetAllowedCreators() []string {
+// GetAllowedChannels returns the AllowedChannels field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *JWTConfigurationWebSocketData) GetAllowedChannels() map[string][]string {
 	if o == nil {
-		var ret []string
+		var ret map[string][]string
 		return ret
 	}
-
-	return o.AllowedCreators
+	return o.AllowedChannels
 }
 
-// GetAllowedCreatorsOk returns a tuple with the AllowedCreators field value
+// GetAllowedChannelsOk returns a tuple with the AllowedChannels field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *JWTConfigurationWebSocketData) GetAllowedCreatorsOk() ([]string, bool) {
-	if o == nil || IsNil(o.AllowedCreators) {
+func (o *JWTConfigurationWebSocketData) GetAllowedChannelsOk() (*map[string][]string, bool) {
+	if o == nil || IsNil(o.AllowedChannels) {
 		return nil, false
 	}
-	return o.AllowedCreators, true
+	return &o.AllowedChannels, true
 }
 
-// SetAllowedCreators sets field value
-func (o *JWTConfigurationWebSocketData) SetAllowedCreators(v []string) {
-	o.AllowedCreators = v
+// HasAllowedChannels returns a boolean if a field has been set.
+func (o *JWTConfigurationWebSocketData) HasAllowedChannels() bool {
+	if o != nil && !IsNil(o.AllowedChannels) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedChannels gets a reference to the given map[string][]string and assigns it to the AllowedChannels field.
+func (o *JWTConfigurationWebSocketData) SetAllowedChannels(v map[string][]string) {
+	o.AllowedChannels = v
 }
 
 // GetMaxWebSockets returns the MaxWebSockets field value
@@ -214,8 +221,8 @@ func (o JWTConfigurationWebSocketData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SessionId) {
 		toSerialize["sessionId"] = o.SessionId
 	}
-	if o.AllowedCreators != nil {
-		toSerialize["allowedCreators"] = o.AllowedCreators
+	if o.AllowedChannels != nil {
+		toSerialize["allowedChannels"] = o.AllowedChannels
 	}
 	toSerialize["maxWebSockets"] = o.MaxWebSockets
 	return toSerialize, nil
@@ -226,7 +233,6 @@ func (o *JWTConfigurationWebSocketData) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"allowedCreators",
 		"maxWebSockets",
 	}
 

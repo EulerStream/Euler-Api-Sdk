@@ -50,7 +50,7 @@ import com.eulerstream.JSON;
 /**
  * Resolve a TikTok LIVE user&#39;s profile card from their numeric &#x60;target_uid&#x60; via the SIGNED &#x60;/webcast/user/&#x60; endpoint on &#x60;webcast.tiktokv.com&#x60;. Signed like a normal webcast route (ttwid + X-Bogus/X-Gnarly) and routed through the caller-provided proxy, but does NOT require a session id. The raw response carries a large &#x60;data&#x60; object riddled with &#x60;deprecated*&#x60; placeholders, &#x60;author_stats&#x60;, and null/empty fields; the route strips those out and returns the cleaned user under &#x60;user&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class TikTokUserInfoByIdImage {
   public static final String SERIALIZED_NAME_URI = "uri";
   @SerializedName(SERIALIZED_NAME_URI)

@@ -54,84 +54,30 @@ namespace EulerApiSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Id'
+        /// Test the property 'Metadata'
         /// </summary>
         [Fact]
-        public void IdTest()
+        public void MetadataTest()
         {
-            // TODO unit test for the property 'Id'
+            // TODO unit test for the property 'Metadata'
         }
 
         /// <summary>
-        /// Test the property 'ExpiresAt'
+        /// Test the property 'Api'
         /// </summary>
         [Fact]
-        public void ExpiresAtTest()
+        public void ApiTest()
         {
-            // TODO unit test for the property 'ExpiresAt'
+            // TODO unit test for the property 'Api'
         }
 
         /// <summary>
-        /// Test the property 'Ttl'
+        /// Test the property 'Websockets'
         /// </summary>
         [Fact]
-        public void TtlTest()
+        public void WebsocketsTest()
         {
-            // TODO unit test for the property 'Ttl'
-        }
-
-        /// <summary>
-        /// Test the property 'AccountId'
-        /// </summary>
-        [Fact]
-        public void AccountIdTest()
-        {
-            // TODO unit test for the property 'AccountId'
-        }
-
-        /// <summary>
-        /// Test the property 'ApiKeyId'
-        /// </summary>
-        [Fact]
-        public void ApiKeyIdTest()
-        {
-            // TODO unit test for the property 'ApiKeyId'
-        }
-
-        /// <summary>
-        /// Test the property 'Extra'
-        /// </summary>
-        [Fact]
-        public void ExtraTest()
-        {
-            // TODO unit test for the property 'Extra'
-        }
-
-        /// <summary>
-        /// Test the property 'Name'
-        /// </summary>
-        [Fact]
-        public void NameTest()
-        {
-            // TODO unit test for the property 'Name'
-        }
-
-        /// <summary>
-        /// Test the property 'Limits'
-        /// </summary>
-        [Fact]
-        public void LimitsTest()
-        {
-            // TODO unit test for the property 'Limits'
-        }
-
-        /// <summary>
-        /// Test the property 'WebSocketData'
-        /// </summary>
-        [Fact]
-        public void WebSocketDataTest()
-        {
-            // TODO unit test for the property 'WebSocketData'
+            // TODO unit test for the property 'Websockets'
         }
 
         /// <summary>

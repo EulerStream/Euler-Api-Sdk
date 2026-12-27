@@ -42,48 +42,52 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieve the currently connected WebSocket clients for your account.
+        /// Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetWebSocketsApiResponse"/>&gt;</returns>
+        [Obsolete]
         Task<IGetWebSocketsApiResponse> GetWebSocketsAsync(double accountId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieve the currently connected WebSocket clients for your account.
+        /// Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
         /// </remarks>
         /// <param name="accountId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetWebSocketsApiResponse"/>?&gt;</returns>
+        [Obsolete]
         Task<IGetWebSocketsApiResponse?> GetWebSocketsOrDefaultAsync(double accountId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieve the currently connected WebSocket clients for your account.
+        /// Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId"></param>
         /// <param name="websocketId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebSocketStateApiResponse"/>&gt;</returns>
+        [Obsolete]
         Task<IRetrieveWebSocketStateApiResponse> RetrieveWebSocketStateAsync(double accountId, string websocketId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieve the currently connected WebSocket clients for your account.
+        /// Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
         /// </remarks>
         /// <param name="accountId"></param>
         /// <param name="websocketId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebSocketStateApiResponse"/>?&gt;</returns>
+        [Obsolete]
         Task<IRetrieveWebSocketStateApiResponse?> RetrieveWebSocketStateOrDefaultAsync(double accountId, string websocketId, System.Threading.CancellationToken cancellationToken = default);
     }
 
@@ -283,7 +287,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorGetWebSockets(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, double accountId);
 
         /// <summary>
-        ///  Retrieve the currently connected WebSocket clients for your account.
+        ///  Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
         /// </summary>
         /// <param name="accountId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -301,7 +305,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Retrieve the currently connected WebSocket clients for your account.
+        ///  Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId"></param>
@@ -321,8 +325,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/websockets/{account_id}"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/websockets/{account_id}");
+                        ? "/tiktok/live/websockets/{account_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/websockets/{account_id}");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Baccount_id%7D", Uri.EscapeDataString(accountId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -360,7 +364,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/websockets/{account_id}", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/websockets/{account_id}", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -380,7 +384,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorGetWebSocketsDefaultImplementation(e, "/webcast/websockets/{account_id}", uriBuilderLocalVar.Path, accountId);
+                OnErrorGetWebSocketsDefaultImplementation(e, "/tiktok/live/websockets/{account_id}", uriBuilderLocalVar.Path, accountId);
                 Events.ExecuteOnErrorGetWebSockets(e);
                 throw;
             }
@@ -657,7 +661,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorRetrieveWebSocketState(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, double accountId, string websocketId);
 
         /// <summary>
-        ///  Retrieve the currently connected WebSocket clients for your account.
+        ///  Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
         /// </summary>
         /// <param name="accountId"></param>
         /// <param name="websocketId"></param>
@@ -676,7 +680,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Retrieve the currently connected WebSocket clients for your account.
+        ///  Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId"></param>
@@ -699,8 +703,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/websockets/{account_id}/{websocket_id}"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/websockets/{account_id}/{websocket_id}");
+                        ? "/tiktok/live/websockets/{account_id}/{websocket_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/websockets/{account_id}/{websocket_id}");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Baccount_id%7D", Uri.EscapeDataString(accountId.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bwebsocket_id%7D", Uri.EscapeDataString(websocketId.ToString()));
 
@@ -739,7 +743,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/websockets/{account_id}/{websocket_id}", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/websockets/{account_id}/{websocket_id}", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -759,7 +763,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveWebSocketStateDefaultImplementation(e, "/webcast/websockets/{account_id}/{websocket_id}", uriBuilderLocalVar.Path, accountId, websocketId);
+                OnErrorRetrieveWebSocketStateDefaultImplementation(e, "/tiktok/live/websockets/{account_id}/{websocket_id}", uriBuilderLocalVar.Path, accountId, websocketId);
                 Events.ExecuteOnErrorRetrieveWebSocketState(e);
                 throw;
             }

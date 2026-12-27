@@ -67,7 +67,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create a new API key
+        /// Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId">The ID of the account to create the key for</param>
@@ -80,7 +80,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create a new API key
+        /// Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
         /// </remarks>
         /// <param name="accountId">The ID of the account to create the key for</param>
         /// <param name="createKeyPayload">The configuration for the new key</param>
@@ -923,7 +923,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorCreateKey(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, double accountId, CreateKeyPayload createKeyPayload);
 
         /// <summary>
-        ///  Create a new API key
+        ///  Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
         /// </summary>
         /// <param name="accountId">The ID of the account to create the key for</param>
         /// <param name="createKeyPayload">The configuration for the new key</param>
@@ -942,7 +942,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Create a new API key
+        ///  Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="accountId">The ID of the account to create the key for</param>

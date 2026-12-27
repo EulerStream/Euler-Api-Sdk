@@ -92,6 +92,54 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
+        /// Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityApiResponse"/>&gt;</returns>
+        Task<IRetrieveWebcastActivityApiResponse> RetrieveWebcastActivityAsync(string activityCode, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+        /// </remarks>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityApiResponse"/>?&gt;</returns>
+        Task<IRetrieveWebcastActivityApiResponse?> RetrieveWebcastActivityOrDefaultAsync(string activityCode, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="numericId">The numeric user ID of the anchor.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityAnchorRanksApiResponse"/>&gt;</returns>
+        Task<IRetrieveWebcastActivityAnchorRanksApiResponse> RetrieveWebcastActivityAnchorRanksAsync(string activityCode, string numericId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+        /// </remarks>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="numericId">The numeric user ID of the anchor.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityAnchorRanksApiResponse"/>?&gt;</returns>
+        Task<IRetrieveWebcastActivityAnchorRanksApiResponse?> RetrieveWebcastActivityAnchorRanksOrDefaultAsync(string activityCode, string numericId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
         /// Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
@@ -183,6 +231,66 @@ namespace EulerApiSdk.Api
     /// The <see cref="IRetrieveHashtagListApiResponse"/>
     /// </summary>
     public interface IRetrieveHashtagListApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.HashtagListAPIResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IRetrieveWebcastActivityApiResponse"/>
+    /// </summary>
+    public interface IRetrieveWebcastActivityApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastActivityResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IRetrieveWebcastActivityAnchorRanksApiResponse"/>
+    /// </summary>
+    public interface IRetrieveWebcastActivityAnchorRanksApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.WebcastActivityAnchorRanksResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>, IServiceUnavailable<EulerApiSdk.Model.GetAvailableDates503Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -312,6 +420,46 @@ namespace EulerApiSdk.Api
         internal void ExecuteOnErrorRetrieveHashtagList(Exception exception)
         {
             OnErrorRetrieveHashtagList?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnRetrieveWebcastActivity;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorRetrieveWebcastActivity;
+
+        internal void ExecuteOnRetrieveWebcastActivity(TikTokLIVEApi.RetrieveWebcastActivityApiResponse apiResponse)
+        {
+            OnRetrieveWebcastActivity?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorRetrieveWebcastActivity(Exception exception)
+        {
+            OnErrorRetrieveWebcastActivity?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnRetrieveWebcastActivityAnchorRanks;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorRetrieveWebcastActivityAnchorRanks;
+
+        internal void ExecuteOnRetrieveWebcastActivityAnchorRanks(TikTokLIVEApi.RetrieveWebcastActivityAnchorRanksApiResponse apiResponse)
+        {
+            OnRetrieveWebcastActivityAnchorRanks?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorRetrieveWebcastActivityAnchorRanks(Exception exception)
+        {
+            OnErrorRetrieveWebcastActivityAnchorRanks?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -516,8 +664,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/bulk_live_check"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/bulk_live_check");
+                        ? "/tiktok/live/bulk_live_check"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/bulk_live_check");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -593,7 +741,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/bulk_live_check", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/bulk_live_check", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -613,7 +761,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveBulkLiveCheckDefaultImplementation(e, "/webcast/bulk_live_check", uriBuilderLocalVar.Path, retrieveBulkLiveCheckRequest, xOauthToken, xCookieHeader);
+                OnErrorRetrieveBulkLiveCheckDefaultImplementation(e, "/tiktok/live/bulk_live_check", uriBuilderLocalVar.Path, retrieveBulkLiveCheckRequest, xOauthToken, xCookieHeader);
                 Events.ExecuteOnErrorRetrieveBulkLiveCheck(e);
                 throw;
             }
@@ -913,8 +1061,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/hashtags"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/hashtags");
+                        ? "/tiktok/live/hashtags"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/hashtags");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -968,7 +1116,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/hashtags", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/hashtags", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -988,7 +1136,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveHashtagListDefaultImplementation(e, "/webcast/hashtags", uriBuilderLocalVar.Path, xImageSource);
+                OnErrorRetrieveHashtagListDefaultImplementation(e, "/tiktok/live/hashtags", uriBuilderLocalVar.Path, xImageSource);
                 Events.ExecuteOnErrorRetrieveHashtagList(e);
                 throw;
             }
@@ -1062,6 +1210,761 @@ namespace EulerApiSdk.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk([NotNullWhen(true)]out EulerApiSdk.Model.HashtagListAPIResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf429Response? TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf429Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf429Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf500Response? InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf500Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf500Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.GetAvailableDates503Response? ServiceUnavailable()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.GetAvailableDates503Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out EulerApiSdk.Model.GetAvailableDates503Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatRetrieveWebcastActivity(ref string activityCode);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="activityCode"></param>
+        /// <returns></returns>
+        private void ValidateRetrieveWebcastActivity(string activityCode)
+        {
+            if (activityCode == null)
+                throw new ArgumentNullException(nameof(activityCode));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="activityCode"></param>
+        private void AfterRetrieveWebcastActivityDefaultImplementation(IRetrieveWebcastActivityApiResponse apiResponseLocalVar, string activityCode)
+        {
+            bool suppressDefaultLog = false;
+            AfterRetrieveWebcastActivity(ref suppressDefaultLog, apiResponseLocalVar, activityCode);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="activityCode"></param>
+        partial void AfterRetrieveWebcastActivity(ref bool suppressDefaultLog, IRetrieveWebcastActivityApiResponse apiResponseLocalVar, string activityCode);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="activityCode"></param>
+        private void OnErrorRetrieveWebcastActivityDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string activityCode)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorRetrieveWebcastActivity(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, activityCode);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="activityCode"></param>
+        partial void OnErrorRetrieveWebcastActivity(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string activityCode);
+
+        /// <summary>
+        ///  Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+        /// </summary>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveWebcastActivityApiResponse?> RetrieveWebcastActivityOrDefaultAsync(string activityCode, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await RetrieveWebcastActivityAsync(activityCode, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Retrieve a TikTok LIVE campaign (\&quot;activity\&quot;) by TikTok&#39;s own code for it, such as &#x60;t_26_fest_r_us&#x60;: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room&#39;s campaign banner carries; the room activities route lists the codes of a room&#39;s banners. A campaign TikTok runs per region has one code per region.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveWebcastActivityApiResponse> RetrieveWebcastActivityAsync(string activityCode, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateRetrieveWebcastActivity(activityCode);
+
+                FormatRetrieveWebcastActivity(ref activityCode);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/tiktok/live/activities/{activity_code}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/activities/{activity_code}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bactivity_code%7D", Uri.EscapeDataString(activityCode.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("apiKey", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+
+                    apiKeyTokenLocalVar1.UseInQuery(httpRequestMessageLocalVar, uriBuilderLocalVar, parseQueryStringLocalVar);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    ApiKeyToken apiKeyTokenLocalVar2 = (ApiKeyToken) await ApiKeyProvider.GetAsync("x-api-key", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar2);
+                    apiKeyTokenLocalVar2.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        RetrieveWebcastActivityApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/activities/{activity_code}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterRetrieveWebcastActivityDefaultImplementation(apiResponseLocalVar, activityCode);
+
+                        Events.ExecuteOnRetrieveWebcastActivity(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorRetrieveWebcastActivityDefaultImplementation(e, "/tiktok/live/activities/{activity_code}", uriBuilderLocalVar.Path, activityCode);
+                Events.ExecuteOnErrorRetrieveWebcastActivity(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="RetrieveWebcastActivityApiResponse"/>
+        /// </summary>
+        public partial class RetrieveWebcastActivityApiResponse : EulerApiSdk.Client.ApiResponse, IRetrieveWebcastActivityApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<TikTokLIVEApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="RetrieveWebcastActivityApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveWebcastActivityApiResponse(ILogger<TikTokLIVEApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="RetrieveWebcastActivityApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveWebcastActivityApiResponse(ILogger<TikTokLIVEApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastActivityResponse? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastActivityResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out EulerApiSdk.Model.WebcastActivityResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf429Response? TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf429Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf429Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf500Response? InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf500Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf500Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.GetAvailableDates503Response? ServiceUnavailable()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.GetAvailableDates503Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out EulerApiSdk.Model.GetAvailableDates503Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatRetrieveWebcastActivityAnchorRanks(ref string activityCode, ref string numericId);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="activityCode"></param>
+        /// <param name="numericId"></param>
+        /// <returns></returns>
+        private void ValidateRetrieveWebcastActivityAnchorRanks(string activityCode, string numericId)
+        {
+            if (activityCode == null)
+                throw new ArgumentNullException(nameof(activityCode));
+
+            if (numericId == null)
+                throw new ArgumentNullException(nameof(numericId));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="activityCode"></param>
+        /// <param name="numericId"></param>
+        private void AfterRetrieveWebcastActivityAnchorRanksDefaultImplementation(IRetrieveWebcastActivityAnchorRanksApiResponse apiResponseLocalVar, string activityCode, string numericId)
+        {
+            bool suppressDefaultLog = false;
+            AfterRetrieveWebcastActivityAnchorRanks(ref suppressDefaultLog, apiResponseLocalVar, activityCode, numericId);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="activityCode"></param>
+        /// <param name="numericId"></param>
+        partial void AfterRetrieveWebcastActivityAnchorRanks(ref bool suppressDefaultLog, IRetrieveWebcastActivityAnchorRanksApiResponse apiResponseLocalVar, string activityCode, string numericId);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="activityCode"></param>
+        /// <param name="numericId"></param>
+        private void OnErrorRetrieveWebcastActivityAnchorRanksDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string activityCode, string numericId)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorRetrieveWebcastActivityAnchorRanks(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, activityCode, numericId);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="activityCode"></param>
+        /// <param name="numericId"></param>
+        partial void OnErrorRetrieveWebcastActivityAnchorRanks(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string activityCode, string numericId);
+
+        /// <summary>
+        ///  Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+        /// </summary>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="numericId">The numeric user ID of the anchor.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityAnchorRanksApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveWebcastActivityAnchorRanksApiResponse?> RetrieveWebcastActivityAnchorRanksOrDefaultAsync(string activityCode, string numericId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await RetrieveWebcastActivityAnchorRanksAsync(activityCode, numericId, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\&quot;activity\&quot;): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor&#39;s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityCode">TikTok&#39;s code for the activity, e.g. t_26_fest_r_us.</param>
+        /// <param name="numericId">The numeric user ID of the anchor.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveWebcastActivityAnchorRanksApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveWebcastActivityAnchorRanksApiResponse> RetrieveWebcastActivityAnchorRanksAsync(string activityCode, string numericId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateRetrieveWebcastActivityAnchorRanks(activityCode, numericId);
+
+                FormatRetrieveWebcastActivityAnchorRanks(ref activityCode, ref numericId);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bactivity_code%7D", Uri.EscapeDataString(activityCode.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bnumeric_id%7D", Uri.EscapeDataString(numericId.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("apiKey", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+
+                    apiKeyTokenLocalVar1.UseInQuery(httpRequestMessageLocalVar, uriBuilderLocalVar, parseQueryStringLocalVar);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    ApiKeyToken apiKeyTokenLocalVar2 = (ApiKeyToken) await ApiKeyProvider.GetAsync("x-api-key", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar2);
+                    apiKeyTokenLocalVar2.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        RetrieveWebcastActivityAnchorRanksApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterRetrieveWebcastActivityAnchorRanksDefaultImplementation(apiResponseLocalVar, activityCode, numericId);
+
+                        Events.ExecuteOnRetrieveWebcastActivityAnchorRanks(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorRetrieveWebcastActivityAnchorRanksDefaultImplementation(e, "/tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks", uriBuilderLocalVar.Path, activityCode, numericId);
+                Events.ExecuteOnErrorRetrieveWebcastActivityAnchorRanks(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="RetrieveWebcastActivityAnchorRanksApiResponse"/>
+        /// </summary>
+        public partial class RetrieveWebcastActivityAnchorRanksApiResponse : EulerApiSdk.Client.ApiResponse, IRetrieveWebcastActivityAnchorRanksApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<TikTokLIVEApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="RetrieveWebcastActivityAnchorRanksApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveWebcastActivityAnchorRanksApiResponse(ILogger<TikTokLIVEApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="RetrieveWebcastActivityAnchorRanksApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveWebcastActivityAnchorRanksApiResponse(ILogger<TikTokLIVEApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.WebcastActivityAnchorRanksResponse? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.WebcastActivityAnchorRanksResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out EulerApiSdk.Model.WebcastActivityAnchorRanksResponse? result)
             {
                 result = null;
 
@@ -1294,8 +2197,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/feed"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/feed");
+                        ? "/tiktok/live/feed"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/feed");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -1353,7 +2256,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/feed", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/feed", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1373,7 +2276,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveWebcastFeedDefaultImplementation(e, "/webcast/feed", uriBuilderLocalVar.Path, region, xImageSource);
+                OnErrorRetrieveWebcastFeedDefaultImplementation(e, "/tiktok/live/feed", uriBuilderLocalVar.Path, region, xImageSource);
                 Events.ExecuteOnErrorRetrieveWebcastFeed(e);
                 throw;
             }
@@ -1738,8 +2641,8 @@ namespace EulerApiSdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/webcast/rankings"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/webcast/rankings");
+                        ? "/tiktok/live/rankings"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/live/rankings");
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
 
@@ -1826,7 +2729,7 @@ namespace EulerApiSdk.Api
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/webcast/rankings", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/live/rankings", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -1846,7 +2749,7 @@ namespace EulerApiSdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRetrieveWebcastRankingsDefaultImplementation(e, "/webcast/rankings", uriBuilderLocalVar.Path, region, rankType, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource);
+                OnErrorRetrieveWebcastRankingsDefaultImplementation(e, "/tiktok/live/rankings", uriBuilderLocalVar.Path, region, rankType, xOauthToken, xCookieHeader, sessionId, ttTargetIdc, xImageSource);
                 Events.ExecuteOnErrorRetrieveWebcastRankings(e);
                 throw;
             }

@@ -32,7 +32,12 @@ namespace EulerApiSdk.Model
         /// <summary>
         /// Enum NoLiveProfile for value: no_live_profile
         /// </summary>
-        NoLiveProfile = 1
+        NoLiveProfile = 1,
+
+        /// <summary>
+        /// Enum LiveRestricted for value: live_restricted
+        /// </summary>
+        LiveRestricted = 2
     }
 
     /// <summary>
@@ -50,6 +55,9 @@ namespace EulerApiSdk.Model
             if (value.Equals("no_live_profile"))
                 return RoomResolutionReason.NoLiveProfile;
 
+            if (value.Equals("live_restricted"))
+                return RoomResolutionReason.LiveRestricted;
+
             throw new NotImplementedException($"Could not convert value to type RoomResolutionReason: '{value}'");
         }
 
@@ -62,6 +70,9 @@ namespace EulerApiSdk.Model
         {
             if (value.Equals("no_live_profile"))
                 return RoomResolutionReason.NoLiveProfile;
+
+            if (value.Equals("live_restricted"))
+                return RoomResolutionReason.LiveRestricted;
 
             return null;
         }
@@ -76,6 +87,9 @@ namespace EulerApiSdk.Model
         {
             if (value == RoomResolutionReason.NoLiveProfile)
                 return "no_live_profile";
+
+            if (value == RoomResolutionReason.LiveRestricted)
+                return "live_restricted";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

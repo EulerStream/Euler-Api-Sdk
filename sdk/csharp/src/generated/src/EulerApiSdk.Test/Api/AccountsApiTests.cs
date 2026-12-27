@@ -70,7 +70,7 @@ namespace EulerApiSdk.Test.Api
         {
             var response = await _instance.RetrieveAccountSelfAsync();
             var model = response.Ok();
-            Assert.IsType<RetrieveAccountResponse>(model);
+            Assert.IsType<RetrieveAccountSelfResponse>(model);
         }
     }
 }

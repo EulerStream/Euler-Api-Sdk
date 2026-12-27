@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [live, api]
+        package: [live, api, euler]
     steps:
       - uses: actions/checkout@v4
 
@@ -68,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [live, api]
+        package: [live, api, euler]
     steps:
       - uses: actions/checkout@v4
 
@@ -125,6 +125,10 @@ jobs:
 
   test-go:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [sdk/go, sdk/go/euler]
     steps:
       - uses: actions/checkout@v4
 
@@ -140,8 +144,8 @@ jobs:
         run: npm install -g pnpm && pnpm install
 
       - name: Run fix script tests
-        run: npx tsx sdk/go/test/fix-enum-conflicts.test.ts
+        run: npx tsx sdk/go/common/test/fix-enum-conflicts.test.ts
 
       - name: Run SDK tests
-        working-directory: sdk/go
+        working-directory: ${{ matrix.module }}
         run: go test ./... -v

@@ -46,6 +46,8 @@ public enum AccountScopes {
   
   NUMBER_6(new BigDecimal("6")),
   
+  NUMBER_25(new BigDecimal("25")),
+  
   NUMBER_7(new BigDecimal("7")),
   
   NUMBER_12(new BigDecimal("12")),

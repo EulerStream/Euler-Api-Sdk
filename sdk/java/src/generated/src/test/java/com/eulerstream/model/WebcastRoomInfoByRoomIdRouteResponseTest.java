@@ -13,6 +13,7 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.ConnectRefusalDetail;
 import com.eulerstream.model.RoomInfoFetchApiRoute;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.google.gson.TypeAdapter;
@@ -87,6 +88,14 @@ public class WebcastRoomInfoByRoomIdRouteResponseTest {
     @Test
     public void dataTest() {
         // TODO: test data
+    }
+
+    /**
+     * Test the property 'detail'
+     */
+    @Test
+    public void detailTest() {
+        // TODO: test detail
     }
 
 }

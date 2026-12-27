@@ -2,5 +2,11 @@
   "live": {
     "includeTagPrefixes": ["TikTok LIVE"],
     "includeTags": ["TikTok WebSocket API", "Accounts", "Authentication"]
+  },
+  "tiktok": {
+    "includeTagPrefixes": ["TikTok"],
+    "includeTags": ["Accounts", "Authentication", "Analytics"],
+    "excludeTagPrefixes": ["TikTok LIVE"],
+    "excludeTags": ["TikTok WebSocket API"]
   }
 }

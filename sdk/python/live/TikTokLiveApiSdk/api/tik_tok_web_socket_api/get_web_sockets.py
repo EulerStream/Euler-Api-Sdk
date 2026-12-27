@@ -18,7 +18,7 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/webcast/websockets/{account_id}".format(
+        "url": "/tiktok/live/websockets/{account_id}".format(
             account_id=quote(str(account_id), safe=""),
         ),
     }
@@ -83,6 +83,8 @@ def sync_detailed(
 ]:
     """Retrieve the currently connected WebSocket clients for your account.
 
+    This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
+
     Args:
         account_id (float):
 
@@ -118,6 +120,8 @@ def sync(
 ):
     """Retrieve the currently connected WebSocket clients for your account.
 
+    This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
+
     Args:
         account_id (float):
 
@@ -143,6 +147,8 @@ async def asyncio_detailed(
     GetWebSocketsResponse429 | GetWebSocketsResponse500 | GetWebSocketsResponse503 | RetrieveWebSocketsRouteResponse
 ]:
     """Retrieve the currently connected WebSocket clients for your account.
+
+    This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
 
     Args:
         account_id (float):
@@ -176,6 +182,8 @@ async def asyncio(
     | None
 ):
     """Retrieve the currently connected WebSocket clients for your account.
+
+    This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
 
     Args:
         account_id (float):

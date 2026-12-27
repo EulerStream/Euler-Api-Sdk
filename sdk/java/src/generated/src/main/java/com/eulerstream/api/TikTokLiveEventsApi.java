@@ -113,7 +113,7 @@ public class TikTokLiveEventsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/events/anchors/{numeric_id}"
+        String localVarPath = "/tiktok/live/events/anchors/{numeric_id}"
             .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -276,7 +276,7 @@ public class TikTokLiveEventsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/events/{event_id}"
+        String localVarPath = "/tiktok/live/events/{event_id}"
             .replace("{" + "event_id" + "}", localVarApiClient.escapeString(eventId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();

@@ -120,7 +120,7 @@ func (a *TikTokLIVERoomsAPIService) FetchWebcastURLExecute(r ApiFetchWebcastURLR
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/connect"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/connect"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -237,6 +237,228 @@ func (a *TikTokLIVERoomsAPIService) FetchWebcastURLExecute(r ApiFetchWebcastURLR
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ConnectRefusalResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ConnectRefusalResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RetrieveAccountSelf429Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 451 {
+			var v ConnectRefusalResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v RetrieveAccountSelf500Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v GetAvailableDates503Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiRetrieveRoomActivitiesRequest struct {
+	ctx context.Context
+	ApiService *TikTokLIVERoomsAPIService
+	roomId string
+	xOauthToken *string
+	xCookieHeader *string
+}
+
+// OAuth access token for session resolution
+func (r ApiRetrieveRoomActivitiesRequest) XOauthToken(xOauthToken string) ApiRetrieveRoomActivitiesRequest {
+	r.xOauthToken = &xOauthToken
+	return r
+}
+
+// Cookie header containing sessionid and tt-target-idc
+func (r ApiRetrieveRoomActivitiesRequest) XCookieHeader(xCookieHeader string) ApiRetrieveRoomActivitiesRequest {
+	r.xCookieHeader = &xCookieHeader
+	return r
+}
+
+func (r ApiRetrieveRoomActivitiesRequest) Execute() (*WebcastRoomActivitiesResponse, *http.Response, error) {
+	return r.ApiService.RetrieveRoomActivitiesExecute(r)
+}
+
+/*
+RetrieveRoomActivities Method for RetrieveRoomActivities
+
+Retrieve the campaign banners TikTok shows in a LIVE room: each banner's title, the place of the room it sits in, where it leads, and TikTok's code for the campaign ("activity") behind it when the banner carries one. That code is what the activity routes take.
+
+TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.
+
+**Authentication:** Provide exactly one of the following headers:
+- `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth)
+- `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param roomId The numeric room ID of the LIVE.
+ @return ApiRetrieveRoomActivitiesRequest
+*/
+func (a *TikTokLIVERoomsAPIService) RetrieveRoomActivities(ctx context.Context, roomId string) ApiRetrieveRoomActivitiesRequest {
+	return ApiRetrieveRoomActivitiesRequest{
+		ApiService: a,
+		ctx: ctx,
+		roomId: roomId,
+	}
+}
+
+// Execute executes the request
+//  @return WebcastRoomActivitiesResponse
+func (a *TikTokLIVERoomsAPIService) RetrieveRoomActivitiesExecute(r ApiRetrieveRoomActivitiesRequest) (*WebcastRoomActivitiesResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *WebcastRoomActivitiesResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TikTokLIVERoomsAPIService.RetrieveRoomActivities")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/activities"
+	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xOauthToken != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "x-oauth-token", r.xOauthToken, "simple", "")
+	}
+	if r.xCookieHeader != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "x-cookie-header", r.xCookieHeader, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["api_key_query"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarQueryParams.Add("apiKey", key)
+			}
+		}
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["api_key_header"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-api-key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v RetrieveAccountSelf429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -308,7 +530,7 @@ Retrieve room-specific TikTok LIVE gift data.
 
 Returns the ordered gift list for a specific room, along with room-specific
 overrides (sponsor info, gallery status, panel visibility). Use this alongside
-the /webcast/gift_info endpoint which provides the full gift catalog.
+the /tiktok/live/gift_info endpoint which provides the full gift catalog.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param roomId The room ID of the TikTok LIVE session
@@ -337,7 +559,7 @@ func (a *TikTokLIVERoomsAPIService) RetrieveRoomGiftsExecute(r ApiRetrieveRoomGi
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/gifts"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/gifts"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -510,7 +732,7 @@ func (a *TikTokLIVERoomsAPIService) RetrieveRoomInfoByRoomIdExecute(r ApiRetriev
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/room_info"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/room_info"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -587,8 +809,30 @@ func (a *TikTokLIVERoomsAPIService) RetrieveRoomInfoByRoomIdExecute(r ApiRetriev
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v WebcastRoomInfoByRoomIdRouteResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v RetrieveAccountSelf429Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 451 {
+			var v WebcastRoomInfoByRoomIdRouteResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -708,7 +952,7 @@ func (a *TikTokLIVERoomsAPIService) RetrieveRoomRankingsExecute(r ApiRetrieveRoo
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/rankings"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/rankings"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -878,7 +1122,12 @@ SendRoomChat Method for SendRoomChat
 
 Send a chat to a TikTok LIVE room.
 
-Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.
+Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.
+
+HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed.
+To check visibility, match `data.data.msg_id` as a string against a chat event
+from an independent viewer in the same room. A missing event alone is inconclusive.
+Avoid automatic retries after an uncertain outcome because they can duplicate a message.
 
 **Authentication:** Provide exactly one of the following headers:
 - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth)
@@ -911,7 +1160,7 @@ func (a *TikTokLIVERoomsAPIService) SendRoomChatExecute(r ApiSendRoomChatRequest
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/chat"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/chat"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

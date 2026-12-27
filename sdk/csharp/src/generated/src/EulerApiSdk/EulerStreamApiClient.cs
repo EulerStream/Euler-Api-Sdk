@@ -33,6 +33,31 @@ namespace EulerApiSdk
         public IAuthenticationApi Authentication { get; }
 
         /// <summary>
+        /// EBayLive API group.
+        /// </summary>
+        public IEBayLIVEApi EBayLive { get; }
+
+        /// <summary>
+        /// KickLive API group.
+        /// </summary>
+        public IKickLIVEApi KickLive { get; }
+
+        /// <summary>
+        /// ShopeeLive API group.
+        /// </summary>
+        public IShopeeLIVEApi ShopeeLive { get; }
+
+        /// <summary>
+        /// Spiral API group.
+        /// </summary>
+        public ISpiralApi Spiral { get; }
+
+        /// <summary>
+        /// TikTok API group.
+        /// </summary>
+        public ITikTokApi TikTok { get; }
+
+        /// <summary>
         /// Captchas API group.
         /// </summary>
         public ITikTokCaptchasApi Captchas { get; }
@@ -88,11 +113,6 @@ namespace EulerApiSdk
         public ITikTokLIVERoomsApi TikTokLiveRooms { get; }
 
         /// <summary>
-        /// TikTokLinks API group.
-        /// </summary>
-        public ITikTokLinksApi TikTokLinks { get; }
-
-        /// <summary>
         /// TikTokOAuth API group.
         /// </summary>
         public ITikTokOAuthApi TikTokOAuth { get; }
@@ -108,16 +128,6 @@ namespace EulerApiSdk
         public ITikTokSigningApi TikTokSigning { get; }
 
         /// <summary>
-        /// TikTokSounds API group.
-        /// </summary>
-        public ITikTokSoundsApi TikTokSounds { get; }
-
-        /// <summary>
-        /// TikTokTags API group.
-        /// </summary>
-        public ITikTokTagsApi TikTokTags { get; }
-
-        /// <summary>
         /// TikTokUsers API group.
         /// </summary>
         public ITikTokUsersApi TikTokUsers { get; }
@@ -131,6 +141,21 @@ namespace EulerApiSdk
         /// TikTokWebSocketAPI API group.
         /// </summary>
         public ITikTokWebSocketAPIApi TikTokWebSocketAPI { get; }
+
+        /// <summary>
+        /// TwitchLive API group.
+        /// </summary>
+        public ITwitchLIVEApi TwitchLive { get; }
+
+        /// <summary>
+        /// WhatnotLive API group.
+        /// </summary>
+        public IWhatnotLIVEApi WhatnotLive { get; }
+
+        /// <summary>
+        /// YouTubeLive API group.
+        /// </summary>
+        public IYouTubeLIVEApi YouTubeLive { get; }
 
         /// <summary>
         /// Creates a new EulerStream API Client.
@@ -175,6 +200,11 @@ namespace EulerApiSdk
             Accounts = _serviceProvider.GetRequiredService<IAccountsApi>();
             Analytics = _serviceProvider.GetRequiredService<IAnalyticsApi>();
             Authentication = _serviceProvider.GetRequiredService<IAuthenticationApi>();
+            EBayLive = _serviceProvider.GetRequiredService<IEBayLIVEApi>();
+            KickLive = _serviceProvider.GetRequiredService<IKickLIVEApi>();
+            ShopeeLive = _serviceProvider.GetRequiredService<IShopeeLIVEApi>();
+            Spiral = _serviceProvider.GetRequiredService<ISpiralApi>();
+            TikTok = _serviceProvider.GetRequiredService<ITikTokApi>();
             Captchas = _serviceProvider.GetRequiredService<ITikTokCaptchasApi>();
             TikTokLiveAgencies = _serviceProvider.GetRequiredService<ITikTokLIVEAgenciesApi>();
             AlertTargets = _serviceProvider.GetRequiredService<ITikTokLIVEAlertTargetsApi>();
@@ -186,15 +216,15 @@ namespace EulerApiSdk
             Moderation = _serviceProvider.GetRequiredService<ITikTokLIVEModerationApi>();
             TikTokLiveRankings = _serviceProvider.GetRequiredService<ITikTokLIVERankingsApi>();
             TikTokLiveRooms = _serviceProvider.GetRequiredService<ITikTokLIVERoomsApi>();
-            TikTokLinks = _serviceProvider.GetRequiredService<ITikTokLinksApi>();
             TikTokOAuth = _serviceProvider.GetRequiredService<ITikTokOAuthApi>();
             TikTokSearch = _serviceProvider.GetRequiredService<ITikTokSearchApi>();
             TikTokSigning = _serviceProvider.GetRequiredService<ITikTokSigningApi>();
-            TikTokSounds = _serviceProvider.GetRequiredService<ITikTokSoundsApi>();
-            TikTokTags = _serviceProvider.GetRequiredService<ITikTokTagsApi>();
             TikTokUsers = _serviceProvider.GetRequiredService<ITikTokUsersApi>();
             TikTokVideos = _serviceProvider.GetRequiredService<ITikTokVideosApi>();
             TikTokWebSocketAPI = _serviceProvider.GetRequiredService<ITikTokWebSocketAPIApi>();
+            TwitchLive = _serviceProvider.GetRequiredService<ITwitchLIVEApi>();
+            WhatnotLive = _serviceProvider.GetRequiredService<IWhatnotLIVEApi>();
+            YouTubeLive = _serviceProvider.GetRequiredService<IYouTubeLIVEApi>();
         }
 
         /// <inheritdoc />

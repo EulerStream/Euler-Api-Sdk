@@ -4,14 +4,14 @@
     <groupId>com.eulerstream</groupId>
     <artifactId>euler-api-sdk</artifactId>
     <packaging>jar</packaging>
-    <name>TikTok LIVE API SDK for Java</name>
+    <name>Euler Stream API SDK for Java: TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot</name>
     <version>0.7.0</version>
     <url>https://www.eulerstream.com</url>
-    <description>TikTok LIVE API SDK for Java. Real-time TikTok LIVE chat, gifts, likes, follows, viewer counts and PK battles via the EulerStream managed TikTok LIVE API, with a typed client for webcast signing, rooms, gifts, rankings, LIVE alerts, moderation, captchas and analytics. Free tier at https://www.eulerstream.com</description>
+    <description>Euler Stream API SDK for Java. One typed client for TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot: real-time TikTok LIVE chat, gifts and viewer counts, live status and room info on every platform, user profiles, videos, search, rankings, LIVE alerts, moderation, OAuth and request signing. Free tier at https://www.eulerstream.com</description>
     <scm>
-        <connection>scm:git:https://github.com/EulerStream/TikTok-Live-Api.git</connection>
-        <developerConnection>scm:git:https://github.com/EulerStream/TikTok-Live-Api.git</developerConnection>
-        <url>https://github.com/EulerStream/TikTok-Live-Api</url>
+        <connection>scm:git:https://github.com/EulerStream/Euler-Api-Sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/EulerStream/Euler-Api-Sdk.git</developerConnection>
+        <url>https://github.com/EulerStream/Euler-Api-Sdk</url>
     </scm>
 
     <licenses>

@@ -22,6 +22,7 @@ import com.eulerstream.model.RetrieveTikTokUserInfoResponse;
 import com.eulerstream.model.RetrieveTikTokUserPlaylistsResponse;
 import com.eulerstream.model.RetrieveTikTokUserProfileCrawledResponse;
 import com.eulerstream.model.RetrieveTikTokUserProfileResponse;
+import com.eulerstream.model.RetrieveTikTokUserRegionResponse;
 import com.eulerstream.model.RetrieveTikTokUserRepostsResponse;
 import com.eulerstream.model.RetrieveTikTokUserStoriesResponse;
 import com.eulerstream.model.RetrieveTikTokUserVideosResponse;
@@ -129,6 +130,18 @@ public class TikTokUsersApiTest {
     }
 
     /**
+     * Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserRegionTest() throws ApiException {
+        String uniqueId = null;
+        RetrieveTikTokUserRegionResponse response = api.retrieveTikTokUserRegion(uniqueId);
+        // TODO: test validations
+    }
+
+    /**
      * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
      *
      * @throws ApiException if the Api call fails
@@ -198,7 +211,7 @@ public class TikTokUsersApiTest {
     }
 
     /**
-     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
      *
      * @throws ApiException if the Api call fails
      */

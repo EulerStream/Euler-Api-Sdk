@@ -1,14 +1,16 @@
 # TikTok LIVE API SDK for Go
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/EulerStream/TikTok-Live-Api/sdk/go.svg)](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/TikTok-Live-Api/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`github.com/EulerStream/TikTok-Live-Api/sdk/go` is the official Go client for the [EulerStream TikTok LIVE API](https://www.eulerstream.com). Connect to any TikTok LIVE stream by `@username` and receive real-time **chat messages, gifts, likes, follows, shares, viewer counts, room stats and PK battles** over a managed WebSocket, plus a fully typed client for webcast signing, LIVE rooms, gifts, rankings, LIVE alerts, moderation, captchas and analytics.
+`github.com/EulerStream/TikTok-Live-Api/sdk/go` is the official Go client for the [EulerStream TikTok LIVE API](https://www.eulerstream.com). Connect to any TikTok LIVE stream by `@username` and receive real-time **chat messages, gifts, likes, follows, shares, viewer counts, room stats and PK battles** over a managed WebSocket, plus a fully typed client for LIVE rooms, creators, gifts, rankings, LIVE alerts, moderation and agencies.
 
 EulerStream is the managed TikTok LIVE backend behind [gotiktoklive](https://github.com/steampoweredtaco/gotiktoklive), [TikTokLive](https://github.com/isaackogan/TikTokLive) (Python) and [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector) (Node.js). The connection layer is hosted and maintained for you, so your integration keeps working when TikTok changes its webcast protocol.
 
 > Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok or ByteDance.
+
+This module covers TikTok LIVE only. For everything in one client, including TikTok users, videos, search and signing as well as Kick, Twitch, YouTube, Shopee, eBay and Whatnot, use the full SDK, [`github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler`](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler).
 
 ## Installation
 
@@ -38,29 +40,20 @@ func main() {
 	ctx := context.Background()
 	client := eulerstream.NewEulerStreamClient(eulerstream.WithAPIKey("YOUR_API_KEY"))
 
-	// Look up any TikTok user by @username
-	user, _, err := client.TikTokUsers.RetrieveTikTokUserBasic(ctx, "tv_asahi_news").Execute()
+	// List the hashtags TikTok LIVE streams are grouped under
+	hashtags, _, err := client.Webcast.RetrieveHashtagList(ctx).Execute()
 	if err != nil {
 		panic(err)
 	}
-	fmt.Println(user.GetUser().Nickname)
-
-	// Browse the TikTok LIVE gift catalog (names, diamond values, images)
-	catalog, _, err := client.TikTokLiveGifts.ListWebcastGifts(ctx).Execute()
-	if err != nil {
-		panic(err)
-	}
-	for _, gift := range catalog.Gifts {
-		fmt.Printf("%s = %v diamonds\n", gift.GiftName, gift.DiamondCount)
-	}
+	fmt.Println(hashtags.GetMessage())
 
 	// Business plan: fetch the TikTok LIVE WebSocket URL straight from the creator's @username
-	webcast, _, err := client.TikTokLiveAnchors.FetchWebcastURLByUniqueId(ctx, "tv_asahi_news").Execute()
-	_ = webcast
+	_, webcast, err := client.TikTokLiveAnchors.FetchWebcastURLByUniqueId(ctx, "tv_asahi_news").Execute()
+	fmt.Println(webcast.Status, err)
 }
 ```
 
-Every call returns `(result, *http.Response, error)`. Use `eulerstream.WithHTTPClient` to supply your own `*http.Client` (timeouts, proxies, transports) and `client.Raw` for the underlying generated `APIClient`.
+Every call returns `(result, *http.Response, error)`. Use `eulerstream.WithHTTPClient` to supply your own `*http.Client` (timeouts, proxies, transports), `eulerstream.WithServerURL` to send requests to another server, and `client.Raw` for the underlying generated `APIClient`.
 
 ## What you can build
 
@@ -80,24 +73,29 @@ The client exposes one typed field per API group. Each is generated from the [Eu
 | `client.Webcast` | Core TikTok LIVE: bulk live checks, webcast feed, hashtag lists, rankings |
 | `client.TikTokLiveAnchors` | Creators: webcast URL by `@username`, room info / ID / cover, gift gallery, earnings, moderators, LIVE analytics |
 | `client.TikTokLiveRooms` | LIVE rooms: webcast URL by room ID, room info, room gifts, send chat |
-| `client.TikTokLiveEvents` | TikTok LIVE event history for a creator |
+| `client.TikTokLiveEvents` | LIVE events a creator has scheduled |
 | `client.TikTokLiveGifts` | TikTok LIVE gift catalog: list, search and look up gifts |
 | `client.TikTokLiveRankings` | Creator leaderboards, rankings and ranking history |
 | `client.TikTokLiveAgencies` | TikTok LIVE agency catalog |
 | `client.Alerts` / `client.AlertTargets` | TikTok LIVE start/end alerts and webhook targets |
 | `client.Moderation` | Kicks, bans, mutes, sensitive words and comment toggles |
-| `client.TikTokSigning` | TikTok request signing and payload decryption |
-| `client.Captchas` | TikTok captcha solving |
-| `client.TikTokOAuth` | TikTok OAuth: token exchange, introspection, revocation, user info |
-| `client.TikTokUsers` / `client.TikTokVideos` | TikTok user profiles and videos |
 | `client.TikTokWebSocketAPI` | Your cloud WebSocket connections and their state |
-| `client.Accounts` / `client.Authentication` / `client.Analytics` | Your EulerStream account, API keys, JWTs and usage analytics |
+| `client.Accounts` / `client.Authentication` | Your EulerStream account, rate limits, API keys and JWTs |
 
 Per-endpoint Go examples for every operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
 
+## Which module should I use?
+
+| Module | What it has |
+|---|---|
+| [`github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler`](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler) | Everything: TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot |
+| **[`github.com/EulerStream/TikTok-Live-Api/sdk/go`](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go)** | TikTok LIVE only |
+
+Both have the same package name, client and field names, so you can switch by changing the import path.
+
 ## Other languages
 
-The TikTok LIVE API SDK is also available for Node.js / TypeScript ([`tiktok-live-api-sdk`](https://www.npmjs.com/package/tiktok-live-api-sdk), or [`tiktok-api-sdk`](https://www.npmjs.com/package/tiktok-api-sdk) for the full TikTok API), Python ([`TikTokLiveApiSdk`](https://pypi.org/project/TikTokLiveApiSdk/), or [`TikTokApiSdk`](https://pypi.org/project/TikTokApiSdk/) for the full TikTok API), [C# / .NET](https://www.nuget.org/packages/EulerApiSdk) and [Java](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk), and anything else can use the language-agnostic WebSocket directly.
+The TikTok LIVE API SDK is also available for [Node.js / TypeScript](https://www.npmjs.com/package/tiktok-live-api-sdk) and [Python](https://pypi.org/project/TikTokLiveApiSdk/), and is part of the full SDKs for [C# / .NET](https://www.nuget.org/packages/EulerApiSdk) and [Java](https://central.sonatype.com/artifact/com.eulerstream/euler-api-sdk). Anything else can use the language-agnostic WebSocket directly.
 
 ## Links
 
@@ -106,8 +104,8 @@ The TikTok LIVE API SDK is also available for Node.js / TypeScript ([`tiktok-liv
 - OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
-- Source and issues: [github.com/EulerStream/TikTok-Live-Api](https://github.com/EulerStream/TikTok-Live-Api)
+- Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
 ## License
 
-[MIT](https://github.com/EulerStream/TikTok-Live-Api/blob/master/LICENSE) © EulerStream
+[MIT](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE) © EulerStream

@@ -49,17 +49,22 @@ import com.eulerstream.JSON;
 /**
  * ApiKey
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class ApiKey {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nonnull
   private String name;
 
-  public static final String SERIALIZED_NAME_VALUE = "value";
-  @SerializedName(SERIALIZED_NAME_VALUE)
+  public static final String SERIALIZED_NAME_PREFIX = "prefix";
+  @SerializedName(SERIALIZED_NAME_PREFIX)
+  @javax.annotation.Nullable
+  private String prefix;
+
+  public static final String SERIALIZED_NAME_SUFFIX = "suffix";
+  @SerializedName(SERIALIZED_NAME_SUFFIX)
   @javax.annotation.Nonnull
-  private String value;
+  private String suffix;
 
   public static final String SERIALIZED_NAME_ACCOUNT_ID = "account_id";
   @SerializedName(SERIALIZED_NAME_ACCOUNT_ID)
@@ -103,22 +108,41 @@ public class ApiKey {
   }
 
 
-  public ApiKey value(@javax.annotation.Nonnull String value) {
-    this.value = value;
+  public ApiKey prefix(@javax.annotation.Nullable String prefix) {
+    this.prefix = prefix;
     return this;
   }
 
   /**
-   * Get value
-   * @return value
+   * Get prefix
+   * @return prefix
    */
-  @javax.annotation.Nonnull
-  public String getValue() {
-    return value;
+  @javax.annotation.Nullable
+  public String getPrefix() {
+    return prefix;
   }
 
-  public void setValue(@javax.annotation.Nonnull String value) {
-    this.value = value;
+  public void setPrefix(@javax.annotation.Nullable String prefix) {
+    this.prefix = prefix;
+  }
+
+
+  public ApiKey suffix(@javax.annotation.Nonnull String suffix) {
+    this.suffix = suffix;
+    return this;
+  }
+
+  /**
+   * Get suffix
+   * @return suffix
+   */
+  @javax.annotation.Nonnull
+  public String getSuffix() {
+    return suffix;
+  }
+
+  public void setSuffix(@javax.annotation.Nonnull String suffix) {
+    this.suffix = suffix;
   }
 
 
@@ -209,7 +233,8 @@ public class ApiKey {
     }
     ApiKey apiKey = (ApiKey) o;
     return Objects.equals(this.name, apiKey.name) &&
-        Objects.equals(this.value, apiKey.value) &&
+        Objects.equals(this.prefix, apiKey.prefix) &&
+        Objects.equals(this.suffix, apiKey.suffix) &&
         Objects.equals(this.accountId, apiKey.accountId) &&
         Objects.equals(this.updatedAt, apiKey.updatedAt) &&
         Objects.equals(this.createdAt, apiKey.createdAt) &&
@@ -218,7 +243,7 @@ public class ApiKey {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, value, accountId, updatedAt, createdAt, id);
+    return Objects.hash(name, prefix, suffix, accountId, updatedAt, createdAt, id);
   }
 
   @Override
@@ -226,7 +251,8 @@ public class ApiKey {
     StringBuilder sb = new StringBuilder();
     sb.append("class ApiKey {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append("    prefix: ").append(toIndentedString(prefix)).append("\n");
+    sb.append("    suffix: ").append(toIndentedString(suffix)).append("\n");
     sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -249,10 +275,10 @@ public class ApiKey {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "value", "account_id", "updated_at", "created_at", "id"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "prefix", "suffix", "account_id", "updated_at", "created_at", "id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "value", "account_id", "updated_at", "created_at", "id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "prefix", "suffix", "account_id", "updated_at", "created_at", "id"));
   }
 
   /**
@@ -286,8 +312,11 @@ public class ApiKey {
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
-      if (!jsonObj.get("value").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `value` to be a primitive type in the JSON string but got `%s`", jsonObj.get("value").toString()));
+      if ((jsonObj.get("prefix") != null && !jsonObj.get("prefix").isJsonNull()) && !jsonObj.get("prefix").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `prefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("prefix").toString()));
+      }
+      if (!jsonObj.get("suffix").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `suffix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("suffix").toString()));
       }
   }
 

@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
+ * Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders; &#x60;LATEST_ROOM&#x60; is the creator&#39;s latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.
  */
 @JsonAdapter(RoomInfoFetchApiRoute.Adapter.class)
 public enum RoomInfoFetchApiRoute {
@@ -39,7 +39,9 @@ public enum RoomInfoFetchApiRoute {
   
   ALERTS("ALERTS"),
   
-  HTML("HTML");
+  HTML("HTML"),
+  
+  LATEST_ROOM("LATEST_ROOM");
 
   private String value;
 

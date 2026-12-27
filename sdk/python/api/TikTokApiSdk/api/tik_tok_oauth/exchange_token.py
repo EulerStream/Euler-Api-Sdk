@@ -80,6 +80,10 @@ def sync_detailed(
     For refresh_token grant:
     - refresh_token: A valid refresh token
 
+    A refresh issues a new access token and a new refresh token. The access token it replaces keeps
+    working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on
+    their way are not rejected. The refresh token it replaces stops working immediately.
+
     Args:
         body (ExchangeTokenRequest):
 
@@ -116,6 +120,10 @@ def sync(
     For refresh_token grant:
     - refresh_token: A valid refresh token
 
+    A refresh issues a new access token and a new refresh token. The access token it replaces keeps
+    working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on
+    their way are not rejected. The refresh token it replaces stops working immediately.
+
     Args:
         body (ExchangeTokenRequest):
 
@@ -146,6 +154,10 @@ async def asyncio_detailed(
 
     For refresh_token grant:
     - refresh_token: A valid refresh token
+
+    A refresh issues a new access token and a new refresh token. The access token it replaces keeps
+    working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on
+    their way are not rejected. The refresh token it replaces stops working immediately.
 
     Args:
         body (ExchangeTokenRequest):
@@ -180,6 +192,10 @@ async def asyncio(
 
     For refresh_token grant:
     - refresh_token: A valid refresh token
+
+    A refresh issues a new access token and a new refresh token. The access token it replaces keeps
+    working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on
+    their way are not rejected. The refresh token it replaces stops working immediately.
 
     Args:
         body (ExchangeTokenRequest):

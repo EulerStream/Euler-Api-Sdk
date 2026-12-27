@@ -56,7 +56,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastRoomMutedUsersResponseUser
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class WebcastRoomMutedUsersResponseUser {
   public static final String SERIALIZED_NAME_ALLOW_FIND_BY_CONTACTS = "allow_find_by_contacts";
   @SerializedName(SERIALIZED_NAME_ALLOW_FIND_BY_CONTACTS)

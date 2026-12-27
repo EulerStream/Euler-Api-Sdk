@@ -90,7 +90,7 @@ func (a *TikTokLIVEAnchorsAPIService) AddRoomModeratorExecute(r ApiAddRoomModera
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{numeric_id}/moderation/moderators"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -320,7 +320,7 @@ func (a *TikTokLIVEAnchorsAPIService) FetchWebcastURLByUniqueIdExecute(r ApiFetc
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{unique_id}/connect"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{unique_id}/connect"
 	localVarPath = strings.Replace(localVarPath, "{"+"unique_id"+"}", url.PathEscape(parameterValueToString(r.uniqueId, "uniqueId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -437,8 +437,41 @@ func (a *TikTokLIVEAnchorsAPIService) FetchWebcastURLByUniqueIdExecute(r ApiFetc
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ConnectRefusalResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ConnectRefusalResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v RetrieveAccountSelf429Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 451 {
+			var v ConnectRefusalResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -551,7 +584,7 @@ func (a *TikTokLIVEAnchorsAPIService) RemoveRoomModeratorExecute(r ApiRemoveRoom
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{numeric_id}/moderation/moderators"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -760,7 +793,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveLiveAnalyticsUserInteractionsExecu
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/me/rooms/{room_id}/interactions"
+	localVarPath := localBasePath + "/tiktok/live/anchors/me/rooms/{room_id}/interactions"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -963,7 +996,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveLiveAnalyticsVideoDetailExecute(r 
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/me/rooms/{room_id}/details"
+	localVarPath := localBasePath + "/tiktok/live/anchors/me/rooms/{room_id}/details"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1173,7 +1206,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveLiveAnalyticsVideoListExecute(r Ap
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/me/rooms"
+	localVarPath := localBasePath + "/tiktok/live/anchors/me/rooms"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1372,7 +1405,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveRoomCoverExecute(r ApiRetrieveRoom
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{unique_id}/room_cover"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{unique_id}/room_cover"
 	localVarPath = strings.Replace(localVarPath, "{"+"unique_id"+"}", url.PathEscape(parameterValueToString(r.uniqueId, "uniqueId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1566,7 +1599,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveRoomIdExecute(r ApiRetrieveRoomIdR
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{creator_id}/room_id"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{creator_id}/room_id"
 	localVarPath = strings.Replace(localVarPath, "{"+"creator_id"+"}", url.PathEscape(parameterValueToString(r.creatorId, "creatorId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1760,7 +1793,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveRoomInfoExecute(r ApiRetrieveRoomI
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{creator_id}/room_info"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{creator_id}/room_info"
 	localVarPath = strings.Replace(localVarPath, "{"+"creator_id"+"}", url.PathEscape(parameterValueToString(r.creatorId, "creatorId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1936,7 +1969,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveRoomInfoFromHtmlExecute(r ApiRetri
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{unique_id}/room_info/crawled"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{unique_id}/room_info/crawled"
 	localVarPath = strings.Replace(localVarPath, "{"+"unique_id"+"}", url.PathEscape(parameterValueToString(r.uniqueId, "uniqueId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2127,7 +2160,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveRoomModeratorsExecute(r ApiRetriev
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{numeric_id}/moderation/moderators"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{numeric_id}/moderation/moderators"
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2334,7 +2367,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveWebcastGiftGalleryExecute(r ApiRet
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{unique_id}/gift_gallery"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{unique_id}/gift_gallery"
 	localVarPath = strings.Replace(localVarPath, "{"+"unique_id"+"}", url.PathEscape(parameterValueToString(r.uniqueId, "uniqueId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2571,7 +2604,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveWebcastUserEarningsExecute(r ApiRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{unique_id}/earnings"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{unique_id}/earnings"
 	localVarPath = strings.Replace(localVarPath, "{"+"unique_id"+"}", url.PathEscape(parameterValueToString(r.uniqueId, "uniqueId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2752,7 +2785,7 @@ func (a *TikTokLIVEAnchorsAPIService) RetrieveWebcastUserIdExecute(r ApiRetrieve
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/anchors/{unique_id}/user_id"
+	localVarPath := localBasePath + "/tiktok/live/anchors/{unique_id}/user_id"
 	localVarPath = strings.Replace(localVarPath, "{"+"unique_id"+"}", url.PathEscape(parameterValueToString(r.uniqueId, "uniqueId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

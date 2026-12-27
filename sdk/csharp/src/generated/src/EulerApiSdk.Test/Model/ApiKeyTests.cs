@@ -63,12 +63,12 @@ namespace EulerApiSdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Value'
+        /// Test the property 'Suffix'
         /// </summary>
         [Fact]
-        public void ValueTest()
+        public void SuffixTest()
         {
-            // TODO unit test for the property 'Value'
+            // TODO unit test for the property 'Suffix'
         }
 
         /// <summary>
@@ -105,6 +105,15 @@ namespace EulerApiSdk.Test.Model
         public void IdTest()
         {
             // TODO unit test for the property 'Id'
+        }
+
+        /// <summary>
+        /// Test the property 'Prefix'
+        /// </summary>
+        [Fact]
+        public void PrefixTest()
+        {
+            // TODO unit test for the property 'Prefix'
         }
     }
 }

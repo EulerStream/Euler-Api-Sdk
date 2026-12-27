@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.jwt_configuration_web_socket_data_allowed_channels_type_0 import (
+        JWTConfigurationWebSocketDataAllowedChannelsType0,
+    )
+
 
 T = TypeVar("T", bound="JWTConfigurationWebSocketData")
 
@@ -15,27 +21,27 @@ T = TypeVar("T", bound="JWTConfigurationWebSocketData")
 class JWTConfigurationWebSocketData:
     """
     Attributes:
-        allowed_creators (list[str] | None):
         max_web_sockets (float):
         oauth_token (str | Unset):
         tt_target_idc (str | Unset):
         session_id (str | Unset):
+        allowed_channels (JWTConfigurationWebSocketDataAllowedChannelsType0 | None | Unset): The channels this JWT may
+            connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any
+            channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on
+            every platform.
     """
 
-    allowed_creators: list[str] | None
     max_web_sockets: float
     oauth_token: str | Unset = UNSET
     tt_target_idc: str | Unset = UNSET
     session_id: str | Unset = UNSET
+    allowed_channels: JWTConfigurationWebSocketDataAllowedChannelsType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        allowed_creators: list[str] | None
-        if isinstance(self.allowed_creators, list):
-            allowed_creators = self.allowed_creators
-
-        else:
-            allowed_creators = self.allowed_creators
+        from ..models.jwt_configuration_web_socket_data_allowed_channels_type_0 import (
+            JWTConfigurationWebSocketDataAllowedChannelsType0,  # noqa: PLC0415
+        )
 
         max_web_sockets = self.max_web_sockets
 
@@ -45,11 +51,18 @@ class JWTConfigurationWebSocketData:
 
         session_id = self.session_id
 
+        allowed_channels: dict[str, Any] | None | Unset
+        if isinstance(self.allowed_channels, Unset):
+            allowed_channels = UNSET
+        elif isinstance(self.allowed_channels, JWTConfigurationWebSocketDataAllowedChannelsType0):
+            allowed_channels = self.allowed_channels.to_dict()
+        else:
+            allowed_channels = self.allowed_channels
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "allowedCreators": allowed_creators,
                 "maxWebSockets": max_web_sockets,
             }
         )
@@ -59,28 +72,18 @@ class JWTConfigurationWebSocketData:
             field_dict["ttTargetIdc"] = tt_target_idc
         if session_id is not UNSET:
             field_dict["sessionId"] = session_id
+        if allowed_channels is not UNSET:
+            field_dict["allowedChannels"] = allowed_channels
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.jwt_configuration_web_socket_data_allowed_channels_type_0 import (
+            JWTConfigurationWebSocketDataAllowedChannelsType0,  # noqa: PLC0415
+        )
+
         d = dict(src_dict)
-
-        def _parse_allowed_creators(data: object) -> list[str] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                allowed_creators_type_0 = cast(list[str], data)
-
-                return allowed_creators_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None, data)
-
-        allowed_creators = _parse_allowed_creators(d.pop("allowedCreators"))
-
         max_web_sockets = d.pop("maxWebSockets")
 
         oauth_token = d.pop("oauthToken", UNSET)
@@ -89,12 +92,29 @@ class JWTConfigurationWebSocketData:
 
         session_id = d.pop("sessionId", UNSET)
 
+        def _parse_allowed_channels(data: object) -> JWTConfigurationWebSocketDataAllowedChannelsType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                allowed_channels_type_0 = JWTConfigurationWebSocketDataAllowedChannelsType0.from_dict(data)
+
+                return allowed_channels_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(JWTConfigurationWebSocketDataAllowedChannelsType0 | None | Unset, data)
+
+        allowed_channels = _parse_allowed_channels(d.pop("allowedChannels", UNSET))
+
         jwt_configuration_web_socket_data = cls(
-            allowed_creators=allowed_creators,
             max_web_sockets=max_web_sockets,
             oauth_token=oauth_token,
             tt_target_idc=tt_target_idc,
             session_id=session_id,
+            allowed_channels=allowed_channels,
         )
 
         jwt_configuration_web_socket_data.additional_properties = d

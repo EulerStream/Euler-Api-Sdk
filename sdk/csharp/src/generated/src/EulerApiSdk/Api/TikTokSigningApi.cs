@@ -184,7 +184,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+        /// Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="signTikTokUrlBody">Config for the signature generation</param>
@@ -197,7 +197,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+        /// Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
         /// </remarks>
         /// <param name="signTikTokUrlBody">Config for the signature generation</param>
         /// <param name="varClient">The TikTokLive client making the request (optional, default to &quot;ttlive-other&quot;)</param>
@@ -2727,7 +2727,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorSignTikTokUrl(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, SignTikTokUrlBody signTikTokUrlBody, Option<string> varClient);
 
         /// <summary>
-        ///  Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+        ///  Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
         /// </summary>
         /// <param name="signTikTokUrlBody">Config for the signature generation</param>
         /// <param name="varClient">The TikTokLive client making the request (optional, default to &quot;ttlive-other&quot;)</param>
@@ -2746,7 +2746,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+        ///  Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="signTikTokUrlBody">Config for the signature generation</param>

@@ -9,15 +9,13 @@ on:
       python:
         type: boolean
         default: false
-      # One-off: also build the final EulerApiSdk release (sdk/python/legacy).
-      python_legacy:
-        type: boolean
-        default: false
-      # Which TypeScript/Python packages to build: `both`, or only `live`
-      # (the TikTok LIVE package) or `api` (the full API package).
+      # Which TypeScript/Python/Go packages to build: `all`, or only one of
+      # `euler` (everything), `api` (TikTok without LIVE) and `live` (TikTok LIVE
+      # only). Go has no `api` package. C# and Java have one package each, which
+      # this does not affect.
       packages:
         type: string
-        default: both
+        default: all
       # Sync the generated docs snippets to the website's CDN. Turn off for a run
       # that must not change what the website shows.
       upload_examples:
@@ -54,9 +52,9 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
 jobs:
-  # TypeScript and Python are each published as two packages built from the same
-  # spec: the TikTok LIVE package (`live`, the TikTok LIVE groups only) and
-  # the full API package (`api`, everything). Each package folder has an sdk.json, and
+  # TypeScript and Python are each published as three packages built from the
+  # same spec: the full SDK (`euler`, everything), TikTok without LIVE (`api`)
+  # and TikTok LIVE only (`live`). Each package folder has an sdk.json, and
   # one generate script per language turns it into a package: it copies and
   # normalizes the spec, cuts it down to the package's tags (spec/packages.json)
   # when the package asks for that, runs the generator, and adds the shared
@@ -68,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(inputs.packages == 'both' && '["live","api"]' || format('["{0}"]', inputs.packages)) }}
+        package: ${{ fromJSON(inputs.packages == 'all' && '["live","api","euler"]' || format('["{0}"]', inputs.packages)) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -121,7 +119,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(inputs.packages == 'both' && '["live","api"]' || format('["{0}"]', inputs.packages)) }}
+        package: ${{ fromJSON(inputs.packages == 'all' && '["live","api","euler"]' || format('["{0}"]', inputs.packages)) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -175,42 +173,6 @@ jobs:
         with:
           name: sdk-python-${{ matrix.package }}
           path: sdk/python/${{ matrix.package }}
-
-  # One-off: the final release of the retired EulerApiSdk package. Same code as
-  # the full API package under the old name, with a README and an import warning that
-  # say where it went. Remove this job with sdk/python/legacy once it has shipped.
-  generate-python-legacy:
-    if: ${{ inputs.python_legacy }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install tools
-        run: pip install -r sdk/python/requirements.txt
-
-      - name: Generate
-        working-directory: sdk/python/legacy
-        run: python3 ../common/scripts/generate.py
-
-      - name: Build
-        working-directory: sdk/python/legacy
-        run: |
-          poetry build
-          python3 ../common/scripts/check_dist.py
-
-      - name: Test
-        working-directory: sdk/python/legacy
-        run: python3 test/test_legacy.py
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: sdk-python-legacy
-          path: sdk/python/legacy
 
   generate-csharp:
     if: ${{ inputs.csharp }}
@@ -341,9 +303,17 @@ jobs:
           name: sdk-java
           path: sdk/java
 
+  # Go publishes two modules: the full SDK (`euler`, in sdk/go/euler) and TikTok
+  # LIVE only (`live`, in sdk/go). One generate script builds either one.
   generate-go:
-    if: ${{ inputs.go }}
+    if: ${{ inputs.go && inputs.packages != 'api' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages == 'all' && '["live","euler"]' || format('["{0}"]', inputs.packages)) }}
+    env:
+      MODULE_DIR: ${{ matrix.package == 'euler' && 'sdk/go/euler' || 'sdk/go' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -358,51 +328,33 @@ jobs:
       - name: Install root dependencies
         run: npm install -g pnpm && pnpm install
 
-      - name: Copy spec & generate
-        working-directory: sdk/go
-        run: |
-          mkdir -p build
-          cp "$GITHUB_WORKSPACE/spec/openapi.json" ./build/openapi.json
-          python3 "$GITHUB_WORKSPACE/.github/scripts/normalize_spec.py" ./build/openapi.json
-          rm -rf ./generated
-          npx @openapitools/openapi-generator-cli generate \
-            -i ./build/openapi.json -g go -o ./generated \
-            --additional-properties=packageName=eulerapi,moduleName=github.com/EulerStream/TikTok-Live-Api/sdk/go
-          rm -f ./generated/go.mod ./generated/go.sum
+      - name: Generate
+        working-directory: ${{ env.MODULE_DIR }}
+        run: pnpm run generate
 
-      - name: Fix enum constant conflicts
-        run: npx tsx ./sdk/go/scripts/fix-enum-conflicts.ts
-
-      - name: Render client template
-        run: npx tsx ./sdk/go/scripts/render-template.ts
-
+      # ./... stops at the nested module's go.mod, so the LIVE leg does not build
+      # or test the full SDK.
       - name: Build
-        working-directory: sdk/go
+        working-directory: ${{ env.MODULE_DIR }}
         run: go build ./...
 
       - name: Test
-        working-directory: sdk/go
+        working-directory: ${{ env.MODULE_DIR }}
         run: go test ./... -v
 
       # Everything generation changed in the tracked tree, as one patch. The
       # commit-generated job applies these and commits them.
       - name: Record generated changes
         run: |
-          git add -A sdk/go
+          git add -A "$MODULE_DIR"
           git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
           git diff --cached --stat | tail -1
 
       - name: Upload generated changes
         uses: actions/upload-artifact@v4
         with:
-          name: generated-go
+          name: generated-go-${{ matrix.package }}
           path: ${{ runner.temp }}/generated.patch
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: sdk-go
-          path: sdk/go
 
   # Applies every leg's patch to one checkout and pushes a single commit. The
   # push is a plain fast-forward: if the branch moved while the run was going,

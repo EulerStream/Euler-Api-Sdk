@@ -91,7 +91,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public okhttp3.Call getWebSocketsCall(@javax.annotation.Nonnull Double accountId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -109,7 +111,7 @@ public class TikTokWebSocketApiApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/websockets/{account_id}"
+        String localVarPath = "/tiktok/live/websockets/{account_id}"
             .replace("{" + "account_id" + "}", localVarApiClient.escapeString(accountId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -137,6 +139,7 @@ public class TikTokWebSocketApiApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getWebSocketsValidateBeforeCall(@javax.annotation.Nonnull Double accountId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
@@ -150,7 +153,7 @@ public class TikTokWebSocketApiApi {
 
     /**
      * 
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
      * @param accountId  (required)
      * @return RetrieveWebSocketsRouteResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -163,7 +166,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public RetrieveWebSocketsRouteResponse getWebSockets(@javax.annotation.Nonnull Double accountId) throws ApiException {
         ApiResponse<RetrieveWebSocketsRouteResponse> localVarResp = getWebSocketsWithHttpInfo(accountId);
         return localVarResp.getData();
@@ -171,7 +176,7 @@ public class TikTokWebSocketApiApi {
 
     /**
      * 
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
      * @param accountId  (required)
      * @return ApiResponse&lt;RetrieveWebSocketsRouteResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -184,7 +189,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public ApiResponse<RetrieveWebSocketsRouteResponse> getWebSocketsWithHttpInfo(@javax.annotation.Nonnull Double accountId) throws ApiException {
         okhttp3.Call localVarCall = getWebSocketsValidateBeforeCall(accountId, null);
         Type localVarReturnType = new TypeToken<RetrieveWebSocketsRouteResponse>(){}.getType();
@@ -193,7 +200,7 @@ public class TikTokWebSocketApiApi {
 
     /**
      *  (asynchronously)
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -207,7 +214,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public okhttp3.Call getWebSocketsAsync(@javax.annotation.Nonnull Double accountId, final ApiCallback<RetrieveWebSocketsRouteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWebSocketsValidateBeforeCall(accountId, _callback);
@@ -231,7 +240,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public okhttp3.Call retrieveWebSocketStateCall(@javax.annotation.Nonnull Double accountId, @javax.annotation.Nonnull String websocketId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -249,7 +260,7 @@ public class TikTokWebSocketApiApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/websockets/{account_id}/{websocket_id}"
+        String localVarPath = "/tiktok/live/websockets/{account_id}/{websocket_id}"
             .replace("{" + "account_id" + "}", localVarApiClient.escapeString(accountId.toString()))
             .replace("{" + "websocket_id" + "}", localVarApiClient.escapeString(websocketId.toString()));
 
@@ -278,6 +289,7 @@ public class TikTokWebSocketApiApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call retrieveWebSocketStateValidateBeforeCall(@javax.annotation.Nonnull Double accountId, @javax.annotation.Nonnull String websocketId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
@@ -296,7 +308,7 @@ public class TikTokWebSocketApiApi {
 
     /**
      * 
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
      * @param accountId  (required)
      * @param websocketId  (required)
      * @return RetrieveWebSocketRouteResponse
@@ -310,7 +322,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public RetrieveWebSocketRouteResponse retrieveWebSocketState(@javax.annotation.Nonnull Double accountId, @javax.annotation.Nonnull String websocketId) throws ApiException {
         ApiResponse<RetrieveWebSocketRouteResponse> localVarResp = retrieveWebSocketStateWithHttpInfo(accountId, websocketId);
         return localVarResp.getData();
@@ -318,7 +332,7 @@ public class TikTokWebSocketApiApi {
 
     /**
      * 
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
      * @param accountId  (required)
      * @param websocketId  (required)
      * @return ApiResponse&lt;RetrieveWebSocketRouteResponse&gt;
@@ -332,7 +346,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public ApiResponse<RetrieveWebSocketRouteResponse> retrieveWebSocketStateWithHttpInfo(@javax.annotation.Nonnull Double accountId, @javax.annotation.Nonnull String websocketId) throws ApiException {
         okhttp3.Call localVarCall = retrieveWebSocketStateValidateBeforeCall(accountId, websocketId, null);
         Type localVarReturnType = new TypeToken<RetrieveWebSocketRouteResponse>(){}.getType();
@@ -341,7 +357,7 @@ public class TikTokWebSocketApiApi {
 
     /**
      *  (asynchronously)
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
      * @param accountId  (required)
      * @param websocketId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -356,7 +372,9 @@ public class TikTokWebSocketApiApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public okhttp3.Call retrieveWebSocketStateAsync(@javax.annotation.Nonnull Double accountId, @javax.annotation.Nonnull String websocketId, final ApiCallback<RetrieveWebSocketRouteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = retrieveWebSocketStateValidateBeforeCall(accountId, websocketId, _callback);

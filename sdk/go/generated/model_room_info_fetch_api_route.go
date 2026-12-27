@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// RoomInfoFetchApiRoute Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
+// RoomInfoFetchApiRoute Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders; `LATEST_ROOM` is the creator's latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.
 type RoomInfoFetchApiRoute string
 
 // List of RoomInfoFetchApiRoute
@@ -26,6 +26,7 @@ const (
 	ROOM_INFO_FETCH_API_ROUTE_ROOM_INFO_BY_ID RoomInfoFetchApiRoute = "ROOM_INFO_BY_ID"
 	ROOM_INFO_FETCH_API_ROUTE_ALERTS RoomInfoFetchApiRoute = "ALERTS"
 	ROOM_INFO_FETCH_API_ROUTE_HTML RoomInfoFetchApiRoute = "HTML"
+	ROOM_INFO_FETCH_API_ROUTE_LATEST_ROOM RoomInfoFetchApiRoute = "LATEST_ROOM"
 )
 
 // All allowed values of RoomInfoFetchApiRoute enum
@@ -36,6 +37,7 @@ var AllowedRoomInfoFetchApiRouteEnumValues = []RoomInfoFetchApiRoute{
 	"ROOM_INFO_BY_ID",
 	"ALERTS",
 	"HTML",
+	"LATEST_ROOM",
 }
 
 func (v *RoomInfoFetchApiRoute) UnmarshalJSON(src []byte) error {

@@ -200,6 +200,29 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
+        /// Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="uniqueId">The unique ID (handle) of the TikTok user.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveTikTokUserRegionApiResponse"/>&gt;</returns>
+        Task<IRetrieveTikTokUserRegionApiResponse> RetrieveTikTokUserRegionAsync(string uniqueId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+        /// </remarks>
+        /// <param name="uniqueId">The unique ID (handle) of the TikTok user.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveTikTokUserRegionApiResponse"/>?&gt;</returns>
+        Task<IRetrieveTikTokUserRegionApiResponse?> RetrieveTikTokUserRegionOrDefaultAsync(string uniqueId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
         /// Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
@@ -333,7 +356,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+        /// Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">The handle or display name text to search for: 3 to 256 characters.</param>
@@ -346,7 +369,7 @@ namespace EulerApiSdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+        /// Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
         /// </remarks>
         /// <param name="query">The handle or display name text to search for: 3 to 256 characters.</param>
         /// <param name="match">The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;. (optional)</param>
@@ -479,6 +502,30 @@ namespace EulerApiSdk.Api
     /// The <see cref="IRetrieveTikTokUserProfileCrawledApiResponse"/>
     /// </summary>
     public interface IRetrieveTikTokUserProfileCrawledApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.RetrieveTikTokUserProfileCrawledResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IRetrieveTikTokUserRegionApiResponse"/>
+    /// </summary>
+    public interface IRetrieveTikTokUserRegionApiResponse : EulerApiSdk.Client.IApiResponse, IOk<EulerApiSdk.Model.RetrieveTikTokUserRegionResponse?>, ITooManyRequests<EulerApiSdk.Model.RetrieveAccountSelf429Response?>, IInternalServerError<EulerApiSdk.Model.RetrieveAccountSelf500Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -766,6 +813,26 @@ namespace EulerApiSdk.Api
         internal void ExecuteOnErrorRetrieveTikTokUserProfileCrawled(Exception exception)
         {
             OnErrorRetrieveTikTokUserProfileCrawled?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnRetrieveTikTokUserRegion;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorRetrieveTikTokUserRegion;
+
+        internal void ExecuteOnRetrieveTikTokUserRegion(TikTokUsersApi.RetrieveTikTokUserRegionApiResponse apiResponse)
+        {
+            OnRetrieveTikTokUserRegion?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorRetrieveTikTokUserRegion(Exception exception)
+        {
+            OnErrorRetrieveTikTokUserRegion?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -3104,6 +3171,340 @@ namespace EulerApiSdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatRetrieveTikTokUserRegion(ref string uniqueId);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="uniqueId"></param>
+        /// <returns></returns>
+        private void ValidateRetrieveTikTokUserRegion(string uniqueId)
+        {
+            if (uniqueId == null)
+                throw new ArgumentNullException(nameof(uniqueId));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="uniqueId"></param>
+        private void AfterRetrieveTikTokUserRegionDefaultImplementation(IRetrieveTikTokUserRegionApiResponse apiResponseLocalVar, string uniqueId)
+        {
+            bool suppressDefaultLog = false;
+            AfterRetrieveTikTokUserRegion(ref suppressDefaultLog, apiResponseLocalVar, uniqueId);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="uniqueId"></param>
+        partial void AfterRetrieveTikTokUserRegion(ref bool suppressDefaultLog, IRetrieveTikTokUserRegionApiResponse apiResponseLocalVar, string uniqueId);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="uniqueId"></param>
+        private void OnErrorRetrieveTikTokUserRegionDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string uniqueId)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorRetrieveTikTokUserRegion(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, uniqueId);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="uniqueId"></param>
+        partial void OnErrorRetrieveTikTokUserRegion(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string uniqueId);
+
+        /// <summary>
+        ///  Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+        /// </summary>
+        /// <param name="uniqueId">The unique ID (handle) of the TikTok user.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveTikTokUserRegionApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveTikTokUserRegionApiResponse?> RetrieveTikTokUserRegionOrDefaultAsync(string uniqueId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await RetrieveTikTokUserRegionAsync(uniqueId, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Find a TikTok user&#39;s region by their unique ID (handle). A user with public posts is answered with the country most of their latest posts were created in, which is where they post from and not necessarily where they signed up. A user without public posts, or with a private account, is answered with a region group instead: &#x60;US&#x60;, &#x60;EU&#x60; or &#x60;ROW&#x60; (rest of world). Requires the Business Premium Routes add-on.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="uniqueId">The unique ID (handle) of the TikTok user.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRetrieveTikTokUserRegionApiResponse"/>&gt;</returns>
+        public async Task<IRetrieveTikTokUserRegionApiResponse> RetrieveTikTokUserRegionAsync(string uniqueId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateRetrieveTikTokUserRegion(uniqueId);
+
+                FormatRetrieveTikTokUserRegion(ref uniqueId);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/tiktok/users/{unique_id}/profile/region"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/tiktok/users/{unique_id}/profile/region");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bunique_id%7D", Uri.EscapeDataString(uniqueId.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("apiKey", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+
+                    apiKeyTokenLocalVar1.UseInQuery(httpRequestMessageLocalVar, uriBuilderLocalVar, parseQueryStringLocalVar);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    ApiKeyToken apiKeyTokenLocalVar2 = (ApiKeyToken) await ApiKeyProvider.GetAsync("x-api-key", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar2);
+                    apiKeyTokenLocalVar2.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        RetrieveTikTokUserRegionApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/tiktok/users/{unique_id}/profile/region", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterRetrieveTikTokUserRegionDefaultImplementation(apiResponseLocalVar, uniqueId);
+
+                        Events.ExecuteOnRetrieveTikTokUserRegion(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorRetrieveTikTokUserRegionDefaultImplementation(e, "/tiktok/users/{unique_id}/profile/region", uriBuilderLocalVar.Path, uniqueId);
+                Events.ExecuteOnErrorRetrieveTikTokUserRegion(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="RetrieveTikTokUserRegionApiResponse"/>
+        /// </summary>
+        public partial class RetrieveTikTokUserRegionApiResponse : EulerApiSdk.Client.ApiResponse, IRetrieveTikTokUserRegionApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<TikTokUsersApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="RetrieveTikTokUserRegionApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveTikTokUserRegionApiResponse(ILogger<TikTokUsersApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="RetrieveTikTokUserRegionApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RetrieveTikTokUserRegionApiResponse(ILogger<TikTokUsersApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveTikTokUserRegionResponse? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveTikTokUserRegionResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveTikTokUserRegionResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf429Response? TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf429Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf429Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public EulerApiSdk.Model.RetrieveAccountSelf500Response? InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<EulerApiSdk.Model.RetrieveAccountSelf500Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError([NotNullWhen(true)]out EulerApiSdk.Model.RetrieveAccountSelf500Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatRetrieveTikTokUserReposts(ref string uniqueId, ref Option<int> page, ref Option<RouteImageSource> xImageSource, ref Option<string> xCaptionSource);
 
         /// <summary>
@@ -5005,7 +5406,7 @@ namespace EulerApiSdk.Api
         partial void OnErrorSearchTikTokUsersCatalog(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string query, Option<UserCatalogSearchMatch> match);
 
         /// <summary>
-        ///  Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+        ///  Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
         /// </summary>
         /// <param name="query">The handle or display name text to search for: 3 to 256 characters.</param>
         /// <param name="match">The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;. (optional)</param>
@@ -5024,7 +5425,7 @@ namespace EulerApiSdk.Api
         }
 
         /// <summary>
-        ///  Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+        ///  Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is case-insensitive and the query must be at least 3 characters. A handle search returns the handles that start with the query first, and fills the remaining places with handles that contain it anywhere. A nickname search returns nicknames that contain the query. Results are ranked exact match first, then prefix match, then substring match; ties go to the shorter value, then to the higher follower count, then to the more recently updated record. At most 10 users are returned; when more users than that contain the query, the ones returned are not chosen by follower count.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">The handle or display name text to search for: 3 to 256 characters.</param>

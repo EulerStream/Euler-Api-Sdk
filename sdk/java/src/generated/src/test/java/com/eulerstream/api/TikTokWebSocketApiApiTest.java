@@ -36,7 +36,7 @@ public class TikTokWebSocketApiApiTest {
     private final TikTokWebSocketApiApi api = new TikTokWebSocketApiApi();
 
     /**
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections&#x60; instead.
      *
      * @throws ApiException if the Api call fails
      */
@@ -48,7 +48,7 @@ public class TikTokWebSocketApiApiTest {
     }
 
     /**
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use &#x60;GET /accounts/{account_id}/spiral/connections/{connection_id}&#x60; instead.
      *
      * @throws ApiException if the Api call fails
      */

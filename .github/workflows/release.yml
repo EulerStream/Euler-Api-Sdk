@@ -48,18 +48,15 @@ on:
           - minor
           - major
         default: skip
-      python_legacy_final:
-        description: 'One-off: also publish the final EulerApiSdk release (moved notice)'
-        type: boolean
-        default: false
       packages:
-        description: 'TypeScript/Python packages to release — both, only the full API package (api), or only the TikTok LIVE package (live)'
+        description: 'TypeScript/Python/Go packages to release — all, or only one: euler (the full SDK), api (TikTok without LIVE; not for Go), live (TikTok LIVE only)'
         type: choice
         options:
-          - both
+          - all
+          - euler
           - api
           - live
-        default: both
+        default: all
       upload_examples:
         description: 'Sync the generated docs snippets to the website CDN'
         type: boolean
@@ -81,9 +78,20 @@ jobs:
           echo "::error::Release must be triggered from the master branch, got ${{ github.ref }}"
           exit 1
 
-  # TypeScript and Python each publish two packages: the TikTok LIVE package (live)
-  # and the full API package (api). Each package has its own version, kept in
-  # sdk/<language>/<package>/version.txt. A language's bump input moves every
+  # Go has no TikTok-without-LIVE package. Without this check a run with
+  # packages=api and a Go bump would skip Go and still finish green.
+  check-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse a Go bump for a package Go does not have
+        if: inputs.go_bump != 'skip' && inputs.packages == 'api'
+        run: |
+          echo "::error::Go has only the euler and live packages. Set go_bump to skip, or packages to all, euler or live."
+          exit 1
+
+  # TypeScript and Python each publish three packages: the full SDK (euler),
+  # TikTok without LIVE (api) and TikTok LIVE only (live). Each package has its
+  # own version, kept in sdk/<language>/<package>/version.txt. A language's bump input moves every
   # package of that language being released; the `packages` input narrows a
   # release to one of them. The next versions are worked out once here and used
   # by the publish legs and by commit-versions.
@@ -93,8 +101,10 @@ jobs:
     outputs:
       typescript_live: ${{ steps.next.outputs.typescript_live }}
       typescript_api: ${{ steps.next.outputs.typescript_api }}
+      typescript_euler: ${{ steps.next.outputs.typescript_euler }}
       python_live: ${{ steps.next.outputs.python_live }}
       python_api: ${{ steps.next.outputs.python_api }}
+      python_euler: ${{ steps.next.outputs.python_euler }}
     steps:
       - uses: actions/checkout@v4
 
@@ -107,7 +117,7 @@ jobs:
           for language in typescript python; do
             if [ "$language" = "typescript" ]; then bump="$TYPESCRIPT_BUMP"; else bump="$PYTHON_BUMP"; fi
             if [ "$bump" = "skip" ]; then continue; fi
-            for package in live api; do
+            for package in live api euler; do
               current=$(tr -d ' \n' < "sdk/$language/$package/version.txt")
               next=$(python3 .github/scripts/next_version.py "$current" "$bump")
               echo "${language}_${package}=$next" >> "$GITHUB_OUTPUT"
@@ -116,12 +126,11 @@ jobs:
           done
 
   generate:
-    needs: check-branch
+    needs: [check-branch, check-packages]
     uses: ./.github/workflows/sdk-generate.yml
     with:
       typescript: ${{ inputs.typescript_bump != 'skip' }}
       python: ${{ inputs.python_bump != 'skip' }}
-      python_legacy: ${{ inputs.python_legacy_final }}
       packages: ${{ inputs.packages }}
       upload_examples: ${{ inputs.upload_examples }}
       csharp: ${{ inputs.csharp_bump != 'skip' }}
@@ -137,9 +146,9 @@ jobs:
 
   # ── TypeScript → npm ──────────────────────────────────────────
 
-  # One leg per package: the TikTok LIVE package (live) and the full API package (api).
-  # npm trusted publishing is configured per package on npmjs.com, each naming
-  # this repository and this workflow file.
+  # One leg per package: the full SDK (euler), TikTok without LIVE (api) and TikTok
+  # LIVE only (live). npm trusted publishing is configured per package on
+  # npmjs.com, each naming this repository and this workflow file.
   publish-typescript:
     needs: [generate, versions]
     if: ${{ inputs.typescript_bump != 'skip' }}
@@ -147,7 +156,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(inputs.packages == 'both' && '["live","api"]' || format('["{0}"]', inputs.packages)) }}
+        package: ${{ fromJSON(inputs.packages == 'all' && '["live","api","euler"]' || format('["{0}"]', inputs.packages)) }}
     permissions:
       contents: read
       id-token: write
@@ -193,17 +202,18 @@ jobs:
 
   # ── Python → PyPI ─────────────────────────────────────────────
 
-  # One leg per package: the TikTok LIVE package (live) and the full API package (api).
-  # Both publish through PyPI trusted publishing: the job's OIDC token is
-  # exchanged for a short-lived upload token, so no PyPI secret is involved.
+  # One leg per package: the full SDK (euler), TikTok without LIVE (api) and TikTok
+  # LIVE only (live). All publish through PyPI trusted publishing: the job's OIDC
+  # token is exchanged for a short-lived upload token, so no PyPI secret is
+  # involved.
   # Each project on PyPI must list this repository, this workflow file and its
   # leg's environment as a trusted publisher (a "pending publisher" before the
-  # project's first upload): pypi-api for TikTokApiSdk, pypi-live for
-  # TikTokLiveApiSdk.
+  # project's first upload): pypi-euler for EulerApiSdk, pypi-api for
+  # TikTokApiSdk, pypi-live for TikTokLiveApiSdk.
   #
-  # The environments exist to tell the two projects apart. PyPI allows only one
+  # The environments exist to tell the projects apart. PyPI allows only one
   # pending publisher per repository, workflow file and environment, so without
-  # them the two new projects could not both be registered before their first
+  # them two new projects could not both be registered before their first
   # upload. They carry no protection rules or secrets.
   publish-python:
     needs: [generate, versions]
@@ -213,7 +223,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(inputs.packages == 'both' && '["live","api"]' || format('["{0}"]', inputs.packages)) }}
+        package: ${{ fromJSON(inputs.packages == 'all' && '["live","api","euler"]' || format('["{0}"]', inputs.packages)) }}
     permissions:
       contents: read
       id-token: write
@@ -257,44 +267,6 @@ jobs:
         with:
           packages-dir: sdk/python/${{ matrix.package }}/dist
           skip-existing: true
-
-  # One-off: the final release of the retired EulerApiSdk package, at the version
-  # fixed in sdk/python/legacy/sdk.json. Remove this job, the input and
-  # sdk/python/legacy once it has shipped.
-  publish-python-legacy:
-    needs: generate
-    if: ${{ inputs.python_legacy_final }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: sdk-python-legacy
-          path: sdk/python/legacy
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install poetry
-        run: pip install poetry
-
-      - name: Publish to PyPI
-        working-directory: sdk/python/legacy
-        run: |
-          NAME=$(poetry version | cut -d' ' -f1)
-          VERSION=$(poetry version -s)
-          if curl -fsS -o /dev/null "https://pypi.org/pypi/$NAME/$VERSION/json" 2>/dev/null; then
-            echo "::notice::$NAME $VERSION is already published; skipping."
-            exit 0
-          fi
-          rm -rf dist
-          poetry build
-          python3 ../common/scripts/check_dist.py
-          poetry config pypi-token.pypi ${{ secrets.PYPI_TOKEN }}
-          poetry publish --no-interaction
 
   # ── C# → NuGet ───────────────────────────────────────────────
 
@@ -418,10 +390,19 @@ jobs:
 
   # ── Go → git tag ─────────────────────────────────────────────
 
+  # One leg per module: the full SDK (euler, in sdk/go/euler) and TikTok LIVE only
+  # (live, in sdk/go). A module in a subfolder is versioned by tags named after
+  # that folder, so each has its own: sdk/go/euler/vX.Y.Z and sdk/go/vX.Y.Z.
   publish-go:
     needs: generate
     if: ${{ inputs.go_bump != 'skip' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages == 'all' && '["live","euler"]' || format('["{0}"]', inputs.packages)) }}
+    env:
+      MODULE_DIR: ${{ matrix.package == 'euler' && 'sdk/go/euler' || 'sdk/go' }}
     steps:
       # A Go release is a tag, so it must sit on the commit that holds the code
       # generated by this run, not on the commit the run started from.
@@ -432,37 +413,37 @@ jobs:
 
       - name: Compute next Go version tag
         id: version
+        env:
+          BUMP: ${{ inputs.go_bump }}
         run: |
-          LATEST=$(git tag --list 'sdk/go/v*' --sort=-v:refname | head -1)
-          if [ -z "$LATEST" ]; then
-            CURRENT="0.0.0"
-          else
-            CURRENT="${LATEST#sdk/go/v}"
-          fi
-          IFS='.' read -r MAJ MIN PAT <<< "$CURRENT"
-          case "${{ inputs.go_bump }}" in
-            patch) PAT=$((PAT+1)) ;;
-            minor) MIN=$((MIN+1)); PAT=0 ;;
-            major) MAJ=$((MAJ+1)); MIN=0; PAT=0 ;;
-          esac
-          NEXT="$MAJ.$MIN.$PAT"
-          echo "tag=sdk/go/v$NEXT" >> $GITHUB_OUTPUT
-          echo "version=$NEXT" >> $GITHUB_OUTPUT
-          echo "Go version: $CURRENT → $NEXT"
+          LATEST=$(git tag --list "$MODULE_DIR/v*" --sort=-v:refname | head -1)
+          CURRENT="${LATEST#"$MODULE_DIR"/v}"
+          CURRENT="${CURRENT:-0.0.0}"
+          NEXT=$(python3 .github/scripts/next_version.py "$CURRENT" "$BUMP")
+          echo "tag=$MODULE_DIR/v$NEXT" >> "$GITHUB_OUTPUT"
+          echo "version=$NEXT" >> "$GITHUB_OUTPUT"
+          echo "Go version ($MODULE_DIR): $CURRENT → $NEXT"
 
       - name: Create and push tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag ${{ steps.version.outputs.tag }}
-          git push origin ${{ steps.version.outputs.tag }}
+          git tag "$TAG"
+          git push origin "$TAG"
 
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
 
       - name: Index on Go module proxy
-        run: GOPROXY=proxy.golang.org go list -m github.com/EulerStream/TikTok-Live-Api/sdk/go@v${{ steps.version.outputs.version }}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          MODULE=$(awk '$1 == "module" { print $2; exit }' "$MODULE_DIR/go.mod")
+          cd "$RUNNER_TEMP"
+          GOPROXY=proxy.golang.org go list -m "$MODULE@v$VERSION"
 
   # ── Commit version bumps back ─────────────────────────────────
 
@@ -494,8 +475,10 @@ jobs:
           PYTHON_RESULT: ${{ needs.publish-python.result }}
           TYPESCRIPT_LIVE: ${{ needs.versions.outputs.typescript_live }}
           TYPESCRIPT_API: ${{ needs.versions.outputs.typescript_api }}
+          TYPESCRIPT_EULER: ${{ needs.versions.outputs.typescript_euler }}
           PYTHON_LIVE: ${{ needs.versions.outputs.python_live }}
           PYTHON_API: ${{ needs.versions.outputs.python_api }}
+          PYTHON_EULER: ${{ needs.versions.outputs.python_euler }}
         run: |
           PARTS=""
           record() {
@@ -511,15 +494,17 @@ jobs:
           }
           released() {
             # released <package>: was this package part of the release?
-            [ "$PACKAGES" = "both" ] || [ "$PACKAGES" = "$1" ]
+            [ "$PACKAGES" = "all" ] || [ "$PACKAGES" = "$1" ]
           }
           if [ "$TYPESCRIPT_RESULT" = "success" ]; then
             if released live; then record typescript live "$TYPESCRIPT_LIVE"; fi
             if released api; then record typescript api "$TYPESCRIPT_API"; fi
+            if released euler; then record typescript euler "$TYPESCRIPT_EULER"; fi
           fi
           if [ "$PYTHON_RESULT" = "success" ]; then
             if released live; then record python live "$PYTHON_LIVE"; fi
             if released api; then record python api "$PYTHON_API"; fi
+            if released euler; then record python euler "$PYTHON_EULER"; fi
           fi
           echo "parts=$PARTS" >> "$GITHUB_OUTPUT"
 
@@ -564,7 +549,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sdk/typescript/live/version.txt sdk/typescript/api/version.txt sdk/python/live/version.txt sdk/python/api/version.txt sdk/python/live/pyproject.toml sdk/python/api/pyproject.toml sdk/csharp/src/EulerApiSdk.csproj sdk/java/version.txt 2>/dev/null || true
+          git add sdk/typescript/live/version.txt sdk/typescript/api/version.txt sdk/typescript/euler/version.txt sdk/python/live/version.txt sdk/python/api/version.txt sdk/python/euler/version.txt sdk/python/live/pyproject.toml sdk/python/api/pyproject.toml sdk/python/euler/pyproject.toml sdk/csharp/src/EulerApiSdk.csproj sdk/java/version.txt 2>/dev/null || true
           git add sdk-examples/output/*.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "${{ steps.msg.outputs.msg }}"

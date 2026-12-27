@@ -29,7 +29,9 @@ import com.google.gson.stream.JsonWriter;
 @JsonAdapter(RoomResolutionReason.Adapter.class)
 public enum RoomResolutionReason {
   
-  NO_LIVE_PROFILE("no_live_profile");
+  NO_LIVE_PROFILE("no_live_profile"),
+  
+  LIVE_RESTRICTED("live_restricted");
 
   private String value;
 

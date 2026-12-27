@@ -18,7 +18,7 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/webcast/anchors/{unique_id}/user_id".format(
+        "url": "/tiktok/live/anchors/{unique_id}/user_id".format(
             unique_id=quote(str(unique_id), safe=""),
         ),
     }

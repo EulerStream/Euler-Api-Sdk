@@ -28,7 +28,7 @@ type WebcastRoomInfoRouteResponse struct {
 	// Which source produced `data`. `CACHE` means the room came from the cache; `ALERTS` means the live check answered offline and no room was fetched.
 	Source NullableRoomInfoFetchApiRoute `json:"source"`
 	Data NullableStableTikTokLiveUser `json:"data"`
-	// Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+	// Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
 	Detail NullableRoomResolutionDetail `json:"detail"`
 }
 

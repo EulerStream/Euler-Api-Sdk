@@ -92,7 +92,7 @@ func (a *TikTokLIVEGiftsAPIService) ListWebcastGiftsExecute(r ApiListWebcastGift
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/gifts/catalog"
+	localVarPath := localBasePath + "/tiktok/live/gifts/catalog"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -294,7 +294,7 @@ func (a *TikTokLIVEGiftsAPIService) RetrieveWebcastGiftExecute(r ApiRetrieveWebc
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/gifts/catalog/{gift_id}"
+	localVarPath := localBasePath + "/tiktok/live/gifts/catalog/{gift_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"gift_id"+"}", url.PathEscape(parameterValueToString(r.giftId, "giftId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -489,7 +489,7 @@ func (a *TikTokLIVEGiftsAPIService) RetrieveWebcastGiftsExecute(r ApiRetrieveWeb
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/gifts"
+	localVarPath := localBasePath + "/tiktok/live/gifts"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -688,7 +688,7 @@ func (a *TikTokLIVEGiftsAPIService) SearchWebcastGiftsExecute(r ApiSearchWebcast
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/gifts/catalog/search"
+	localVarPath := localBasePath + "/tiktok/live/gifts/catalog/search"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

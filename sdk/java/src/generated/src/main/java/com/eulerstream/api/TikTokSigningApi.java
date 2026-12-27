@@ -993,7 +993,7 @@ public class TikTokSigningApi {
 
     /**
      * 
-     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+     * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param signTikTokUrlBody Config for the signature generation (required)
      * @param client The TikTokLive client making the request (optional, default to ttlive-other)
      * @return SignTikTokUrlResponse
@@ -1014,7 +1014,7 @@ public class TikTokSigningApi {
 
     /**
      * 
-     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+     * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param signTikTokUrlBody Config for the signature generation (required)
      * @param client The TikTokLive client making the request (optional, default to ttlive-other)
      * @return ApiResponse&lt;SignTikTokUrlResponse&gt;
@@ -1036,7 +1036,7 @@ public class TikTokSigningApi {
 
     /**
      *  (asynchronously)
-     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
+     * Sign a TikTok URL. A Business plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param signTikTokUrlBody Config for the signature generation (required)
      * @param client The TikTokLive client making the request (optional, default to ttlive-other)
      * @param _callback The callback to be executed when the API call finishes

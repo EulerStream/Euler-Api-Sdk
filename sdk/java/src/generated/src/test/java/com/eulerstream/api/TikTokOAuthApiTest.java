@@ -43,7 +43,7 @@ public class TikTokOAuthApiTest {
     private final TikTokOAuthApi api = new TikTokOAuthApi();
 
     /**
-     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token
+     * Exchange an authorization code or refresh token for access tokens.  For authorization_code grant: - code: The authorization code from /oauth/complete - redirect_uri: Must match the original redirect_uri  For refresh_token grant: - refresh_token: A valid refresh token  A refresh issues a new access token and a new refresh token. The access token it replaces keeps working for up to 5 minutes after the refresh, and never past its own expiry, so requests already on their way are not rejected. The refresh token it replaces stops working immediately.
      *
      * @throws ApiException if the Api call fails
      */

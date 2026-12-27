@@ -8,19 +8,21 @@ import (
 	eulerstream "github.com/EulerStream/TikTok-Live-Api/sdk/go"
 )
 
-func TestGetHosts_E2E(t *testing.T) {
+func TestGetRateLimits_E2E(t *testing.T) {
 	client := eulerstream.NewEulerStreamClient()
 
-	hosts, httpResp, err := client.Analytics.GetHosts(context.Background()).Execute()
+	// CI has no secrets, so this must be a route that answers without an API key
+	// and is not itself rate limited.
+	limits, httpResp, err := client.Accounts.GetRateLimits(context.Background()).Execute()
 	if err != nil {
-		t.Fatalf("GetHosts returned error: %v", err)
+		t.Fatalf("GetRateLimits returned error: %v", err)
 	}
 
 	if httpResp.StatusCode != http.StatusOK {
 		t.Fatalf("expected status 200, got %d", httpResp.StatusCode)
 	}
 
-	if hosts == nil {
-		t.Fatal("expected non-nil HostsResponse, got nil")
+	if limits == nil {
+		t.Fatal("expected non-nil rate limits, got nil")
 	}
 }

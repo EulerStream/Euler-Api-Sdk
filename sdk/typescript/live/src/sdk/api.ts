@@ -23,6 +23,41 @@ import type { RequestArgs } from './base';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
+export interface AccountCredential {
+    'type': AccountCredentialType;
+    /**
+     * The API key that authenticated; for a JWT, the key that created it.
+     */
+    'api_key_id': number;
+    'jwt'?: AccountCredentialJwt;
+}
+
+
+export interface AccountCredentialJwt {
+    'id': string;
+    'name': string | null;
+    /**
+     * The connections this JWT may hold at once; 0 when it may open none.
+     */
+    'max_websockets': number;
+    /**
+     * The channels this JWT may connect to, with every platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay) present: a list of channels, null for any channel, or [] for none. Null when it may connect to any channel on any platform.
+     */
+    'allowed_channels': { [key: string]: Array<string> | null; } | null;
+    /**
+     * Whether the JWT carries a TikTok session or an OAuth token. The session itself is never returned.
+     */
+    'has_session': boolean;
+}
+
+export const AccountCredentialType = {
+    ApiKey: 'api_key',
+    Jwt: 'jwt',
+} as const;
+
+export type AccountCredentialType = typeof AccountCredentialType[keyof typeof AccountCredentialType];
+
+
 
 export const AccountScopes = {
     NUMBER_MINUS_1: -1,
@@ -33,6 +68,7 @@ export const AccountScopes = {
     NUMBER_11: 11,
     NUMBER_8: 8,
     NUMBER_6: 6,
+    NUMBER_25: 25,
     NUMBER_7: 7,
     NUMBER_12: 12,
     NUMBER_13: 13,
@@ -58,7 +94,7 @@ export interface AccountWithPermissionsSafe {
     'max_alerts': number;
     'max_websockets': number;
     /**
-     * Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+     * Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.
      */
     'max_daily_rooms': number | null;
     /**
@@ -186,7 +222,8 @@ export interface AlertTargetResponseShape {
 
 export interface ApiKey {
     'name': string;
-    'value': string;
+    'prefix': string | null;
+    'suffix': string;
     'account_id': number;
     'updated_at': string;
     'created_at': string;
@@ -219,6 +256,40 @@ export const AvailableWebcastRankName = {
 export type AvailableWebcastRankName = typeof AvailableWebcastRankName[keyof typeof AvailableWebcastRankName];
 
 
+export interface ConnectRefusalDetail {
+    /**
+     * Why TikTok gave no stream for the room. The value is stable: branch on it, not on the message.
+     */
+    'reason': ConnectRefusalReason;
+}
+
+
+
+export const ConnectRefusalReason = {
+    LimitedAudience: 'limited_audience',
+    AgeRestricted: 'age_restricted',
+    ViewerKicked: 'viewer_kicked',
+    SubscribersOnly: 'subscribers_only',
+    Gated: 'gated',
+    ContentClassification: 'content_classification',
+    RegionBlocked: 'region_blocked',
+    RestrictedMode: 'restricted_mode',
+    LiveRestricted: 'live_restricted',
+    RoomEnded: 'room_ended',
+    RoomEndedOrRestricted: 'room_ended_or_restricted',
+} as const;
+
+export type ConnectRefusalReason = typeof ConnectRefusalReason[keyof typeof ConnectRefusalReason];
+
+
+export interface ConnectRefusalResponse {
+    'code': number;
+    'message'?: string;
+    /**
+     * Why TikTok gave no stream for the room.
+     */
+    'detail': ConnectRefusalDetail;
+}
 export interface CreateAlertRequest {
     'unique_id': string;
 }
@@ -248,7 +319,17 @@ export interface CreateKeyPayload {
 export interface CreateKeyResponse {
     'code': number;
     'message'?: string;
-    'key'?: ApiKey;
+    'key'?: CreatedApiKey;
+}
+export interface CreatedApiKey {
+    'name': string;
+    'prefix': string | null;
+    'suffix': string;
+    'account_id': number;
+    'updated_at': string;
+    'created_at': string;
+    'id': number;
+    'value': string;
 }
 
 export const CreatorIdType = {
@@ -281,6 +362,14 @@ export interface GetRateLimits {
     'day'?: RateLimitInfo;
     'hour'?: RateLimitInfo;
     'minute'?: RateLimitInfo;
+    /**
+     * Spiral connections open now against the limit; only for type SPIRAL.
+     */
+    'connections'?: RateLimitInfo;
+    /**
+     * Room subscriptions held now against the limit; only for type SPIRAL.
+     */
+    'subscriptions'?: RateLimitInfo;
 }
 /**
  * Friendly catalog sort options, mapped to the gifts-server enum below.
@@ -332,7 +421,10 @@ export interface GiftGalleryOpsInfoPeriod {
  * Per-gift sponsorship progress entry (`data.current_user_progress[giftId]`).
  */
 export interface GiftGalleryProgressItem {
-    'sponsor_id': number;
+    /**
+     * The sponsor\'s TikTok user ID, as a string: it is a 64-bit number. \"0\" when the gift has no sponsor.
+     */
+    'sponsor_id': string;
     'sponsor_count': number;
     'left_count_to_sponsor': number;
     'current_count': number;
@@ -412,7 +504,10 @@ export interface JWTConfigurationWebSocketData {
     'oauthToken'?: string;
     'ttTargetIdc'?: string;
     'sessionId'?: string;
-    'allowedCreators': Array<string> | null;
+    /**
+     * The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+     */
+    'allowedChannels'?: { [key: string]: Array<string> | null; } | null;
     'maxWebSockets': number;
 }
 export interface LeaderboardEarnings {
@@ -1026,6 +1121,7 @@ export const RateLimitType = {
     Catalog: 'CATALOG',
     Rooms: 'ROOMS',
     Captchas: 'CAPTCHAS',
+    Spiral: 'SPIRAL',
     Rankings: 'RANKINGS',
 } as const;
 
@@ -1083,11 +1179,6 @@ export const RegionOverviewLeaguesEnum = {
 
 export type RegionOverviewLeaguesEnum = typeof RegionOverviewLeaguesEnum[keyof typeof RegionOverviewLeaguesEnum];
 
-export interface RetrieveAccountResponse {
-    'code': number;
-    'message'?: string;
-    'account'?: AccountWithPermissionsSafe;
-}
 export interface RetrieveAccountSelf429Response {
     'code': number;
     'message': string;
@@ -1095,6 +1186,12 @@ export interface RetrieveAccountSelf429Response {
 export interface RetrieveAccountSelf500Response {
     'code': number;
     'message': string;
+}
+export interface RetrieveAccountSelfResponse {
+    'code': number;
+    'message'?: string;
+    'account'?: AccountWithPermissionsSafe;
+    'credential'?: AccountCredential;
 }
 export interface RetrieveAlertResponse {
     'code': number;
@@ -1210,7 +1307,7 @@ export interface RoomGiftsResult {
     'panel_refresh_data'?: { [key: string]: any; };
 }
 /**
- * Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
+ * Every value `source` and `routes_attempted` can carry.  `GET_INFO_BY_ROOM_ID`, `PRELOAD_ROOM` and `ROOM_INFO_BY_ID` are the three upstreams that return a room; `CACHE` is a room served from the snapshot; `ALERTS` is the live check, named when the answer is \"offline\" and no room was fetched; `HTML` is the room the LIVE page server-renders; `LATEST_ROOM` is the creator\'s latest room, asked for when a live room could not be fetched by its ID. One enum narrowed per route, so a value crosses routes without a cast.
  */
 
 export const RoomInfoFetchApiRoute = {
@@ -1220,6 +1317,7 @@ export const RoomInfoFetchApiRoute = {
     RoomInfoById: 'ROOM_INFO_BY_ID',
     Alerts: 'ALERTS',
     Html: 'HTML',
+    LatestRoom: 'LATEST_ROOM',
 } as const;
 
 export type RoomInfoFetchApiRoute = typeof RoomInfoFetchApiRoute[keyof typeof RoomInfoFetchApiRoute];
@@ -1252,7 +1350,7 @@ export interface RoomMutedUsersAPIResponse {
 }
 export interface RoomResolutionDetail {
     /**
-     * Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. More reasons may be added; treat one you do not recognize as informational.
+     * Why the answer came out as it did. `no_live_profile`: TikTok has no LIVE profile for the handle; it does not exist, or has never gone LIVE. `live_restricted`: the creator is LIVE, but only to a limited audience or to subscribers, so the LIVE cannot be connected to; `message` says which. More reasons may be added; treat one you do not recognize as informational.
      */
     'reason': RoomResolutionReason;
 }
@@ -1261,6 +1359,7 @@ export interface RoomResolutionDetail {
 
 export const RoomResolutionReason = {
     NoLiveProfile: 'no_live_profile',
+    LiveRestricted: 'live_restricted',
 } as const;
 
 export type RoomResolutionReason = typeof RoomResolutionReason[keyof typeof RoomResolutionReason];
@@ -1325,23 +1424,51 @@ export interface SendRoomChatRequest {
     'roomId'?: string;
 }
 export interface SignedJWTConfiguration {
+    'metadata': SignedJWTConfigurationMetadata;
+    'api': SignedJWTConfigurationApi;
+    'websockets': SignedJWTConfigurationWebSockets;
+    'cdn': SignedJWTConfigurationCdn;
+}
+export interface SignedJWTConfigurationApi {
+    'enabled': boolean;
+    'limits': AccountsTableRequestLimits | null;
+}
+export interface SignedJWTConfigurationCdn {
+    'enabled': boolean;
+    'matches'?: Array<string>;
+    'access_permitted'?: boolean;
+    'upload_permitted'?: boolean;
+}
+export interface SignedJWTConfigurationMetadata {
+    'version': SignedJWTConfigurationMetadataVersionEnum;
+    'expireAfter': number;
+    'name'?: string;
+    'extra'?: { [key: string]: JWTConfigurationMetadataExtraValue; };
     'id': string;
     'expiresAt': number;
-    'ttl': number;
     'accountId': number;
     'apiKeyId': number;
-    'name': string | null;
-    'extra': { [key: string]: JWTConfigurationMetadataExtraValue; };
-    'limits'?: AccountsTableRequestLimits;
-    'webSocketData'?: SignedJWTConfigurationWebSocketData;
-    'cdn'?: PartialEnabledBooleanMatchesStringArrayAccessPermittedBooleanUploadPermittedBoolean;
 }
+
+export const SignedJWTConfigurationMetadataVersionEnum = {
+    V2: 'v2',
+} as const;
+
+export type SignedJWTConfigurationMetadataVersionEnum = typeof SignedJWTConfigurationMetadataVersionEnum[keyof typeof SignedJWTConfigurationMetadataVersionEnum];
+
 export interface SignedJWTConfigurationWebSocketData {
     'encryptedOAuthToken'?: string;
     'encryptedTtTargetIdc'?: string;
     'encryptedSessionId'?: string;
-    'allowedCreators': Array<string> | null;
+    /**
+     * The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+     */
+    'allowedChannels': { [key: string]: Array<string> | null; } | null;
     'maxWebSockets': number;
+}
+export interface SignedJWTConfigurationWebSockets {
+    'enabled': boolean;
+    'config': SignedJWTConfigurationWebSocketData | null;
 }
 /**
  * Mirrors of the SDK\'s `StreamQuality` / `StreamType` enums as literal unions.  Declared here rather than re-exported so the published spec is decoupled from SDK churn — the same reason the rest of this file exists.
@@ -1606,6 +1733,95 @@ export interface WebSocketState {
 }
 
 
+export interface WebcastActivityAnchorRanksResponse {
+    'code': number;
+    'message'?: string;
+    'response'?: WebcastActivityRanksOutput;
+}
+export interface WebcastActivityBoard {
+    /**
+     * TikTok\'s name for the board, as the ranks route answers it.
+     */
+    'rank_name': string;
+    /**
+     * When the board opens, in Unix seconds.
+     */
+    'starts_at': number;
+    /**
+     * When the board closes, in Unix seconds.
+     */
+    'ends_at': number;
+}
+export interface WebcastActivityInfoOutput {
+    'activity_code': string;
+    'activity_id': string;
+    /**
+     * The phase the activity is in now, by its name in `phases`.
+     */
+    'phase': string;
+    /**
+     * TikTok\'s clock when it answered, in Unix seconds.
+     */
+    'server_time': number;
+    /**
+     * The activity\'s own time zone, in seconds from UTC. Its phases turn over at that zone\'s midnight.
+     */
+    'time_zone_offset': number;
+    'phases': Array<WebcastActivityPhase>;
+    /**
+     * Every rank board of the activity, open or not.
+     */
+    'boards': Array<WebcastActivityBoard>;
+}
+export interface WebcastActivityPhase {
+    'name': string;
+    /**
+     * When the phase starts, in Unix seconds.
+     */
+    'starts_at': number;
+    /**
+     * When the phase ends, in Unix seconds.
+     */
+    'ends_at': number;
+}
+export interface WebcastActivityRank {
+    'rank_name': string;
+    /**
+     * The user\'s place on the board; null while they have a score but no place.
+     */
+    'rank': number | null;
+    /**
+     * A decimal string: some boards score in fractions.
+     */
+    'score': string;
+    /**
+     * The board has closed and this standing is final.
+     */
+    'is_settled': boolean;
+    /**
+     * The place TikTok measures the user against: the one above theirs, or the board\'s last while they have none.
+     */
+    'comparison': WebcastActivityRankComparison | null;
+}
+export interface WebcastActivityRankComparison {
+    'target_rank': number;
+    'target_score': string;
+    /**
+     * The score the user is short of the target by.
+     */
+    'delta_score': string;
+}
+export interface WebcastActivityRanksOutput {
+    /**
+     * The boards the user has a place or a score on.
+     */
+    'ranks': Array<WebcastActivityRank>;
+}
+export interface WebcastActivityResponse {
+    'code': number;
+    'message'?: string;
+    'response'?: WebcastActivityInfoOutput;
+}
 export interface WebcastEvent {
     'id': string;
     'start_time': number;
@@ -2524,6 +2740,34 @@ export interface WebcastRegionRankingsResponse {
 }
 
 
+export interface WebcastRoomActivitiesOutput {
+    'activities': Array<WebcastRoomActivity>;
+}
+export interface WebcastRoomActivitiesResponse {
+    'code': number;
+    'message'?: string;
+    'response'?: WebcastRoomActivitiesOutput;
+}
+export interface WebcastRoomActivity {
+    'banner_id': string;
+    /**
+     * The place of the room the banner is shown in.
+     */
+    'slot': WebcastRoomBannerSlot;
+    'title': string;
+    'tab_title': string | null;
+    'activity_id': string | null;
+    /**
+     * TikTok\'s name for the campaign behind the banner, when the banner carries one. It is what the activity routes take.
+     */
+    'activity_code': string | null;
+    /**
+     * Where the banner leads, as a TikTok app link.
+     */
+    'url': string | null;
+}
+
+
 export interface WebcastRoomAddSensitiveWordResponse {
     'data': WebcastRoomGetSensitiveWordResponseData;
     'extra': WebcastRoomGetSensitiveWordResponseExtra;
@@ -2574,6 +2818,20 @@ export interface WebcastRoomAdminUpdateResponseExtra {
 export interface WebcastRoomAdminUpdateRouteOutput {
     'data': WebcastRoomAdminUpdateResponse;
 }
+
+export const WebcastRoomBannerSlot = {
+    TopRight: 'top_right',
+    ActivityTopRight: 'activity_top_right',
+    BottomRight: 'bottom_right',
+    GiftPanel: 'gift_panel',
+    Middle: 'middle',
+    TopLeft: 'top_left',
+    LiveScene: 'live_scene',
+} as const;
+
+export type WebcastRoomBannerSlot = typeof WebcastRoomBannerSlot[keyof typeof WebcastRoomBannerSlot];
+
+
 export interface WebcastRoomChatPayload {
     /**
      * The chat message content to send
@@ -2662,7 +2920,7 @@ export interface WebcastRoomIdRouteResponse {
     'room_status'?: number;
     'source'?: string;
     /**
-     * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+     * Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
      */
     'detail': RoomResolutionDetail | null;
 }
@@ -2676,6 +2934,10 @@ export interface WebcastRoomInfoByRoomIdRouteResponse {
      */
     'source': RoomInfoFetchApiRoute | null;
     'data': StableTikTokLiveUser | null;
+    /**
+     * Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer\'s `code` is then 403, or 451 where the region is the cause.
+     */
+    'detail'?: ConnectRefusalDetail;
 }
 
 
@@ -2707,7 +2969,7 @@ export interface WebcastRoomInfoRouteResponse {
     'source': RoomInfoFetchApiRoute | null;
     'data': StableTikTokLiveUser | null;
     /**
-     * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+     * Why the answer came out as it did, or null when there is nothing to add. Read it on any answer, a 200 included.
      */
     'detail': RoomResolutionDetail | null;
 }
@@ -3097,6 +3359,9 @@ export const AccountsApiAxiosParamCreator = function (configuration?: Configurat
             // authentication api_key_query required
             await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
 
+            // authentication jwt_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-jwt-key", configuration)
+
             // authentication api_key_header required
             await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
 
@@ -3137,7 +3402,7 @@ export const AccountsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async retrieveAccountSelf(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveAccountResponse>> {
+        async retrieveAccountSelf(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveAccountSelfResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveAccountSelf(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AccountsApi.retrieveAccountSelf']?.[localVarOperationServerIndex]?.url;
@@ -3166,7 +3431,7 @@ export const AccountsApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        retrieveAccountSelf(options?: RawAxiosRequestConfig): AxiosPromise<RetrieveAccountResponse> {
+        retrieveAccountSelf(options?: RawAxiosRequestConfig): AxiosPromise<RetrieveAccountSelfResponse> {
             return localVarFp.retrieveAccountSelf(options).then((request) => request(axios, basePath));
         },
     };
@@ -3248,7 +3513,7 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
-         * Create a new API key
+         * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
          * @param {number} accountId The ID of the account to create the key for
          * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
          * @param {*} [options] Override http request option.
@@ -3515,7 +3780,7 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Create a new API key
+         * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
          * @param {number} accountId The ID of the account to create the key for
          * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
          * @param {*} [options] Override http request option.
@@ -3602,7 +3867,7 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
             return localVarFp.createJWT(accountId, jWTConfiguration, options).then((request) => request(axios, basePath));
         },
         /**
-         * Create a new API key
+         * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
          * @param {number} accountId The ID of the account to create the key for
          * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
          * @param {*} [options] Override http request option.
@@ -3673,7 +3938,7 @@ export class AuthenticationApi extends BaseAPI {
     }
 
     /**
-     * Create a new API key
+     * Create a new API key. The key itself is only in this response: it is stored as a hash and cannot be read back, only rolled.
      * @param {number} accountId The ID of the account to create the key for
      * @param {CreateKeyPayload} createKeyPayload The configuration for the new key
      * @param {*} [options] Override http request option.
@@ -3764,7 +4029,7 @@ export const TikTokLIVEApiAxiosParamCreator = function (configuration?: Configur
         retrieveBulkLiveCheck: async (retrieveBulkLiveCheckRequest: RetrieveBulkLiveCheckRequest, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'retrieveBulkLiveCheckRequest' is not null or undefined
             assertParamExists('retrieveBulkLiveCheck', 'retrieveBulkLiveCheckRequest', retrieveBulkLiveCheckRequest)
-            const localVarPath = `/webcast/bulk_live_check`;
+            const localVarPath = `/tiktok/live/bulk_live_check`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3808,7 +4073,7 @@ export const TikTokLIVEApiAxiosParamCreator = function (configuration?: Configur
          * @throws {RequiredError}
          */
         retrieveHashtagList: async (xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/hashtags`;
+            const localVarPath = `/tiktok/live/hashtags`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3846,6 +4111,88 @@ export const TikTokLIVEApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
+         * Retrieve a TikTok LIVE campaign (\"activity\") by TikTok\'s own code for it, such as `t_26_fest_r_us`: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room\'s campaign banner carries; the room activities route lists the codes of a room\'s banners. A campaign TikTok runs per region has one code per region.
+         * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveWebcastActivity: async (activityCode: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'activityCode' is not null or undefined
+            assertParamExists('retrieveWebcastActivity', 'activityCode', activityCode)
+            const localVarPath = `/tiktok/live/activities/{activity_code}`
+                .replace('{activity_code}', encodeURIComponent(String(activityCode)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\"activity\"): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor\'s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+         * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+         * @param {string} numericId The numeric user ID of the anchor.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveWebcastActivityAnchorRanks: async (activityCode: string, numericId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'activityCode' is not null or undefined
+            assertParamExists('retrieveWebcastActivityAnchorRanks', 'activityCode', activityCode)
+            // verify required parameter 'numericId' is not null or undefined
+            assertParamExists('retrieveWebcastActivityAnchorRanks', 'numericId', numericId)
+            const localVarPath = `/tiktok/live/activities/{activity_code}/anchors/{numeric_id}/ranks`
+                .replace('{activity_code}', encodeURIComponent(String(activityCode)))
+                .replace('{numeric_id}', encodeURIComponent(String(numericId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
          * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
          * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
@@ -3855,7 +4202,7 @@ export const TikTokLIVEApiAxiosParamCreator = function (configuration?: Configur
         retrieveWebcastFeed: async (region: PooledProxyRegion, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'region' is not null or undefined
             assertParamExists('retrieveWebcastFeed', 'region', region)
-            const localVarPath = `/webcast/feed`;
+            const localVarPath = `/tiktok/live/feed`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3913,7 +4260,7 @@ export const TikTokLIVEApiAxiosParamCreator = function (configuration?: Configur
             assertParamExists('retrieveWebcastRankings', 'region', region)
             // verify required parameter 'rankType' is not null or undefined
             assertParamExists('retrieveWebcastRankings', 'rankType', rankType)
-            const localVarPath = `/webcast/rankings`;
+            const localVarPath = `/tiktok/live/rankings`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -4005,6 +4352,31 @@ export const TikTokLIVEApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Retrieve a TikTok LIVE campaign (\"activity\") by TikTok\'s own code for it, such as `t_26_fest_r_us`: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room\'s campaign banner carries; the room activities route lists the codes of a room\'s banners. A campaign TikTok runs per region has one code per region.
+         * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveWebcastActivity(activityCode: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastActivityResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastActivity(activityCode, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEApi.retrieveWebcastActivity']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\"activity\"): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor\'s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+         * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+         * @param {string} numericId The numeric user ID of the anchor.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveWebcastActivityAnchorRanks(activityCode: string, numericId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastActivityAnchorRanksResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveWebcastActivityAnchorRanks(activityCode, numericId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokLIVEApi.retrieveWebcastActivityAnchorRanks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
          * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
          * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
@@ -4065,6 +4437,25 @@ export const TikTokLIVEApiFactory = function (configuration?: Configuration, bas
             return localVarFp.retrieveHashtagList(xImageSource, options).then((request) => request(axios, basePath));
         },
         /**
+         * Retrieve a TikTok LIVE campaign (\"activity\") by TikTok\'s own code for it, such as `t_26_fest_r_us`: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room\'s campaign banner carries; the room activities route lists the codes of a room\'s banners. A campaign TikTok runs per region has one code per region.
+         * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveWebcastActivity(activityCode: string, options?: RawAxiosRequestConfig): AxiosPromise<WebcastActivityResponse> {
+            return localVarFp.retrieveWebcastActivity(activityCode, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\"activity\"): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor\'s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+         * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+         * @param {string} numericId The numeric user ID of the anchor.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveWebcastActivityAnchorRanks(activityCode: string, numericId: string, options?: RawAxiosRequestConfig): AxiosPromise<WebcastActivityAnchorRanksResponse> {
+            return localVarFp.retrieveWebcastActivityAnchorRanks(activityCode, numericId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
          * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
          * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
@@ -4119,6 +4510,27 @@ export class TikTokLIVEApi extends BaseAPI {
     }
 
     /**
+     * Retrieve a TikTok LIVE campaign (\"activity\") by TikTok\'s own code for it, such as `t_26_fest_r_us`: the phase it is in now, its calendar of phases, and every rank board it runs with the dates that board is open.  The code is the one a room\'s campaign banner carries; the room activities route lists the codes of a room\'s banners. A campaign TikTok runs per region has one code per region.
+     * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveWebcastActivity(activityCode: string, options?: RawAxiosRequestConfig) {
+        return TikTokLIVEApiFp(this.configuration).retrieveWebcastActivity(activityCode, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve where a TikTok LIVE anchor (host) stands in a campaign (\"activity\"): their place and score on every rank board of the activity they are on, whether that standing is final, and the place TikTok measures them against.  Every board of the activity is asked, so the anchor\'s track or round need not be known. A board the anchor has neither a place nor a score on is left out, as is one that has not opened yet; an anchor on none of them gets an empty list.
+     * @param {string} activityCode TikTok\&#39;s code for the activity, e.g. t_26_fest_r_us.
+     * @param {string} numericId The numeric user ID of the anchor.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveWebcastActivityAnchorRanks(activityCode: string, numericId: string, options?: RawAxiosRequestConfig) {
+        return TikTokLIVEApiFp(this.configuration).retrieveWebcastActivityAnchorRanks(activityCode, numericId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Fetch the TikTok LIVE webcast feed for a specific region. Gets a random sampling of creators for a region.
      * @param {PooledProxyRegion} region The region (country) with which to fetch a feed from.
      * @param {RouteImageSource} [xImageSource] Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME).
@@ -4167,7 +4579,7 @@ export const TikTokLIVEAgenciesApiAxiosParamCreator = function (configuration?: 
         retrieveAgency: async (agencyId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'agencyId' is not null or undefined
             assertParamExists('retrieveAgency', 'agencyId', agencyId)
-            const localVarPath = `/webcast/agencies/catalog/{agency_id}`
+            const localVarPath = `/tiktok/live/agencies/catalog/{agency_id}`
                 .replace('{agency_id}', encodeURIComponent(String(agencyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -4207,7 +4619,7 @@ export const TikTokLIVEAgenciesApiAxiosParamCreator = function (configuration?: 
         retrieveAgencyApplyUrl: async (agencyId: number, redirect?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'agencyId' is not null or undefined
             assertParamExists('retrieveAgencyApplyUrl', 'agencyId', agencyId)
-            const localVarPath = `/webcast/agencies/catalog/{agency_id}/apply_url`
+            const localVarPath = `/tiktok/live/agencies/catalog/{agency_id}/apply_url`
                 .replace('{agency_id}', encodeURIComponent(String(agencyId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -4250,7 +4662,7 @@ export const TikTokLIVEAgenciesApiAxiosParamCreator = function (configuration?: 
         retrieveAgencyByAnchorId: async (numericId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'numericId' is not null or undefined
             assertParamExists('retrieveAgencyByAnchorId', 'numericId', numericId)
-            const localVarPath = `/webcast/agencies/catalog/anchors/{numeric_id}`
+            const localVarPath = `/tiktok/live/agencies/catalog/anchors/{numeric_id}`
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -4290,7 +4702,7 @@ export const TikTokLIVEAgenciesApiAxiosParamCreator = function (configuration?: 
         searchAgencyCatalog: async (query: string, page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'query' is not null or undefined
             assertParamExists('searchAgencyCatalog', 'query', query)
-            const localVarPath = `/webcast/agencies/catalog/search`;
+            const localVarPath = `/tiktok/live/agencies/catalog/search`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -5234,7 +5646,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
             assertParamExists('addRoomModerator', 'toUserId', toUserId)
             // verify required parameter 'numericId' is not null or undefined
             assertParamExists('addRoomModerator', 'numericId', numericId)
-            const localVarPath = `/webcast/anchors/{numeric_id}/moderation/moderators`
+            const localVarPath = `/tiktok/live/anchors/{numeric_id}/moderation/moderators`
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5290,7 +5702,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         fetchWebcastURLByUniqueId: async (uniqueId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'uniqueId' is not null or undefined
             assertParamExists('fetchWebcastURLByUniqueId', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/connect`
+            const localVarPath = `/tiktok/live/anchors/{unique_id}/connect`
                 .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5363,7 +5775,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
             assertParamExists('removeRoomModerator', 'toUserId', toUserId)
             // verify required parameter 'numericId' is not null or undefined
             assertParamExists('removeRoomModerator', 'numericId', numericId)
-            const localVarPath = `/webcast/anchors/{numeric_id}/moderation/moderators`
+            const localVarPath = `/tiktok/live/anchors/{numeric_id}/moderation/moderators`
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5418,7 +5830,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
             assertParamExists('retrieveLiveAnalyticsUserInteractions', 'roomId', roomId)
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('retrieveLiveAnalyticsUserInteractions', 'userId', userId)
-            const localVarPath = `/webcast/anchors/me/rooms/{room_id}/interactions`
+            const localVarPath = `/tiktok/live/anchors/me/rooms/{room_id}/interactions`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5475,7 +5887,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveLiveAnalyticsVideoDetail: async (roomId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('retrieveLiveAnalyticsVideoDetail', 'roomId', roomId)
-            const localVarPath = `/webcast/anchors/me/rooms/{room_id}/details`
+            const localVarPath = `/tiktok/live/anchors/me/rooms/{room_id}/details`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5527,7 +5939,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
          * @throws {RequiredError}
          */
         retrieveLiveAnalyticsVideoList: async (count?: number, offset?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/anchors/me/rooms`;
+            const localVarPath = `/tiktok/live/anchors/me/rooms`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -5586,7 +5998,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveRoomCover: async (uniqueId: string, redirect?: boolean, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'uniqueId' is not null or undefined
             assertParamExists('retrieveRoomCover', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/room_cover`
+            const localVarPath = `/tiktok/live/anchors/{unique_id}/room_cover`
                 .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5638,7 +6050,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveRoomId: async (creatorId: string, creatorIdType?: CreatorIdType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'creatorId' is not null or undefined
             assertParamExists('retrieveRoomId', 'creatorId', creatorId)
-            const localVarPath = `/webcast/anchors/{creator_id}/room_id`
+            const localVarPath = `/tiktok/live/anchors/{creator_id}/room_id`
                 .replace('{creator_id}', encodeURIComponent(String(creatorId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5686,7 +6098,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveRoomInfo: async (creatorId: string, creatorIdType?: CreatorIdType, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'creatorId' is not null or undefined
             assertParamExists('retrieveRoomInfo', 'creatorId', creatorId)
-            const localVarPath = `/webcast/anchors/{creator_id}/room_info`
+            const localVarPath = `/tiktok/live/anchors/{creator_id}/room_info`
                 .replace('{creator_id}', encodeURIComponent(String(creatorId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5735,7 +6147,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveRoomInfoFromHtml: async (uniqueId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'uniqueId' is not null or undefined
             assertParamExists('retrieveRoomInfoFromHtml', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/room_info/crawled`
+            const localVarPath = `/tiktok/live/anchors/{unique_id}/room_info/crawled`
                 .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5782,7 +6194,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveRoomModerators: async (numericId: string, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'numericId' is not null or undefined
             assertParamExists('retrieveRoomModerators', 'numericId', numericId)
-            const localVarPath = `/webcast/anchors/{numeric_id}/moderation/moderators`
+            const localVarPath = `/tiktok/live/anchors/{numeric_id}/moderation/moderators`
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5836,7 +6248,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveWebcastGiftGallery: async (uniqueId: string, webcastLanguage?: WebcastLanguage, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'uniqueId' is not null or undefined
             assertParamExists('retrieveWebcastGiftGallery', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/gift_gallery`
+            const localVarPath = `/tiktok/live/anchors/{unique_id}/gift_gallery`
                 .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5899,7 +6311,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveWebcastUserEarnings: async (uniqueId: string, period?: WebcastUserEarningsOutputPeriod, xOauthToken?: string, xCookieHeader?: string, sessionId?: string, ttTargetIdc?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'uniqueId' is not null or undefined
             assertParamExists('retrieveWebcastUserEarnings', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/earnings`
+            const localVarPath = `/tiktok/live/anchors/{unique_id}/earnings`
                 .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5961,7 +6373,7 @@ export const TikTokLIVEAnchorsApiAxiosParamCreator = function (configuration?: C
         retrieveWebcastUserId: async (uniqueId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'uniqueId' is not null or undefined
             assertParamExists('retrieveWebcastUserId', 'uniqueId', uniqueId)
-            const localVarPath = `/webcast/anchors/{unique_id}/user_id`
+            const localVarPath = `/tiktok/live/anchors/{unique_id}/user_id`
                 .replace('{unique_id}', encodeURIComponent(String(uniqueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -6602,7 +7014,7 @@ export const TikTokLIVEEventsApiAxiosParamCreator = function (configuration?: Co
         retrieveWebcastAnchorEvents: async (numericId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'numericId' is not null or undefined
             assertParamExists('retrieveWebcastAnchorEvents', 'numericId', numericId)
-            const localVarPath = `/webcast/events/anchors/{numeric_id}`
+            const localVarPath = `/tiktok/live/events/anchors/{numeric_id}`
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -6652,7 +7064,7 @@ export const TikTokLIVEEventsApiAxiosParamCreator = function (configuration?: Co
         retrieveWebcastEvent: async (eventId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'eventId' is not null or undefined
             assertParamExists('retrieveWebcastEvent', 'eventId', eventId)
-            const localVarPath = `/webcast/events/{event_id}`
+            const localVarPath = `/tiktok/live/events/{event_id}`
                 .replace('{event_id}', encodeURIComponent(String(eventId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -6804,7 +7216,7 @@ export const TikTokLIVEGiftsApiAxiosParamCreator = function (configuration?: Con
          * @throws {RequiredError}
          */
         listWebcastGifts: async (pageSize?: number, pageNumber?: number, orderBy?: GiftCatalogOrderBy, ascending?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/gifts/catalog`;
+            const localVarPath = `/tiktok/live/gifts/catalog`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -6861,7 +7273,7 @@ export const TikTokLIVEGiftsApiAxiosParamCreator = function (configuration?: Con
         retrieveWebcastGift: async (giftId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'giftId' is not null or undefined
             assertParamExists('retrieveWebcastGift', 'giftId', giftId)
-            const localVarPath = `/webcast/gifts/catalog/{gift_id}`
+            const localVarPath = `/tiktok/live/gifts/catalog/{gift_id}`
                 .replace('{gift_id}', encodeURIComponent(String(giftId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -6903,7 +7315,7 @@ export const TikTokLIVEGiftsApiAxiosParamCreator = function (configuration?: Con
          * @throws {RequiredError}
          */
         retrieveWebcastGifts: async (region?: PooledProxyRegion, webcastLanguage?: RetrieveWebcastGiftsWebcastLanguageEnum, redirect?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/gifts`;
+            const localVarPath = `/tiktok/live/gifts`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -6956,7 +7368,7 @@ export const TikTokLIVEGiftsApiAxiosParamCreator = function (configuration?: Con
         searchWebcastGifts: async (query: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'query' is not null or undefined
             assertParamExists('searchWebcastGifts', 'query', query)
-            const localVarPath = `/webcast/gifts/catalog/search`;
+            const localVarPath = `/tiktok/live/gifts/catalog/search`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -7185,7 +7597,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('addSensitiveWord', 'secAnchorId', secAnchorId)
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('addSensitiveWord', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/sensitive-words`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/sensitive-words`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7246,7 +7658,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('deleteSensitiveWord', 'secAnchorId', secAnchorId)
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('deleteSensitiveWord', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/sensitive-words`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/sensitive-words`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7304,7 +7716,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('getSensitiveWords', 'secAnchorId', secAnchorId)
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('getSensitiveWords', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/sensitive-words`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/sensitive-words`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7359,7 +7771,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('kickRoomUser', 'roomId', roomId)
             // verify required parameter 'tiktokUserId' is not null or undefined
             assertParamExists('kickRoomUser', 'tiktokUserId', tiktokUserId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/bans`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/bans`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7419,7 +7831,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('muteRoomUser', 'roomId', roomId)
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('muteRoomUser', 'userId', userId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/mutes`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/mutes`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7479,7 +7891,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
         retrieveRoomBannedUsers: async (roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('retrieveRoomBannedUsers', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/bans`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/bans`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7532,7 +7944,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
         retrieveRoomMutedUsers: async (roomId: string, page?: number, xOauthToken?: string, xCookieHeader?: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('retrieveRoomMutedUsers', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/mutes`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/mutes`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7591,7 +8003,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('toggleRoomComments', 'roomId', roomId)
             // verify required parameter 'enabled' is not null or undefined
             assertParamExists('toggleRoomComments', 'enabled', enabled)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/toggle_comments`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/toggle_comments`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7645,7 +8057,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('unbanRoomUser', 'roomId', roomId)
             // verify required parameter 'tiktokUserId' is not null or undefined
             assertParamExists('unbanRoomUser', 'tiktokUserId', tiktokUserId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/bans`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/bans`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7699,7 +8111,7 @@ export const TikTokLIVEModerationApiAxiosParamCreator = function (configuration?
             assertParamExists('unmuteRoomUser', 'roomId', roomId)
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('unmuteRoomUser', 'userId', userId)
-            const localVarPath = `/webcast/rooms/{room_id}/moderation/mutes`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/moderation/mutes`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -8203,7 +8615,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('getAvailableDates', 'rankName', rankName)
             // verify required parameter 'region' is not null or undefined
             assertParamExists('getAvailableDates', 'region', region)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/dates`
+            const localVarPath = `/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/dates`
                 .replace('{rank_name}', encodeURIComponent(String(rankName)))
                 .replace('{region}', encodeURIComponent(String(region)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -8244,7 +8656,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
          * @throws {RequiredError}
          */
         getAvailableRankings: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/webcast/rankings/catalog/leaderboards`;
+            const localVarPath = `/tiktok/live/rankings/catalog/leaderboards`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8290,7 +8702,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('getLeaderboard', 'rankName', rankName)
             // verify required parameter 'region' is not null or undefined
             assertParamExists('getLeaderboard', 'region', region)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}`
+            const localVarPath = `/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}`
                 .replace('{rank_name}', encodeURIComponent(String(rankName)))
                 .replace('{region}', encodeURIComponent(String(region)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -8349,7 +8761,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('getUserDayHistory', 'numericId', numericId)
             // verify required parameter 'date' is not null or undefined
             assertParamExists('getUserDayHistory', 'date', date)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}`
+            const localVarPath = `/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}`
                 .replace('{rank_name}', encodeURIComponent(String(rankName)))
                 .replace('{region}', encodeURIComponent(String(region)))
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)))
@@ -8403,7 +8815,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('getUserHistory', 'from', from)
             // verify required parameter 'to' is not null or undefined
             assertParamExists('getUserHistory', 'to', to)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history`
+            const localVarPath = `/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history`
                 .replace('{rank_name}', encodeURIComponent(String(rankName)))
                 .replace('{region}', encodeURIComponent(String(region)))
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
@@ -8462,7 +8874,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('getUserLeaderboardsOverTimespan', 'from', from)
             // verify required parameter 'to' is not null or undefined
             assertParamExists('getUserLeaderboardsOverTimespan', 'to', to)
-            const localVarPath = `/webcast/rankings/catalog/anchors/{numeric_id}/rank_names`
+            const localVarPath = `/tiktok/live/rankings/catalog/anchors/{numeric_id}/rank_names`
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -8528,7 +8940,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
             assertParamExists('getUserStreams', 'from', from)
             // verify required parameter 'to' is not null or undefined
             assertParamExists('getUserStreams', 'to', to)
-            const localVarPath = `/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams`
+            const localVarPath = `/tiktok/live/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams`
                 .replace('{rank_name}', encodeURIComponent(String(rankName)))
                 .replace('{region}', encodeURIComponent(String(region)))
                 .replace('{numeric_id}', encodeURIComponent(String(numericId)));
@@ -8582,7 +8994,7 @@ export const TikTokLIVERankingsApiAxiosParamCreator = function (configuration?: 
         searchUser: async (query: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'query' is not null or undefined
             assertParamExists('searchUser', 'query', query)
-            const localVarPath = `/webcast/rankings/catalog/anchors/search`;
+            const localVarPath = `/tiktok/live/rankings/catalog/anchors/search`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8970,7 +9382,7 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
         fetchWebcastURL: async (roomId: string, client?: string, cursor?: string, userAgent?: string, clientEnter?: boolean, platform?: WebcastFetchPlatform, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('fetchWebcastURL', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/connect`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/connect`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9030,7 +9442,54 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
             };
         },
         /**
-         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+         * Retrieve the campaign banners TikTok shows in a LIVE room: each banner\'s title, the place of the room it sits in, where it leads, and TikTok\'s code for the campaign (\"activity\") behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+         * @param {string} roomId The numeric room ID of the LIVE.
+         * @param {string} [xOauthToken] OAuth access token for session resolution
+         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveRoomActivities: async (roomId: string, xOauthToken?: string, xCookieHeader?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('retrieveRoomActivities', 'roomId', roomId)
+            const localVarPath = `/tiktok/live/rooms/{room_id}/activities`
+                .replace('{room_id}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "apiKey", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "x-api-key", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xOauthToken != null) {
+                localVarHeaderParameter['x-oauth-token'] = String(xOauthToken);
+            }
+            if (xCookieHeader != null) {
+                localVarHeaderParameter['x-cookie-header'] = String(xCookieHeader);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
          * @param {string} roomId The room ID of the TikTok LIVE session
          * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
          * @param {*} [options] Override http request option.
@@ -9039,7 +9498,7 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
         retrieveRoomGifts: async (roomId: string, webcastLanguage?: WebcastLanguage, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('retrieveRoomGifts', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/gifts`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/gifts`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9083,7 +9542,7 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
         retrieveRoomInfoByRoomId: async (roomId: string, xImageSource?: RouteImageSource, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('retrieveRoomInfoByRoomId', 'roomId', roomId)
-            const localVarPath = `/webcast/rooms/{room_id}/room_info`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/room_info`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9133,7 +9592,7 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('retrieveRoomRankings', 'roomId', roomId)
             // verify required parameter 'anchorId' is not null or undefined
             assertParamExists('retrieveRoomRankings', 'anchorId', anchorId)
-            const localVarPath = `/webcast/rooms/{room_id}/rankings`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/rankings`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9179,7 +9638,7 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
             };
         },
         /**
-         * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+         * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match `data.data.msg_id` as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
          * @param {string} roomId Room ID
          * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
          * @param {string} [xOauthToken] OAuth access token for session resolution
@@ -9192,7 +9651,7 @@ export const TikTokLIVERoomsApiAxiosParamCreator = function (configuration?: Con
             assertParamExists('sendRoomChat', 'roomId', roomId)
             // verify required parameter 'sendRoomChatRequest' is not null or undefined
             assertParamExists('sendRoomChat', 'sendRoomChatRequest', sendRoomChatRequest)
-            const localVarPath = `/webcast/rooms/{room_id}/chat`
+            const localVarPath = `/tiktok/live/rooms/{room_id}/chat`
                 .replace('{room_id}', encodeURIComponent(String(roomId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9259,7 +9718,21 @@ export const TikTokLIVERoomsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+         * Retrieve the campaign banners TikTok shows in a LIVE room: each banner\'s title, the place of the room it sits in, where it leads, and TikTok\'s code for the campaign (\"activity\") behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+         * @param {string} roomId The numeric room ID of the LIVE.
+         * @param {string} [xOauthToken] OAuth access token for session resolution
+         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retrieveRoomActivities(roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebcastRoomActivitiesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retrieveRoomActivities(roomId, xOauthToken, xCookieHeader, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TikTokLIVERoomsApi.retrieveRoomActivities']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
          * @param {string} roomId The room ID of the TikTok LIVE session
          * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
          * @param {*} [options] Override http request option.
@@ -9301,7 +9774,7 @@ export const TikTokLIVERoomsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+         * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match `data.data.msg_id` as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
          * @param {string} roomId Room ID
          * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
          * @param {string} [xOauthToken] OAuth access token for session resolution
@@ -9341,7 +9814,18 @@ export const TikTokLIVERoomsApiFactory = function (configuration?: Configuration
             return localVarFp.fetchWebcastURL(roomId, client, cursor, userAgent, clientEnter, platform, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
         },
         /**
-         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+         * Retrieve the campaign banners TikTok shows in a LIVE room: each banner\'s title, the place of the room it sits in, where it leads, and TikTok\'s code for the campaign (\"activity\") behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+         * @param {string} roomId The numeric room ID of the LIVE.
+         * @param {string} [xOauthToken] OAuth access token for session resolution
+         * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retrieveRoomActivities(roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig): AxiosPromise<WebcastRoomActivitiesResponse> {
+            return localVarFp.retrieveRoomActivities(roomId, xOauthToken, xCookieHeader, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
          * @param {string} roomId The room ID of the TikTok LIVE session
          * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
          * @param {*} [options] Override http request option.
@@ -9374,7 +9858,7 @@ export const TikTokLIVERoomsApiFactory = function (configuration?: Configuration
             return localVarFp.retrieveRoomRankings(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, options).then((request) => request(axios, basePath));
         },
         /**
-         * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+         * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match `data.data.msg_id` as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
          * @param {string} roomId Room ID
          * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
          * @param {string} [xOauthToken] OAuth access token for session resolution
@@ -9410,7 +9894,19 @@ export class TikTokLIVERoomsApi extends BaseAPI {
     }
 
     /**
-     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+     * Retrieve the campaign banners TikTok shows in a LIVE room: each banner\'s title, the place of the room it sits in, where it leads, and TikTok\'s code for the campaign (\"activity\") behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+     * @param {string} roomId The numeric room ID of the LIVE.
+     * @param {string} [xOauthToken] OAuth access token for session resolution
+     * @param {string} [xCookieHeader] Cookie header containing sessionid and tt-target-idc
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retrieveRoomActivities(roomId: string, xOauthToken?: string, xCookieHeader?: string, options?: RawAxiosRequestConfig) {
+        return TikTokLIVERoomsApiFp(this.configuration).retrieveRoomActivities(roomId, xOauthToken, xCookieHeader, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
      * @param {string} roomId The room ID of the TikTok LIVE session
      * @param {WebcastLanguage} [webcastLanguage] Webcast language for locale-based fields
      * @param {*} [options] Override http request option.
@@ -9446,7 +9942,7 @@ export class TikTokLIVERoomsApi extends BaseAPI {
     }
 
     /**
-     * Send a chat to a TikTok LIVE room.  Either `targetRoomId` or `targetUniqueId` must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
+     * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass `0` and provide `targetUniqueId` in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match `data.data.msg_id` as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - `x-oauth-token`: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - `x-cookie-header`: A cookie header string containing `sessionid` and `tt-target-idc` cookies from TikTok.
      * @param {string} roomId Room ID
      * @param {SendRoomChatRequest} sendRoomChatRequest The payload configuration for sending a chat
      * @param {string} [xOauthToken] OAuth access token for session resolution
@@ -9467,15 +9963,16 @@ export class TikTokLIVERoomsApi extends BaseAPI {
 export const TikTokWebSocketAPIApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Retrieve the currently connected WebSocket clients for your account.
+         * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
          * @param {number} accountId 
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getWebSockets: async (accountId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'accountId' is not null or undefined
             assertParamExists('getWebSockets', 'accountId', accountId)
-            const localVarPath = `/webcast/websockets/{account_id}`
+            const localVarPath = `/tiktok/live/websockets/{account_id}`
                 .replace('{account_id}', encodeURIComponent(String(accountId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9506,10 +10003,11 @@ export const TikTokWebSocketAPIApiAxiosParamCreator = function (configuration?: 
             };
         },
         /**
-         * Retrieve the currently connected WebSocket clients for your account.
+         * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections/{connection_id}` instead.
          * @param {number} accountId 
          * @param {string} websocketId 
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         retrieveWebSocketState: async (accountId: number, websocketId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -9517,7 +10015,7 @@ export const TikTokWebSocketAPIApiAxiosParamCreator = function (configuration?: 
             assertParamExists('retrieveWebSocketState', 'accountId', accountId)
             // verify required parameter 'websocketId' is not null or undefined
             assertParamExists('retrieveWebSocketState', 'websocketId', websocketId)
-            const localVarPath = `/webcast/websockets/{account_id}/{websocket_id}`
+            const localVarPath = `/tiktok/live/websockets/{account_id}/{websocket_id}`
                 .replace('{account_id}', encodeURIComponent(String(accountId)))
                 .replace('{websocket_id}', encodeURIComponent(String(websocketId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -9558,9 +10056,10 @@ export const TikTokWebSocketAPIApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TikTokWebSocketAPIApiAxiosParamCreator(configuration)
     return {
         /**
-         * Retrieve the currently connected WebSocket clients for your account.
+         * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
          * @param {number} accountId 
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getWebSockets(accountId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveWebSocketsRouteResponse>> {
@@ -9570,10 +10069,11 @@ export const TikTokWebSocketAPIApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Retrieve the currently connected WebSocket clients for your account.
+         * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections/{connection_id}` instead.
          * @param {number} accountId 
          * @param {string} websocketId 
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async retrieveWebSocketState(accountId: number, websocketId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RetrieveWebSocketRouteResponse>> {
@@ -9592,19 +10092,21 @@ export const TikTokWebSocketAPIApiFactory = function (configuration?: Configurat
     const localVarFp = TikTokWebSocketAPIApiFp(configuration)
     return {
         /**
-         * Retrieve the currently connected WebSocket clients for your account.
+         * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
          * @param {number} accountId 
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getWebSockets(accountId: number, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveWebSocketsRouteResponse> {
             return localVarFp.getWebSockets(accountId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Retrieve the currently connected WebSocket clients for your account.
+         * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections/{connection_id}` instead.
          * @param {number} accountId 
          * @param {string} websocketId 
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         retrieveWebSocketState(accountId: number, websocketId: string, options?: RawAxiosRequestConfig): AxiosPromise<RetrieveWebSocketRouteResponse> {
@@ -9618,9 +10120,10 @@ export const TikTokWebSocketAPIApiFactory = function (configuration?: Configurat
  */
 export class TikTokWebSocketAPIApi extends BaseAPI {
     /**
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections` instead.
      * @param {number} accountId 
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public getWebSockets(accountId: number, options?: RawAxiosRequestConfig) {
@@ -9628,10 +10131,11 @@ export class TikTokWebSocketAPIApi extends BaseAPI {
     }
 
     /**
-     * Retrieve the currently connected WebSocket clients for your account.
+     * Retrieve the currently connected WebSocket clients for your account.  This route is deprecated. Use `GET /accounts/{account_id}/spiral/connections/{connection_id}` instead.
      * @param {number} accountId 
      * @param {string} websocketId 
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public retrieveWebSocketState(accountId: number, websocketId: string, options?: RawAxiosRequestConfig) {

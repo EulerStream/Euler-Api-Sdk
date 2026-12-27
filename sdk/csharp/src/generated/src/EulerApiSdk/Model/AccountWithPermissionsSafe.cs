@@ -45,7 +45,7 @@ namespace EulerApiSdk.Model
         /// <param name="createdAt">createdAt</param>
         /// <param name="id">id</param>
         /// <param name="scopes">scopes</param>
-        /// <param name="maxDailyRooms">Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.</param>
+        /// <param name="maxDailyRooms">Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.</param>
         /// <param name="dailyRoomsGrandfatheredUntil">Until this time, a max_daily_rooms of 1,000 or more is not enforced; null when the account is not grandfathered.</param>
         /// <param name="expiresAt">expiresAt</param>
         [JsonConstructor]
@@ -145,9 +145,9 @@ namespace EulerApiSdk.Model
         public List<AccountScopes> Scopes { get; set; }
 
         /// <summary>
-        /// Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+        /// Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.
         /// </summary>
-        /// <value>Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.</value>
+        /// <value>Distinct LIVE rooms the account may connect to per UTC day, across every platform; null is unlimited.</value>
         [JsonPropertyName("max_daily_rooms")]
         public double? MaxDailyRooms { get; set; }
 

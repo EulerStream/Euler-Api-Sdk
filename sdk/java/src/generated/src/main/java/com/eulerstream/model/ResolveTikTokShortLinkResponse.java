@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.TikTokShortLinkDetail;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -48,7 +49,7 @@ import com.eulerstream.JSON;
 /**
  * ResolveTikTokShortLinkResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class ResolveTikTokShortLinkResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -64,6 +65,11 @@ public class ResolveTikTokShortLinkResponse {
   @SerializedName(SERIALIZED_NAME_URL)
   @javax.annotation.Nullable
   private String url;
+
+  public static final String SERIALIZED_NAME_DETAIL = "detail";
+  @SerializedName(SERIALIZED_NAME_DETAIL)
+  @javax.annotation.Nullable
+  private TikTokShortLinkDetail detail;
 
   public ResolveTikTokShortLinkResponse() {
   }
@@ -112,7 +118,7 @@ public class ResolveTikTokShortLinkResponse {
   }
 
   /**
-   * The TikTok URL the short link points at, without the share&#39;s tracking parameters.
+   * The TikTok URL the short link points at, without the share&#39;s tracking parameters. A URL that is not a TikTok short link is returned as it was sent.
    * @return url
    */
   @javax.annotation.Nullable
@@ -122,6 +128,25 @@ public class ResolveTikTokShortLinkResponse {
 
   public void setUrl(@javax.annotation.Nullable String url) {
     this.url = url;
+  }
+
+
+  public ResolveTikTokShortLinkResponse detail(@javax.annotation.Nullable TikTokShortLinkDetail detail) {
+    this.detail = detail;
+    return this;
+  }
+
+  /**
+   * Whether the URL was resolved. Present whenever url is.
+   * @return detail
+   */
+  @javax.annotation.Nullable
+  public TikTokShortLinkDetail getDetail() {
+    return detail;
+  }
+
+  public void setDetail(@javax.annotation.Nullable TikTokShortLinkDetail detail) {
+    this.detail = detail;
   }
 
 
@@ -137,12 +162,13 @@ public class ResolveTikTokShortLinkResponse {
     ResolveTikTokShortLinkResponse resolveTikTokShortLinkResponse = (ResolveTikTokShortLinkResponse) o;
     return Objects.equals(this.code, resolveTikTokShortLinkResponse.code) &&
         Objects.equals(this.message, resolveTikTokShortLinkResponse.message) &&
-        Objects.equals(this.url, resolveTikTokShortLinkResponse.url);
+        Objects.equals(this.url, resolveTikTokShortLinkResponse.url) &&
+        Objects.equals(this.detail, resolveTikTokShortLinkResponse.detail);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, url);
+    return Objects.hash(code, message, url, detail);
   }
 
   @Override
@@ -152,6 +178,7 @@ public class ResolveTikTokShortLinkResponse {
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -170,7 +197,7 @@ public class ResolveTikTokShortLinkResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "url"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "url", "detail"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code"));
@@ -209,6 +236,10 @@ public class ResolveTikTokShortLinkResponse {
       }
       if ((jsonObj.get("url") != null && !jsonObj.get("url").isJsonNull()) && !jsonObj.get("url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("url").toString()));
+      }
+      // validate the optional field `detail`
+      if (jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull()) {
+        TikTokShortLinkDetail.validateJsonElement(jsonObj.get("detail"));
       }
   }
 

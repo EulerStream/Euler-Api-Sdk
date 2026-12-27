@@ -94,7 +94,7 @@ func NewConfiguration() *Configuration {
 		Servers:          ServerConfigurations{
 			{
 				URL: "https://api.eulerstream.com",
-				Description: "Public Server (Community & Pro)",
+				Description: "Public Server (Community & Business)",
 			},
 			{
 				URL: "https://tiktok.enterprise.eulerstream.com",

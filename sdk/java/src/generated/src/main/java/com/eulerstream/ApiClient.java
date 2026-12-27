@@ -65,7 +65,7 @@ public class ApiClient {
     protected List<ServerConfiguration> servers = new ArrayList<ServerConfiguration>(Arrays.asList(
     new ServerConfiguration(
       "https://api.eulerstream.com",
-      "Public Server (Community & Pro)",
+      "Public Server (Community & Business)",
       new HashMap<String, ServerVariable>()
     ),
     new ServerConfiguration(

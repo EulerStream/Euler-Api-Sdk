@@ -23,7 +23,8 @@ var _ MappedNullable = &ApiKey{}
 // ApiKey struct for ApiKey
 type ApiKey struct {
 	Name string `json:"name"`
-	Value string `json:"value"`
+	Prefix NullableString `json:"prefix"`
+	Suffix string `json:"suffix"`
 	AccountId float64 `json:"account_id"`
 	UpdatedAt time.Time `json:"updated_at"`
 	CreatedAt time.Time `json:"created_at"`
@@ -36,10 +37,11 @@ type _ApiKey ApiKey
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiKey(name string, value string, accountId float64, updatedAt time.Time, createdAt time.Time, id float64) *ApiKey {
+func NewApiKey(name string, prefix NullableString, suffix string, accountId float64, updatedAt time.Time, createdAt time.Time, id float64) *ApiKey {
 	this := ApiKey{}
 	this.Name = name
-	this.Value = value
+	this.Prefix = prefix
+	this.Suffix = suffix
 	this.AccountId = accountId
 	this.UpdatedAt = updatedAt
 	this.CreatedAt = createdAt
@@ -79,28 +81,54 @@ func (o *ApiKey) SetName(v string) {
 	o.Name = v
 }
 
-// GetValue returns the Value field value
-func (o *ApiKey) GetValue() string {
+// GetPrefix returns the Prefix field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ApiKey) GetPrefix() string {
+	if o == nil || o.Prefix.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Prefix.Get()
+}
+
+// GetPrefixOk returns a tuple with the Prefix field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApiKey) GetPrefixOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Prefix.Get(), o.Prefix.IsSet()
+}
+
+// SetPrefix sets field value
+func (o *ApiKey) SetPrefix(v string) {
+	o.Prefix.Set(&v)
+}
+
+// GetSuffix returns the Suffix field value
+func (o *ApiKey) GetSuffix() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Value
+	return o.Suffix
 }
 
-// GetValueOk returns a tuple with the Value field value
+// GetSuffixOk returns a tuple with the Suffix field value
 // and a boolean to check if the value has been set.
-func (o *ApiKey) GetValueOk() (*string, bool) {
+func (o *ApiKey) GetSuffixOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Value, true
+	return &o.Suffix, true
 }
 
-// SetValue sets field value
-func (o *ApiKey) SetValue(v string) {
-	o.Value = v
+// SetSuffix sets field value
+func (o *ApiKey) SetSuffix(v string) {
+	o.Suffix = v
 }
 
 // GetAccountId returns the AccountId field value
@@ -210,7 +238,8 @@ func (o ApiKey) MarshalJSON() ([]byte, error) {
 func (o ApiKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
-	toSerialize["value"] = o.Value
+	toSerialize["prefix"] = o.Prefix.Get()
+	toSerialize["suffix"] = o.Suffix
 	toSerialize["account_id"] = o.AccountId
 	toSerialize["updated_at"] = o.UpdatedAt
 	toSerialize["created_at"] = o.CreatedAt
@@ -224,7 +253,8 @@ func (o *ApiKey) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"name",
-		"value",
+		"prefix",
+		"suffix",
 		"account_id",
 		"updated_at",
 		"created_at",

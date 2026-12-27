@@ -29,7 +29,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": "/webcast/bulk_live_check",
+        "url": "/tiktok/live/bulk_live_check",
     }
 
     if isinstance(body, RetrieveBulkLiveCheckPayloadV1):

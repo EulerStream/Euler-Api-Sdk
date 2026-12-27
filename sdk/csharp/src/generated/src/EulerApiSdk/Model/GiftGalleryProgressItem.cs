@@ -33,13 +33,13 @@ namespace EulerApiSdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GiftGalleryProgressItem" /> class.
         /// </summary>
-        /// <param name="sponsorId">sponsorId</param>
+        /// <param name="sponsorId">The sponsor&#39;s TikTok user ID, as a string: it is a 64-bit number. \&quot;0\&quot; when the gift has no sponsor.</param>
         /// <param name="sponsorCount">sponsorCount</param>
         /// <param name="leftCountToSponsor">leftCountToSponsor</param>
         /// <param name="currentCount">currentCount</param>
         /// <param name="canSponsor">canSponsor</param>
         [JsonConstructor]
-        public GiftGalleryProgressItem(double sponsorId, double sponsorCount, double leftCountToSponsor, double currentCount, bool canSponsor)
+        public GiftGalleryProgressItem(string sponsorId, double sponsorCount, double leftCountToSponsor, double currentCount, bool canSponsor)
         {
             SponsorId = sponsorId;
             SponsorCount = sponsorCount;
@@ -52,10 +52,11 @@ namespace EulerApiSdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets SponsorId
+        /// The sponsor&#39;s TikTok user ID, as a string: it is a 64-bit number. \&quot;0\&quot; when the gift has no sponsor.
         /// </summary>
+        /// <value>The sponsor&#39;s TikTok user ID, as a string: it is a 64-bit number. \&quot;0\&quot; when the gift has no sponsor.</value>
         [JsonPropertyName("sponsor_id")]
-        public double SponsorId { get; set; }
+        public string SponsorId { get; set; }
 
         /// <summary>
         /// Gets or Sets SponsorCount
@@ -141,7 +142,7 @@ namespace EulerApiSdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<double?> sponsorId = default;
+            Option<string?> sponsorId = default;
             Option<double?> sponsorCount = default;
             Option<double?> leftCountToSponsor = default;
             Option<double?> currentCount = default;
@@ -163,7 +164,7 @@ namespace EulerApiSdk.Model
                     switch (localVarJsonPropertyName)
                     {
                         case "sponsor_id":
-                            sponsorId = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            sponsorId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "sponsor_count":
                             sponsorCount = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
@@ -213,7 +214,7 @@ namespace EulerApiSdk.Model
             if (canSponsor.IsSet && canSponsor.Value == null)
                 throw new ArgumentNullException(nameof(canSponsor), "Property is not nullable for class GiftGalleryProgressItem.");
 
-            return new GiftGalleryProgressItem(sponsorId.Value!.Value!, sponsorCount.Value!.Value!, leftCountToSponsor.Value!.Value!, currentCount.Value!.Value!, canSponsor.Value!.Value!);
+            return new GiftGalleryProgressItem(sponsorId.Value!, sponsorCount.Value!.Value!, leftCountToSponsor.Value!.Value!, currentCount.Value!.Value!, canSponsor.Value!.Value!);
         }
 
         /// <summary>
@@ -240,7 +241,10 @@ namespace EulerApiSdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, GiftGalleryProgressItem giftGalleryProgressItem, JsonSerializerOptions jsonSerializerOptions)
         {
-            writer.WriteNumber("sponsor_id", giftGalleryProgressItem.SponsorId);
+            if (giftGalleryProgressItem.SponsorId == null)
+                throw new ArgumentNullException(nameof(giftGalleryProgressItem.SponsorId), "Property is required for class GiftGalleryProgressItem.");
+
+            writer.WriteString("sponsor_id", giftGalleryProgressItem.SponsorId);
 
             writer.WriteNumber("sponsor_count", giftGalleryProgressItem.SponsorCount);
 

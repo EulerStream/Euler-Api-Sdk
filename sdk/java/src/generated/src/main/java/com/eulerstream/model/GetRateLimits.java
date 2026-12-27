@@ -49,7 +49,7 @@ import com.eulerstream.JSON;
 /**
  * GetRateLimits
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:06:46.246327-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class GetRateLimits {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -75,6 +75,16 @@ public class GetRateLimits {
   @SerializedName(SERIALIZED_NAME_MINUTE)
   @javax.annotation.Nullable
   private RateLimitInfo minute;
+
+  public static final String SERIALIZED_NAME_CONNECTIONS = "connections";
+  @SerializedName(SERIALIZED_NAME_CONNECTIONS)
+  @javax.annotation.Nullable
+  private RateLimitInfo connections;
+
+  public static final String SERIALIZED_NAME_SUBSCRIPTIONS = "subscriptions";
+  @SerializedName(SERIALIZED_NAME_SUBSCRIPTIONS)
+  @javax.annotation.Nullable
+  private RateLimitInfo subscriptions;
 
   public GetRateLimits() {
   }
@@ -174,6 +184,44 @@ public class GetRateLimits {
   }
 
 
+  public GetRateLimits connections(@javax.annotation.Nullable RateLimitInfo connections) {
+    this.connections = connections;
+    return this;
+  }
+
+  /**
+   * Spiral connections open now against the limit; only for type SPIRAL.
+   * @return connections
+   */
+  @javax.annotation.Nullable
+  public RateLimitInfo getConnections() {
+    return connections;
+  }
+
+  public void setConnections(@javax.annotation.Nullable RateLimitInfo connections) {
+    this.connections = connections;
+  }
+
+
+  public GetRateLimits subscriptions(@javax.annotation.Nullable RateLimitInfo subscriptions) {
+    this.subscriptions = subscriptions;
+    return this;
+  }
+
+  /**
+   * Room subscriptions held now against the limit; only for type SPIRAL.
+   * @return subscriptions
+   */
+  @javax.annotation.Nullable
+  public RateLimitInfo getSubscriptions() {
+    return subscriptions;
+  }
+
+  public void setSubscriptions(@javax.annotation.Nullable RateLimitInfo subscriptions) {
+    this.subscriptions = subscriptions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -188,12 +236,14 @@ public class GetRateLimits {
         Objects.equals(this.message, getRateLimits.message) &&
         Objects.equals(this.day, getRateLimits.day) &&
         Objects.equals(this.hour, getRateLimits.hour) &&
-        Objects.equals(this.minute, getRateLimits.minute);
+        Objects.equals(this.minute, getRateLimits.minute) &&
+        Objects.equals(this.connections, getRateLimits.connections) &&
+        Objects.equals(this.subscriptions, getRateLimits.subscriptions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, day, hour, minute);
+    return Objects.hash(code, message, day, hour, minute, connections, subscriptions);
   }
 
   @Override
@@ -205,6 +255,8 @@ public class GetRateLimits {
     sb.append("    day: ").append(toIndentedString(day)).append("\n");
     sb.append("    hour: ").append(toIndentedString(hour)).append("\n");
     sb.append("    minute: ").append(toIndentedString(minute)).append("\n");
+    sb.append("    connections: ").append(toIndentedString(connections)).append("\n");
+    sb.append("    subscriptions: ").append(toIndentedString(subscriptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -223,7 +275,7 @@ public class GetRateLimits {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "day", "hour", "minute"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "day", "hour", "minute", "connections", "subscriptions"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code"));
@@ -271,6 +323,14 @@ public class GetRateLimits {
       // validate the optional field `minute`
       if (jsonObj.get("minute") != null && !jsonObj.get("minute").isJsonNull()) {
         RateLimitInfo.validateJsonElement(jsonObj.get("minute"));
+      }
+      // validate the optional field `connections`
+      if (jsonObj.get("connections") != null && !jsonObj.get("connections").isJsonNull()) {
+        RateLimitInfo.validateJsonElement(jsonObj.get("connections"));
+      }
+      // validate the optional field `subscriptions`
+      if (jsonObj.get("subscriptions") != null && !jsonObj.get("subscriptions").isJsonNull()) {
+        RateLimitInfo.validateJsonElement(jsonObj.get("subscriptions"));
       }
   }
 

@@ -21,7 +21,8 @@ var _ MappedNullable = &GiftGalleryProgressItem{}
 
 // GiftGalleryProgressItem Per-gift sponsorship progress entry (`data.current_user_progress[giftId]`).
 type GiftGalleryProgressItem struct {
-	SponsorId float64 `json:"sponsor_id"`
+	// The sponsor's TikTok user ID, as a string: it is a 64-bit number. \"0\" when the gift has no sponsor.
+	SponsorId string `json:"sponsor_id"`
 	SponsorCount float64 `json:"sponsor_count"`
 	LeftCountToSponsor float64 `json:"left_count_to_sponsor"`
 	CurrentCount float64 `json:"current_count"`
@@ -34,7 +35,7 @@ type _GiftGalleryProgressItem GiftGalleryProgressItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGiftGalleryProgressItem(sponsorId float64, sponsorCount float64, leftCountToSponsor float64, currentCount float64, canSponsor bool) *GiftGalleryProgressItem {
+func NewGiftGalleryProgressItem(sponsorId string, sponsorCount float64, leftCountToSponsor float64, currentCount float64, canSponsor bool) *GiftGalleryProgressItem {
 	this := GiftGalleryProgressItem{}
 	this.SponsorId = sponsorId
 	this.SponsorCount = sponsorCount
@@ -53,9 +54,9 @@ func NewGiftGalleryProgressItemWithDefaults() *GiftGalleryProgressItem {
 }
 
 // GetSponsorId returns the SponsorId field value
-func (o *GiftGalleryProgressItem) GetSponsorId() float64 {
+func (o *GiftGalleryProgressItem) GetSponsorId() string {
 	if o == nil {
-		var ret float64
+		var ret string
 		return ret
 	}
 
@@ -64,7 +65,7 @@ func (o *GiftGalleryProgressItem) GetSponsorId() float64 {
 
 // GetSponsorIdOk returns a tuple with the SponsorId field value
 // and a boolean to check if the value has been set.
-func (o *GiftGalleryProgressItem) GetSponsorIdOk() (*float64, bool) {
+func (o *GiftGalleryProgressItem) GetSponsorIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,7 +73,7 @@ func (o *GiftGalleryProgressItem) GetSponsorIdOk() (*float64, bool) {
 }
 
 // SetSponsorId sets field value
-func (o *GiftGalleryProgressItem) SetSponsorId(v float64) {
+func (o *GiftGalleryProgressItem) SetSponsorId(v string) {
 	o.SponsorId = v
 }
 

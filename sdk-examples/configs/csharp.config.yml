@@ -26,16 +26,35 @@ outputFormats:
   - md
   - json
 
+# The client property each group is on. A group left out gets a name guessed from its
+# tag; .github/scripts/test_readmes.py fails if one is missing or misnamed.
 apiClassMap:
   "TikTok LIVE": Webcast
-  "TikTok LIVE Premium": Premium
   "TikTok LIVE Moderation": Moderation
-  "TikTok General": General
-  "TikTok OAuth": TikTokOAuth
-  "TikTok Captchas": Captchas
-  Analytics: Analytics
   "TikTok LIVE Alerts": Alerts
   "TikTok LIVE Alert Targets": AlertTargets
+  "TikTok LIVE Anchors": TikTokLiveAnchors
+  "TikTok LIVE Rooms": TikTokLiveRooms
+  "TikTok LIVE Gifts": TikTokLiveGifts
+  "TikTok LIVE Rankings": TikTokLiveRankings
+  "TikTok LIVE Agencies": TikTokLiveAgencies
+  "TikTok LIVE Events": TikTokLiveEvents
+  "TikTok WebSocket API": TikTokWebSocketAPI
+  TikTok: TikTok
+  "TikTok Users": TikTokUsers
+  "TikTok Videos": TikTokVideos
+  "TikTok Search": TikTokSearch
+  "TikTok OAuth": TikTokOAuth
+  "TikTok Signing": TikTokSigning
+  "TikTok Captchas": Captchas
+  "Kick LIVE": KickLive
+  "Twitch LIVE": TwitchLive
+  "YouTube LIVE": YouTubeLive
+  "Shopee LIVE": ShopeeLive
+  "Whatnot LIVE": WhatnotLive
+  "eBay LIVE": EBayLive
+  Spiral: Spiral
+  Analytics: Analytics
   Accounts: Accounts
   Authentication: Authentication
 

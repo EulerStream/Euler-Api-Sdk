@@ -103,6 +103,21 @@ namespace EulerApiSdk.Test.Api
             var authenticationApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IAuthenticationApi>();
             Assert.True(authenticationApi.HttpClient.BaseAddress != null);
 
+            var eBayLIVEApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IEBayLIVEApi>();
+            Assert.True(eBayLIVEApi.HttpClient.BaseAddress != null);
+
+            var kickLIVEApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IKickLIVEApi>();
+            Assert.True(kickLIVEApi.HttpClient.BaseAddress != null);
+
+            var shopeeLIVEApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IShopeeLIVEApi>();
+            Assert.True(shopeeLIVEApi.HttpClient.BaseAddress != null);
+
+            var spiralApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ISpiralApi>();
+            Assert.True(spiralApi.HttpClient.BaseAddress != null);
+
+            var tikTokApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokApi>();
+            Assert.True(tikTokApi.HttpClient.BaseAddress != null);
+
             var tikTokCaptchasApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokCaptchasApi>();
             Assert.True(tikTokCaptchasApi.HttpClient.BaseAddress != null);
 
@@ -136,9 +151,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokLIVERoomsApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokLIVERoomsApi>();
             Assert.True(tikTokLIVERoomsApi.HttpClient.BaseAddress != null);
 
-            var tikTokLinksApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokLinksApi>();
-            Assert.True(tikTokLinksApi.HttpClient.BaseAddress != null);
-
             var tikTokOAuthApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokOAuthApi>();
             Assert.True(tikTokOAuthApi.HttpClient.BaseAddress != null);
 
@@ -148,12 +160,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokSigningApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokSigningApi>();
             Assert.True(tikTokSigningApi.HttpClient.BaseAddress != null);
 
-            var tikTokSoundsApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokSoundsApi>();
-            Assert.True(tikTokSoundsApi.HttpClient.BaseAddress != null);
-
-            var tikTokTagsApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokTagsApi>();
-            Assert.True(tikTokTagsApi.HttpClient.BaseAddress != null);
-
             var tikTokUsersApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokUsersApi>();
             Assert.True(tikTokUsersApi.HttpClient.BaseAddress != null);
 
@@ -162,6 +168,15 @@ namespace EulerApiSdk.Test.Api
 
             var tikTokWebSocketAPIApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITikTokWebSocketAPIApi>();
             Assert.True(tikTokWebSocketAPIApi.HttpClient.BaseAddress != null);
+
+            var twitchLIVEApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<ITwitchLIVEApi>();
+            Assert.True(twitchLIVEApi.HttpClient.BaseAddress != null);
+
+            var whatnotLIVEApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IWhatnotLIVEApi>();
+            Assert.True(whatnotLIVEApi.HttpClient.BaseAddress != null);
+
+            var youTubeLIVEApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IYouTubeLIVEApi>();
+            Assert.True(youTubeLIVEApi.HttpClient.BaseAddress != null);
         }
 
         /// <summary>
@@ -178,6 +193,21 @@ namespace EulerApiSdk.Test.Api
 
             var authenticationApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IAuthenticationApi>();
             Assert.True(authenticationApi.HttpClient.BaseAddress != null);
+
+            var eBayLIVEApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IEBayLIVEApi>();
+            Assert.True(eBayLIVEApi.HttpClient.BaseAddress != null);
+
+            var kickLIVEApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IKickLIVEApi>();
+            Assert.True(kickLIVEApi.HttpClient.BaseAddress != null);
+
+            var shopeeLIVEApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IShopeeLIVEApi>();
+            Assert.True(shopeeLIVEApi.HttpClient.BaseAddress != null);
+
+            var spiralApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ISpiralApi>();
+            Assert.True(spiralApi.HttpClient.BaseAddress != null);
+
+            var tikTokApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokApi>();
+            Assert.True(tikTokApi.HttpClient.BaseAddress != null);
 
             var tikTokCaptchasApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokCaptchasApi>();
             Assert.True(tikTokCaptchasApi.HttpClient.BaseAddress != null);
@@ -212,9 +242,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokLIVERoomsApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokLIVERoomsApi>();
             Assert.True(tikTokLIVERoomsApi.HttpClient.BaseAddress != null);
 
-            var tikTokLinksApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokLinksApi>();
-            Assert.True(tikTokLinksApi.HttpClient.BaseAddress != null);
-
             var tikTokOAuthApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokOAuthApi>();
             Assert.True(tikTokOAuthApi.HttpClient.BaseAddress != null);
 
@@ -224,12 +251,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokSigningApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokSigningApi>();
             Assert.True(tikTokSigningApi.HttpClient.BaseAddress != null);
 
-            var tikTokSoundsApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokSoundsApi>();
-            Assert.True(tikTokSoundsApi.HttpClient.BaseAddress != null);
-
-            var tikTokTagsApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokTagsApi>();
-            Assert.True(tikTokTagsApi.HttpClient.BaseAddress != null);
-
             var tikTokUsersApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokUsersApi>();
             Assert.True(tikTokUsersApi.HttpClient.BaseAddress != null);
 
@@ -238,6 +259,15 @@ namespace EulerApiSdk.Test.Api
 
             var tikTokWebSocketAPIApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITikTokWebSocketAPIApi>();
             Assert.True(tikTokWebSocketAPIApi.HttpClient.BaseAddress != null);
+
+            var twitchLIVEApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<ITwitchLIVEApi>();
+            Assert.True(twitchLIVEApi.HttpClient.BaseAddress != null);
+
+            var whatnotLIVEApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IWhatnotLIVEApi>();
+            Assert.True(whatnotLIVEApi.HttpClient.BaseAddress != null);
+
+            var youTubeLIVEApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IYouTubeLIVEApi>();
+            Assert.True(youTubeLIVEApi.HttpClient.BaseAddress != null);
         }
 
         /// <summary>
@@ -254,6 +284,21 @@ namespace EulerApiSdk.Test.Api
             
             var authenticationApi = _hostUsingAddWithAClient.Services.GetRequiredService<IAuthenticationApi>();
             Assert.True(authenticationApi.HttpClient.BaseAddress != null);
+            
+            var eBayLIVEApi = _hostUsingAddWithAClient.Services.GetRequiredService<IEBayLIVEApi>();
+            Assert.True(eBayLIVEApi.HttpClient.BaseAddress != null);
+            
+            var kickLIVEApi = _hostUsingAddWithAClient.Services.GetRequiredService<IKickLIVEApi>();
+            Assert.True(kickLIVEApi.HttpClient.BaseAddress != null);
+            
+            var shopeeLIVEApi = _hostUsingAddWithAClient.Services.GetRequiredService<IShopeeLIVEApi>();
+            Assert.True(shopeeLIVEApi.HttpClient.BaseAddress != null);
+            
+            var spiralApi = _hostUsingAddWithAClient.Services.GetRequiredService<ISpiralApi>();
+            Assert.True(spiralApi.HttpClient.BaseAddress != null);
+            
+            var tikTokApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokApi>();
+            Assert.True(tikTokApi.HttpClient.BaseAddress != null);
             
             var tikTokCaptchasApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokCaptchasApi>();
             Assert.True(tikTokCaptchasApi.HttpClient.BaseAddress != null);
@@ -288,9 +333,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokLIVERoomsApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokLIVERoomsApi>();
             Assert.True(tikTokLIVERoomsApi.HttpClient.BaseAddress != null);
             
-            var tikTokLinksApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokLinksApi>();
-            Assert.True(tikTokLinksApi.HttpClient.BaseAddress != null);
-            
             var tikTokOAuthApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokOAuthApi>();
             Assert.True(tikTokOAuthApi.HttpClient.BaseAddress != null);
             
@@ -300,12 +342,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokSigningApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokSigningApi>();
             Assert.True(tikTokSigningApi.HttpClient.BaseAddress != null);
             
-            var tikTokSoundsApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokSoundsApi>();
-            Assert.True(tikTokSoundsApi.HttpClient.BaseAddress != null);
-            
-            var tikTokTagsApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokTagsApi>();
-            Assert.True(tikTokTagsApi.HttpClient.BaseAddress != null);
-            
             var tikTokUsersApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokUsersApi>();
             Assert.True(tikTokUsersApi.HttpClient.BaseAddress != null);
             
@@ -314,6 +350,15 @@ namespace EulerApiSdk.Test.Api
             
             var tikTokWebSocketAPIApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITikTokWebSocketAPIApi>();
             Assert.True(tikTokWebSocketAPIApi.HttpClient.BaseAddress != null);
+            
+            var twitchLIVEApi = _hostUsingAddWithAClient.Services.GetRequiredService<ITwitchLIVEApi>();
+            Assert.True(twitchLIVEApi.HttpClient.BaseAddress != null);
+            
+            var whatnotLIVEApi = _hostUsingAddWithAClient.Services.GetRequiredService<IWhatnotLIVEApi>();
+            Assert.True(whatnotLIVEApi.HttpClient.BaseAddress != null);
+            
+            var youTubeLIVEApi = _hostUsingAddWithAClient.Services.GetRequiredService<IYouTubeLIVEApi>();
+            Assert.True(youTubeLIVEApi.HttpClient.BaseAddress != null);
         }
 
         /// <summary>
@@ -330,6 +375,21 @@ namespace EulerApiSdk.Test.Api
 
             var authenticationApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IAuthenticationApi>();
             Assert.True(authenticationApi.HttpClient.BaseAddress != null);
+
+            var eBayLIVEApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IEBayLIVEApi>();
+            Assert.True(eBayLIVEApi.HttpClient.BaseAddress != null);
+
+            var kickLIVEApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IKickLIVEApi>();
+            Assert.True(kickLIVEApi.HttpClient.BaseAddress != null);
+
+            var shopeeLIVEApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IShopeeLIVEApi>();
+            Assert.True(shopeeLIVEApi.HttpClient.BaseAddress != null);
+
+            var spiralApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ISpiralApi>();
+            Assert.True(spiralApi.HttpClient.BaseAddress != null);
+
+            var tikTokApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokApi>();
+            Assert.True(tikTokApi.HttpClient.BaseAddress != null);
 
             var tikTokCaptchasApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokCaptchasApi>();
             Assert.True(tikTokCaptchasApi.HttpClient.BaseAddress != null);
@@ -364,9 +424,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokLIVERoomsApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokLIVERoomsApi>();
             Assert.True(tikTokLIVERoomsApi.HttpClient.BaseAddress != null);
 
-            var tikTokLinksApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokLinksApi>();
-            Assert.True(tikTokLinksApi.HttpClient.BaseAddress != null);
-
             var tikTokOAuthApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokOAuthApi>();
             Assert.True(tikTokOAuthApi.HttpClient.BaseAddress != null);
 
@@ -376,12 +433,6 @@ namespace EulerApiSdk.Test.Api
             var tikTokSigningApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokSigningApi>();
             Assert.True(tikTokSigningApi.HttpClient.BaseAddress != null);
 
-            var tikTokSoundsApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokSoundsApi>();
-            Assert.True(tikTokSoundsApi.HttpClient.BaseAddress != null);
-
-            var tikTokTagsApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokTagsApi>();
-            Assert.True(tikTokTagsApi.HttpClient.BaseAddress != null);
-
             var tikTokUsersApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokUsersApi>();
             Assert.True(tikTokUsersApi.HttpClient.BaseAddress != null);
 
@@ -390,6 +441,15 @@ namespace EulerApiSdk.Test.Api
 
             var tikTokWebSocketAPIApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITikTokWebSocketAPIApi>();
             Assert.True(tikTokWebSocketAPIApi.HttpClient.BaseAddress != null);
+
+            var twitchLIVEApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<ITwitchLIVEApi>();
+            Assert.True(twitchLIVEApi.HttpClient.BaseAddress != null);
+
+            var whatnotLIVEApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IWhatnotLIVEApi>();
+            Assert.True(whatnotLIVEApi.HttpClient.BaseAddress != null);
+
+            var youTubeLIVEApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IYouTubeLIVEApi>();
+            Assert.True(youTubeLIVEApi.HttpClient.BaseAddress != null);
         }
     }
 }

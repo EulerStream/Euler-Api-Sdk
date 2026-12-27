@@ -92,7 +92,7 @@ func (a *TikTokLIVEEventsAPIService) RetrieveWebcastAnchorEventsExecute(r ApiRet
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/events/anchors/{numeric_id}"
+	localVarPath := localBasePath + "/tiktok/live/events/anchors/{numeric_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -272,7 +272,7 @@ func (a *TikTokLIVEEventsAPIService) RetrieveWebcastEventExecute(r ApiRetrieveWe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/events/{event_id}"
+	localVarPath := localBasePath + "/tiktok/live/events/{event_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"event_id"+"}", url.PathEscape(parameterValueToString(r.eventId, "eventId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

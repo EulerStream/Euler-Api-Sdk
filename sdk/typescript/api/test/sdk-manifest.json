@@ -13,52 +13,12 @@
       "propName": "authentication"
     },
     {
+      "className": "TikTokApi",
+      "propName": "tikTok"
+    },
+    {
       "className": "TikTokCaptchasApi",
       "propName": "captchas"
-    },
-    {
-      "className": "TikTokLIVEApi",
-      "propName": "webcast"
-    },
-    {
-      "className": "TikTokLIVEAgenciesApi",
-      "propName": "agencies"
-    },
-    {
-      "className": "TikTokLIVEAlertTargetsApi",
-      "propName": "alertTargets"
-    },
-    {
-      "className": "TikTokLIVEAlertsApi",
-      "propName": "alerts"
-    },
-    {
-      "className": "TikTokLIVEAnchorsApi",
-      "propName": "anchors"
-    },
-    {
-      "className": "TikTokLIVEEventsApi",
-      "propName": "tikTokLiveEvents"
-    },
-    {
-      "className": "TikTokLIVEGiftsApi",
-      "propName": "gifts"
-    },
-    {
-      "className": "TikTokLIVEModerationApi",
-      "propName": "moderation"
-    },
-    {
-      "className": "TikTokLIVERankingsApi",
-      "propName": "rankings"
-    },
-    {
-      "className": "TikTokLIVERoomsApi",
-      "propName": "rooms"
-    },
-    {
-      "className": "TikTokLinksApi",
-      "propName": "tikTokLinks"
     },
     {
       "className": "TikTokOAuthApi",
@@ -73,24 +33,12 @@
       "propName": "signing"
     },
     {
-      "className": "TikTokSoundsApi",
-      "propName": "tikTokSounds"
-    },
-    {
-      "className": "TikTokTagsApi",
-      "propName": "tikTokTags"
-    },
-    {
       "className": "TikTokUsersApi",
       "propName": "tikTokUsers"
     },
     {
       "className": "TikTokVideosApi",
       "propName": "tikTokVideos"
-    },
-    {
-      "className": "TikTokWebSocketAPIApi",
-      "propName": "tikTokWebSocketAPI"
     }
   ]
 }

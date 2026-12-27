@@ -28,6 +28,7 @@ const (
 	ACCOUNT_SCOPES_11 AccountScopes = 11
 	ACCOUNT_SCOPES_8 AccountScopes = 8
 	ACCOUNT_SCOPES_6 AccountScopes = 6
+	ACCOUNT_SCOPES_25 AccountScopes = 25
 	ACCOUNT_SCOPES_7 AccountScopes = 7
 	ACCOUNT_SCOPES_12 AccountScopes = 12
 	ACCOUNT_SCOPES_13 AccountScopes = 13
@@ -51,6 +52,7 @@ var AllowedAccountScopesEnumValues = []AccountScopes{
 	11,
 	8,
 	6,
+	25,
 	7,
 	12,
 	13,

@@ -1,0 +1,10 @@
+{
+  "name": "@eulerstream/sdk-go-euler",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "generate": "tsx ../common/scripts/generate.ts",
+    "build": "go build ./...",
+    "test": "go test ./... -v"
+  }
+}

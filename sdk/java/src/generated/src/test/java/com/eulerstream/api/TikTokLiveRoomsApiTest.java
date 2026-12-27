@@ -14,6 +14,7 @@
 package com.eulerstream.api;
 
 import com.eulerstream.ApiException;
+import com.eulerstream.model.ConnectRefusalResponse;
 import com.eulerstream.model.GetAvailableDates503Response;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
@@ -22,6 +23,7 @@ import com.eulerstream.model.RouteImageSource;
 import com.eulerstream.model.SendRoomChatRequest;
 import com.eulerstream.model.WebcastFetchPlatform;
 import com.eulerstream.model.WebcastLanguage;
+import com.eulerstream.model.WebcastRoomActivitiesResponse;
 import com.eulerstream.model.WebcastRoomChatRouteResponse;
 import com.eulerstream.model.WebcastRoomInfoByRoomIdRouteResponse;
 import com.eulerstream.model.WebcastRoomRankingsResponse;
@@ -61,7 +63,21 @@ public class TikTokLiveRoomsApiTest {
     }
 
     /**
-     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /webcast/gift_info endpoint which provides the full gift catalog.
+     * Retrieve the campaign banners TikTok shows in a LIVE room: each banner&#39;s title, the place of the room it sits in, where it leads, and TikTok&#39;s code for the campaign (\&quot;activity\&quot;) behind it when the banner carries one. That code is what the activity routes take.  TikTok shows banners only to a logged-in viewer, and answers a session it does not accept with no banners rather than an error: an empty list can mean either.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveRoomActivitiesTest() throws ApiException {
+        String roomId = null;
+        String xOauthToken = null;
+        String xCookieHeader = null;
+        WebcastRoomActivitiesResponse response = api.retrieveRoomActivities(roomId, xOauthToken, xCookieHeader);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve room-specific TikTok LIVE gift data.  Returns the ordered gift list for a specific room, along with room-specific overrides (sponsor info, gallery status, panel visibility). Use this alongside the /tiktok/live/gift_info endpoint which provides the full gift catalog.
      *
      * @throws ApiException if the Api call fails
      */
@@ -103,7 +119,7 @@ public class TikTokLiveRoomsApiTest {
     }
 
     /**
-     * Send a chat to a TikTok LIVE room.  Either &#x60;targetRoomId&#x60; or &#x60;targetUniqueId&#x60; must be provided to identify the room.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Send a chat to a TikTok LIVE room.  Use the room ID in the path, or pass &#x60;0&#x60; and provide &#x60;targetUniqueId&#x60; in the body.  HTTP 200 means TikTok acknowledged the request. Room delivery is unconfirmed. To check visibility, match &#x60;data.data.msg_id&#x60; as a string against a chat event from an independent viewer in the same room. A missing event alone is inconclusive. Avoid automatic retries after an uncertain outcome because they can duplicate a message.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
      *
      * @throws ApiException if the Api call fails
      */

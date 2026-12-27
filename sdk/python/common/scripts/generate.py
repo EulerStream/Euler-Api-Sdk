@@ -9,11 +9,10 @@ The folder's sdk.json says what to build:
     {
       "projectName": "TikTokLiveApiSdk",   distribution name on PyPI
       "packageName": "TikTokLiveApiSdk",      import name
-      "specPackage": "live",                  optional; a key in spec/packages.json
-      "version": "0.6.1"                      optional; overrides ./version.txt
+      "specPackage": "live"                   optional; a key in spec/packages.json
     }
 
-The package's version normally lives in version.txt beside sdk.json: each
+The package's version lives in version.txt beside sdk.json: each
 package is versioned on its own, and the release workflow writes the new
 number back there after publishing.
 
@@ -42,7 +41,7 @@ TAG_NAMES_PATH = os.path.join(COMMON_DIR, "tag_names.json")
 SPEC_SCRIPTS_DIR = os.path.join(REPO_ROOT, ".github", "scripts")
 
 # openapi-python-client regenerates pyproject.toml with this placeholder; the
-# real version is pinned at the end from sdk.json or the package's version.txt.
+# real version is pinned at the end from the package's version.txt.
 PLACEHOLDER_VERSION = "0.0.2"
 
 
@@ -111,8 +110,8 @@ def main() -> None:
             "package_name_override": package,
             "package_version_override": PLACEHOLDER_VERSION,
             # The generator cleans up its output with ruff. The package folder
-            # is named explicitly so ruff reaches it even where it is
-            # git-ignored (the legacy package). The "." hooks format the rest.
+            # is named explicitly so ruff reaches it even if it is git-ignored.
+            # The "." hooks format the rest.
             "post_hooks": [
                 f"ruff check --fix-only {package}",
                 f"ruff format {package}",
@@ -143,10 +142,8 @@ def main() -> None:
 
     # 5. Test manifest, then the real version.
     run(sys.executable, os.path.join(HERE, "render_manifest.py"))
-    version = sdk.get("version")
-    if not version:
-        with open(os.path.join(package_dir, "version.txt"), encoding="utf-8") as fh:
-            version = fh.read().strip()
+    with open(os.path.join(package_dir, "version.txt"), encoding="utf-8") as fh:
+        version = fh.read().strip()
     run("poetry", "version", version)
 
 

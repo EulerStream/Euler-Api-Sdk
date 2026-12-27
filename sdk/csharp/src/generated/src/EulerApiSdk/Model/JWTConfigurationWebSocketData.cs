@@ -37,15 +37,15 @@ namespace EulerApiSdk.Model
         /// <param name="oauthToken">oauthToken</param>
         /// <param name="ttTargetIdc">ttTargetIdc</param>
         /// <param name="sessionId">sessionId</param>
-        /// <param name="allowedCreators">allowedCreators</param>
+        /// <param name="allowedChannels">The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.</param>
         [JsonConstructor]
-        public JWTConfigurationWebSocketData(double maxWebSockets, Option<string?> oauthToken = default, Option<string?> ttTargetIdc = default, Option<string?> sessionId = default, List<string>? allowedCreators = default)
+        public JWTConfigurationWebSocketData(double maxWebSockets, Option<string?> oauthToken = default, Option<string?> ttTargetIdc = default, Option<string?> sessionId = default, Option<Dictionary<string, List<string>>?> allowedChannels = default)
         {
             MaxWebSockets = maxWebSockets;
             OauthTokenOption = oauthToken;
             TtTargetIdcOption = ttTargetIdc;
             SessionIdOption = sessionId;
-            AllowedCreators = allowedCreators;
+            AllowedChannelsOption = allowedChannels;
             OnCreated();
         }
 
@@ -97,10 +97,18 @@ namespace EulerApiSdk.Model
         public string? SessionId { get { return this.SessionIdOption.Value; } set { this.SessionIdOption = new(value); } }
 
         /// <summary>
-        /// Gets or Sets AllowedCreators
+        /// Used to track the state of AllowedChannels
         /// </summary>
-        [JsonPropertyName("allowedCreators")]
-        public List<string>? AllowedCreators { get; set; }
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Dictionary<string, List<string>>?> AllowedChannelsOption { get; private set; }
+
+        /// <summary>
+        /// The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.
+        /// </summary>
+        /// <value>The channels this JWT may connect to, by platform (tiktok, twitch, kick, youtube, shopee, whatnot, ebay): a list of channels, null for any channel, or [] for none. A platform the map leaves out is denied. Omitted, null or {} allows every channel on every platform.</value>
+        [JsonPropertyName("allowedChannels")]
+        public Dictionary<string, List<string>>? AllowedChannels { get { return this.AllowedChannelsOption.Value; } set { this.AllowedChannelsOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -114,7 +122,7 @@ namespace EulerApiSdk.Model
             sb.Append("  OauthToken: ").Append(OauthToken).Append("\n");
             sb.Append("  TtTargetIdc: ").Append(TtTargetIdc).Append("\n");
             sb.Append("  SessionId: ").Append(SessionId).Append("\n");
-            sb.Append("  AllowedCreators: ").Append(AllowedCreators).Append("\n");
+            sb.Append("  AllowedChannels: ").Append(AllowedChannels).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -166,7 +174,7 @@ namespace EulerApiSdk.Model
             Option<string?> oauthToken = default;
             Option<string?> ttTargetIdc = default;
             Option<string?> sessionId = default;
-            Option<List<string>?> allowedCreators = default;
+            Option<Dictionary<string, List<string>>?> allowedChannels = default;
 
             while (utf8JsonReader.Read())
             {
@@ -195,8 +203,8 @@ namespace EulerApiSdk.Model
                         case "sessionId":
                             sessionId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
-                        case "allowedCreators":
-                            allowedCreators = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions));
+                        case "allowedChannels":
+                            allowedChannels = new Option<Dictionary<string, List<string>>?>(JsonSerializer.Deserialize<Dictionary<string, List<string>>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -206,9 +214,6 @@ namespace EulerApiSdk.Model
 
             if (!maxWebSockets.IsSet)
                 throw new ArgumentException("Property is required for class JWTConfigurationWebSocketData.", nameof(maxWebSockets));
-
-            if (!allowedCreators.IsSet)
-                throw new ArgumentException("Property is required for class JWTConfigurationWebSocketData.", nameof(allowedCreators));
 
             if (maxWebSockets.IsSet && maxWebSockets.Value == null)
                 throw new ArgumentNullException(nameof(maxWebSockets), "Property is not nullable for class JWTConfigurationWebSocketData.");
@@ -222,7 +227,7 @@ namespace EulerApiSdk.Model
             if (sessionId.IsSet && sessionId.Value == null)
                 throw new ArgumentNullException(nameof(sessionId), "Property is not nullable for class JWTConfigurationWebSocketData.");
 
-            return new JWTConfigurationWebSocketData(maxWebSockets.Value!.Value!, oauthToken, ttTargetIdc, sessionId, allowedCreators.Value!);
+            return new JWTConfigurationWebSocketData(maxWebSockets.Value!.Value!, oauthToken, ttTargetIdc, sessionId, allowedChannels);
         }
 
         /// <summary>
@@ -269,13 +274,14 @@ namespace EulerApiSdk.Model
             if (jWTConfigurationWebSocketData.SessionIdOption.IsSet)
                 writer.WriteString("sessionId", jWTConfigurationWebSocketData.SessionId);
 
-            if (jWTConfigurationWebSocketData.AllowedCreators != null)
-            {
-                writer.WritePropertyName("allowedCreators");
-                JsonSerializer.Serialize(writer, jWTConfigurationWebSocketData.AllowedCreators, jsonSerializerOptions);
-            }
-            else
-                writer.WriteNull("allowedCreators");
+            if (jWTConfigurationWebSocketData.AllowedChannelsOption.IsSet)
+                if (jWTConfigurationWebSocketData.AllowedChannelsOption.Value != null)
+                {
+                    writer.WritePropertyName("allowedChannels");
+                    JsonSerializer.Serialize(writer, jWTConfigurationWebSocketData.AllowedChannels, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("allowedChannels");
         }
     }
 }

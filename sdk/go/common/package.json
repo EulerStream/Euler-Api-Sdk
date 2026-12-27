@@ -1,0 +1,9 @@
+{
+  "name": "@eulerstream/sdk-go-common",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Template and scripts shared by the two Go modules, sdk/go (TikTok LIVE) and sdk/go/euler (everything). Holds no Go code.",
+  "scripts": {
+    "test": "tsx ./test/fix-enum-conflicts.test.ts"
+  }
+}

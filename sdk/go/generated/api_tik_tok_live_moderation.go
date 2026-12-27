@@ -97,7 +97,7 @@ func (a *TikTokLIVEModerationAPIService) AddSensitiveWordExecute(r ApiAddSensiti
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/sensitive-words"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/sensitive-words"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -306,7 +306,7 @@ func (a *TikTokLIVEModerationAPIService) DeleteSensitiveWordExecute(r ApiDeleteS
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/sensitive-words"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/sensitive-words"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -508,7 +508,7 @@ func (a *TikTokLIVEModerationAPIService) GetSensitiveWordsExecute(r ApiGetSensit
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/sensitive-words"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/sensitive-words"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -713,7 +713,7 @@ func (a *TikTokLIVEModerationAPIService) KickRoomUserExecute(r ApiKickRoomUserRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/bans"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/bans"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -928,7 +928,7 @@ func (a *TikTokLIVEModerationAPIService) MuteRoomUserExecute(r ApiMuteRoomUserRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/mutes"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/mutes"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1132,7 +1132,7 @@ func (a *TikTokLIVEModerationAPIService) RetrieveRoomBannedUsersExecute(r ApiRet
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/bans"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/bans"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1340,7 +1340,7 @@ func (a *TikTokLIVEModerationAPIService) RetrieveRoomMutedUsersExecute(r ApiRetr
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/mutes"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/mutes"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1544,7 +1544,7 @@ func (a *TikTokLIVEModerationAPIService) ToggleRoomCommentsExecute(r ApiToggleRo
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/toggle_comments"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/toggle_comments"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1742,7 +1742,7 @@ func (a *TikTokLIVEModerationAPIService) UnbanRoomUserExecute(r ApiUnbanRoomUser
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/bans"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/bans"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1940,7 +1940,7 @@ func (a *TikTokLIVEModerationAPIService) UnmuteRoomUserExecute(r ApiUnmuteRoomUs
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/rooms/{room_id}/moderation/mutes"
+	localVarPath := localBasePath + "/tiktok/live/rooms/{room_id}/moderation/mutes"
 	localVarPath = strings.Replace(localVarPath, "{"+"room_id"+"}", url.PathEscape(parameterValueToString(r.roomId, "roomId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.ConnectRefusalDetail;
 import com.eulerstream.model.RoomInfoFetchApiRoute;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.google.gson.TypeAdapter;
@@ -52,7 +53,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastRoomInfoByRoomIdRouteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:32:15.821655-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class WebcastRoomInfoByRoomIdRouteResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -83,6 +84,11 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
   @SerializedName(SERIALIZED_NAME_DATA)
   @javax.annotation.Nullable
   private StableTikTokLiveUser data;
+
+  public static final String SERIALIZED_NAME_DETAIL = "detail";
+  @SerializedName(SERIALIZED_NAME_DETAIL)
+  @javax.annotation.Nullable
+  private ConnectRefusalDetail detail;
 
   public WebcastRoomInfoByRoomIdRouteResponse() {
   }
@@ -209,6 +215,25 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
   }
 
 
+  public WebcastRoomInfoByRoomIdRouteResponse detail(@javax.annotation.Nullable ConnectRefusalDetail detail) {
+    this.detail = detail;
+    return this;
+  }
+
+  /**
+   * Why TikTok withholds the room, present only when the LIVE is on but not open to this viewer. The answer&#39;s &#x60;code&#x60; is then 403, or 451 where the region is the cause.
+   * @return detail
+   */
+  @javax.annotation.Nullable
+  public ConnectRefusalDetail getDetail() {
+    return detail;
+  }
+
+  public void setDetail(@javax.annotation.Nullable ConnectRefusalDetail detail) {
+    this.detail = detail;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -224,12 +249,13 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
         Objects.equals(this.ok, webcastRoomInfoByRoomIdRouteResponse.ok) &&
         Objects.equals(this.routesAttempted, webcastRoomInfoByRoomIdRouteResponse.routesAttempted) &&
         Objects.equals(this.source, webcastRoomInfoByRoomIdRouteResponse.source) &&
-        Objects.equals(this.data, webcastRoomInfoByRoomIdRouteResponse.data);
+        Objects.equals(this.data, webcastRoomInfoByRoomIdRouteResponse.data) &&
+        Objects.equals(this.detail, webcastRoomInfoByRoomIdRouteResponse.detail);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, ok, routesAttempted, source, data);
+    return Objects.hash(code, message, ok, routesAttempted, source, data, detail);
   }
 
   @Override
@@ -242,6 +268,7 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
     sb.append("    routesAttempted: ").append(toIndentedString(routesAttempted)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -260,7 +287,7 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ok", "routes_attempted", "source", "data"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ok", "routes_attempted", "source", "data", "detail"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "ok", "routes_attempted", "source", "data"));
@@ -310,6 +337,10 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
       if (jsonObj.get("data") != null && !jsonObj.get("data").isJsonNull()) {
       // validate the required field `data`
       StableTikTokLiveUser.validateJsonElement(jsonObj.get("data"));
+      }
+      // validate the optional field `detail`
+      if (jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull()) {
+        ConnectRefusalDetail.validateJsonElement(jsonObj.get("detail"));
       }
   }
 

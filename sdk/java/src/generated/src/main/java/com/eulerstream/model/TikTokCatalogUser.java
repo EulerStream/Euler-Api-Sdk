@@ -48,7 +48,7 @@ import com.eulerstream.JSON;
 /**
  * TikTokCatalogUser
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:32:15.821655-05:00[America/Toronto]", comments = "Generator version: 7.24.0")
 public class TikTokCatalogUser {
   public static final String SERIALIZED_NAME_NUMERIC_ID = "numeric_id";
   @SerializedName(SERIALIZED_NAME_NUMERIC_ID)
@@ -79,6 +79,11 @@ public class TikTokCatalogUser {
   @SerializedName(SERIALIZED_NAME_FOLLOWING_COUNT)
   @javax.annotation.Nullable
   private Double followingCount;
+
+  public static final String SERIALIZED_NAME_COUNTRY = "country";
+  @SerializedName(SERIALIZED_NAME_COUNTRY)
+  @javax.annotation.Nullable
+  private String country;
 
   public static final String SERIALIZED_NAME_HAS_AVATAR = "has_avatar";
   @SerializedName(SERIALIZED_NAME_HAS_AVATAR)
@@ -217,6 +222,25 @@ public class TikTokCatalogUser {
   }
 
 
+  public TikTokCatalogUser country(@javax.annotation.Nullable String country) {
+    this.country = country;
+    return this;
+  }
+
+  /**
+   * The user&#39;s country as a two-letter ISO 3166-1 code, when known.
+   * @return country
+   */
+  @javax.annotation.Nullable
+  public String getCountry() {
+    return country;
+  }
+
+  public void setCountry(@javax.annotation.Nullable String country) {
+    this.country = country;
+  }
+
+
   public TikTokCatalogUser hasAvatar(@javax.annotation.Nonnull Boolean hasAvatar) {
     this.hasAvatar = hasAvatar;
     return this;
@@ -309,6 +333,7 @@ public class TikTokCatalogUser {
         Objects.equals(this.secUid, tikTokCatalogUser.secUid) &&
         Objects.equals(this.followerCount, tikTokCatalogUser.followerCount) &&
         Objects.equals(this.followingCount, tikTokCatalogUser.followingCount) &&
+        Objects.equals(this.country, tikTokCatalogUser.country) &&
         Objects.equals(this.hasAvatar, tikTokCatalogUser.hasAvatar) &&
         Objects.equals(this.avatarUpdatedAt, tikTokCatalogUser.avatarUpdatedAt) &&
         Objects.equals(this.updatedAt, tikTokCatalogUser.updatedAt) &&
@@ -317,7 +342,7 @@ public class TikTokCatalogUser {
 
   @Override
   public int hashCode() {
-    return Objects.hash(numericId, uniqueId, nickname, secUid, followerCount, followingCount, hasAvatar, avatarUpdatedAt, updatedAt, lastSeen);
+    return Objects.hash(numericId, uniqueId, nickname, secUid, followerCount, followingCount, country, hasAvatar, avatarUpdatedAt, updatedAt, lastSeen);
   }
 
   @Override
@@ -330,6 +355,7 @@ public class TikTokCatalogUser {
     sb.append("    secUid: ").append(toIndentedString(secUid)).append("\n");
     sb.append("    followerCount: ").append(toIndentedString(followerCount)).append("\n");
     sb.append("    followingCount: ").append(toIndentedString(followingCount)).append("\n");
+    sb.append("    country: ").append(toIndentedString(country)).append("\n");
     sb.append("    hasAvatar: ").append(toIndentedString(hasAvatar)).append("\n");
     sb.append("    avatarUpdatedAt: ").append(toIndentedString(avatarUpdatedAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -352,10 +378,10 @@ public class TikTokCatalogUser {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("numeric_id", "unique_id", "nickname", "sec_uid", "follower_count", "following_count", "has_avatar", "avatar_updated_at", "updated_at", "last_seen"));
+    openapiFields = new HashSet<String>(Arrays.asList("numeric_id", "unique_id", "nickname", "sec_uid", "follower_count", "following_count", "country", "has_avatar", "avatar_updated_at", "updated_at", "last_seen"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("numeric_id", "unique_id", "nickname", "sec_uid", "follower_count", "following_count", "has_avatar", "avatar_updated_at", "updated_at", "last_seen"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("numeric_id", "unique_id", "nickname", "sec_uid", "follower_count", "following_count", "country", "has_avatar", "avatar_updated_at", "updated_at", "last_seen"));
   }
 
   /**
@@ -397,6 +423,9 @@ public class TikTokCatalogUser {
       }
       if ((jsonObj.get("sec_uid") != null && !jsonObj.get("sec_uid").isJsonNull()) && !jsonObj.get("sec_uid").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sec_uid` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sec_uid").toString()));
+      }
+      if ((jsonObj.get("country") != null && !jsonObj.get("country").isJsonNull()) && !jsonObj.get("country").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `country` to be a primitive type in the JSON string but got `%s`", jsonObj.get("country").toString()));
       }
       if ((jsonObj.get("avatar_updated_at") != null && !jsonObj.get("avatar_updated_at").isJsonNull()) && !jsonObj.get("avatar_updated_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `avatar_updated_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("avatar_updated_at").toString()));

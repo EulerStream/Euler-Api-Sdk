@@ -5,6 +5,9 @@ api.ts
 base.ts
 common.ts
 configuration.ts
+docs/AccountCredential.md
+docs/AccountCredentialJwt.md
+docs/AccountCredentialType.md
 docs/AccountScopes.md
 docs/AccountWithPermissionsSafe.md
 docs/AccountsApi.md
@@ -20,6 +23,9 @@ docs/AuthenticationApi.md
 docs/AvailableDatesResponse.md
 docs/AvailableRankingsResponse.md
 docs/AvailableWebcastRankName.md
+docs/ConnectRefusalDetail.md
+docs/ConnectRefusalReason.md
+docs/ConnectRefusalResponse.md
 docs/CreateAlertRequest.md
 docs/CreateAlertResponse.md
 docs/CreateAlertTargetPayload.md
@@ -27,6 +33,7 @@ docs/CreateAlertTargetResponse.md
 docs/CreateJWTResponse.md
 docs/CreateKeyPayload.md
 docs/CreateKeyResponse.md
+docs/CreatedApiKey.md
 docs/CreatorIdType.md
 docs/DeleteAlertResponse.md
 docs/DeleteAlertTargetResponse.md
@@ -78,9 +85,9 @@ docs/RankingRegion.md
 docs/RateLimitInfo.md
 docs/RateLimitType.md
 docs/RegionOverview.md
-docs/RetrieveAccountResponse.md
 docs/RetrieveAccountSelf429Response.md
 docs/RetrieveAccountSelf500Response.md
+docs/RetrieveAccountSelfResponse.md
 docs/RetrieveAlertResponse.md
 docs/RetrieveAlertResponseCreator.md
 docs/RetrieveBulkLiveCheckPayload.md
@@ -115,7 +122,11 @@ docs/SearchUserResponse.md
 docs/SearchUserResult.md
 docs/SendRoomChatRequest.md
 docs/SignedJWTConfiguration.md
+docs/SignedJWTConfigurationApi.md
+docs/SignedJWTConfigurationCdn.md
+docs/SignedJWTConfigurationMetadata.md
 docs/SignedJWTConfigurationWebSocketData.md
+docs/SignedJWTConfigurationWebSockets.md
 docs/StableStreamQuality.md
 docs/StableStreamType.md
 docs/StableStreamUrl.md
@@ -148,6 +159,14 @@ docs/UserLeaderboardsResponse.md
 docs/UserStream.md
 docs/UserStreamsResponse.md
 docs/WebSocketState.md
+docs/WebcastActivityAnchorRanksResponse.md
+docs/WebcastActivityBoard.md
+docs/WebcastActivityInfoOutput.md
+docs/WebcastActivityPhase.md
+docs/WebcastActivityRank.md
+docs/WebcastActivityRankComparison.md
+docs/WebcastActivityRanksOutput.md
+docs/WebcastActivityResponse.md
 docs/WebcastEvent.md
 docs/WebcastEventHost.md
 docs/WebcastEventImage.md
@@ -244,6 +263,9 @@ docs/WebcastLiveAnalyticsVideoListResponseVideo.md
 docs/WebcastLiveAnalyticsVideoListRouteOutput.md
 docs/WebcastRegionRankingsOutput.md
 docs/WebcastRegionRankingsResponse.md
+docs/WebcastRoomActivitiesOutput.md
+docs/WebcastRoomActivitiesResponse.md
+docs/WebcastRoomActivity.md
 docs/WebcastRoomAddSensitiveWordResponse.md
 docs/WebcastRoomAddSensitiveWordRouteOutput.md
 docs/WebcastRoomAdminListResponse.md
@@ -254,6 +276,7 @@ docs/WebcastRoomAdminListRouteOutput.md
 docs/WebcastRoomAdminUpdateResponse.md
 docs/WebcastRoomAdminUpdateResponseExtra.md
 docs/WebcastRoomAdminUpdateRouteOutput.md
+docs/WebcastRoomBannerSlot.md
 docs/WebcastRoomChatPayload.md
 docs/WebcastRoomChatPayloadV1.md
 docs/WebcastRoomChatRouteResponse.md

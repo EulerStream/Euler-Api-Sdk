@@ -2,10 +2,10 @@ boilerplate:
   showImports: true
 
 variables:
-  # The snippets cover every operation, so they import the general package:
-  # tiktok-live-api-sdk only has the TikTok LIVE groups.
-  sdkImport: "import TikTokApiSdk from 'tiktok-api-sdk'"
-  clientConstruction: "const client = new TikTokApiSdk({ apiKey: '$apiKey', basePath: '$baseUrl' });"
+  # The snippets cover every operation, so they import the full package:
+  # tiktok-api-sdk and tiktok-live-api-sdk each have only part of the API.
+  sdkImport: "import EulerApiSdk from '@eulerstream/euler-api-sdk'"
+  clientConstruction: "const client = new EulerApiSdk({ apiKey: '$apiKey', basePath: '$baseUrl' });"
   clientVar: client
   apiAccessPattern: dot
 
@@ -15,16 +15,36 @@ outputFormats:
   - md
   - json
 
+# The client property each group is on, as sdk/typescript/common names them. A
+# group left out gets a name guessed from its tag, which is wrong for most LIVE
+# groups; .github/scripts/test_readmes.py fails if one is missing or misnamed.
 apiClassMap:
   "TikTok LIVE": webcast
-  "TikTok LIVE Premium": premium
   "TikTok LIVE Moderation": moderation
-  "TikTok General": general
-  "TikTok OAuth": tikTokOAuth
-  "TikTok Captchas": captchas
-  Analytics: analytics
   "TikTok LIVE Alerts": alerts
   "TikTok LIVE Alert Targets": alertTargets
+  "TikTok LIVE Anchors": anchors
+  "TikTok LIVE Rooms": rooms
+  "TikTok LIVE Gifts": gifts
+  "TikTok LIVE Rankings": rankings
+  "TikTok LIVE Agencies": agencies
+  "TikTok LIVE Events": tikTokLiveEvents
+  "TikTok WebSocket API": tikTokWebSocketAPI
+  TikTok: tikTok
+  "TikTok Users": tikTokUsers
+  "TikTok Videos": tikTokVideos
+  "TikTok Search": tikTokSearch
+  "TikTok OAuth": tikTokOAuth
+  "TikTok Signing": signing
+  "TikTok Captchas": captchas
+  "Kick LIVE": kickLive
+  "Twitch LIVE": twitchLive
+  "YouTube LIVE": youTubeLive
+  "Shopee LIVE": shopeeLive
+  "Whatnot LIVE": whatnotLive
+  "eBay LIVE": eBayLive
+  Spiral: spiral
+  Analytics: analytics
   Accounts: accounts
   Authentication: authentication
 

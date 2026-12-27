@@ -26,6 +26,10 @@ type GetRateLimits struct {
 	Day *RateLimitInfo `json:"day,omitempty"`
 	Hour *RateLimitInfo `json:"hour,omitempty"`
 	Minute *RateLimitInfo `json:"minute,omitempty"`
+	// Spiral connections open now against the limit; only for type SPIRAL.
+	Connections *RateLimitInfo `json:"connections,omitempty"`
+	// Room subscriptions held now against the limit; only for type SPIRAL.
+	Subscriptions *RateLimitInfo `json:"subscriptions,omitempty"`
 }
 
 type _GetRateLimits GetRateLimits
@@ -200,6 +204,70 @@ func (o *GetRateLimits) SetMinute(v RateLimitInfo) {
 	o.Minute = &v
 }
 
+// GetConnections returns the Connections field value if set, zero value otherwise.
+func (o *GetRateLimits) GetConnections() RateLimitInfo {
+	if o == nil || IsNil(o.Connections) {
+		var ret RateLimitInfo
+		return ret
+	}
+	return *o.Connections
+}
+
+// GetConnectionsOk returns a tuple with the Connections field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetRateLimits) GetConnectionsOk() (*RateLimitInfo, bool) {
+	if o == nil || IsNil(o.Connections) {
+		return nil, false
+	}
+	return o.Connections, true
+}
+
+// HasConnections returns a boolean if a field has been set.
+func (o *GetRateLimits) HasConnections() bool {
+	if o != nil && !IsNil(o.Connections) {
+		return true
+	}
+
+	return false
+}
+
+// SetConnections gets a reference to the given RateLimitInfo and assigns it to the Connections field.
+func (o *GetRateLimits) SetConnections(v RateLimitInfo) {
+	o.Connections = &v
+}
+
+// GetSubscriptions returns the Subscriptions field value if set, zero value otherwise.
+func (o *GetRateLimits) GetSubscriptions() RateLimitInfo {
+	if o == nil || IsNil(o.Subscriptions) {
+		var ret RateLimitInfo
+		return ret
+	}
+	return *o.Subscriptions
+}
+
+// GetSubscriptionsOk returns a tuple with the Subscriptions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetRateLimits) GetSubscriptionsOk() (*RateLimitInfo, bool) {
+	if o == nil || IsNil(o.Subscriptions) {
+		return nil, false
+	}
+	return o.Subscriptions, true
+}
+
+// HasSubscriptions returns a boolean if a field has been set.
+func (o *GetRateLimits) HasSubscriptions() bool {
+	if o != nil && !IsNil(o.Subscriptions) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubscriptions gets a reference to the given RateLimitInfo and assigns it to the Subscriptions field.
+func (o *GetRateLimits) SetSubscriptions(v RateLimitInfo) {
+	o.Subscriptions = &v
+}
+
 func (o GetRateLimits) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -222,6 +290,12 @@ func (o GetRateLimits) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Minute) {
 		toSerialize["minute"] = o.Minute
+	}
+	if !IsNil(o.Connections) {
+		toSerialize["connections"] = o.Connections
+	}
+	if !IsNil(o.Subscriptions) {
+		toSerialize["subscriptions"] = o.Subscriptions
 	}
 	return toSerialize, nil
 }

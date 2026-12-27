@@ -67,7 +67,7 @@ func (a *TikTokLIVEAgenciesAPIService) RetrieveAgencyExecute(r ApiRetrieveAgency
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/agencies/catalog/{agency_id}"
+	localVarPath := localBasePath + "/tiktok/live/agencies/catalog/{agency_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"agency_id"+"}", url.PathEscape(parameterValueToString(r.agencyId, "agencyId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -239,7 +239,7 @@ func (a *TikTokLIVEAgenciesAPIService) RetrieveAgencyApplyUrlExecute(r ApiRetrie
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/agencies/catalog/{agency_id}/apply_url"
+	localVarPath := localBasePath + "/tiktok/live/agencies/catalog/{agency_id}/apply_url"
 	localVarPath = strings.Replace(localVarPath, "{"+"agency_id"+"}", url.PathEscape(parameterValueToString(r.agencyId, "agencyId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -411,7 +411,7 @@ func (a *TikTokLIVEAgenciesAPIService) RetrieveAgencyByAnchorIdExecute(r ApiRetr
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/agencies/catalog/anchors/{numeric_id}"
+	localVarPath := localBasePath + "/tiktok/live/agencies/catalog/anchors/{numeric_id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"numeric_id"+"}", url.PathEscape(parameterValueToString(r.numericId, "numericId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -587,7 +587,7 @@ func (a *TikTokLIVEAgenciesAPIService) SearchAgencyCatalogExecute(r ApiSearchAge
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/webcast/agencies/catalog/search"
+	localVarPath := localBasePath + "/tiktok/live/agencies/catalog/search"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

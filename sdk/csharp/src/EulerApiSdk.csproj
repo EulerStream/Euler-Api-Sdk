@@ -8,20 +8,20 @@
     <OutputType>Library</OutputType>
     <Authors>EulerStream</Authors>
     <Company>EulerStream</Company>
-    <AssemblyTitle>TikTok LIVE API SDK for .NET</AssemblyTitle>
-    <Title>TikTok LIVE API SDK for C# / .NET</Title>
-    <Description>TikTok LIVE API SDK for C# / .NET. Real-time TikTok LIVE chat, gifts, likes, follows, viewer counts and PK battles via the EulerStream managed TikTok LIVE API, with typed async clients for webcast signing, rooms, gifts, rankings, LIVE alerts, moderation, captchas and analytics. Free tier available at https://www.eulerstream.com</Description>
+    <AssemblyTitle>Euler Stream API SDK for .NET</AssemblyTitle>
+    <Title>Euler Stream API SDK for C# / .NET: TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot</Title>
+    <Description>Euler Stream API SDK for C# / .NET. One set of typed async clients for TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot: real-time TikTok LIVE chat, gifts and viewer counts, live status and room info on every platform, user profiles, videos, search, rankings, LIVE alerts, moderation, OAuth and request signing. Free tier available at https://www.eulerstream.com</Description>
     <Copyright>Copyright (c) EulerStream</Copyright>
     <RootNamespace>EulerApiSdk</RootNamespace>
     <Version>1.6.0</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\EulerApiSdk.xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/EulerStream/TikTok-Live-Api.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/EulerStream/Euler-Api-Sdk.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://www.eulerstream.com</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReleaseNotes>https://github.com/EulerStream/TikTok-Live-Api/commits/master</PackageReleaseNotes>
-    <PackageTags>tiktok;tiktok-live;tiktoklive;tiktok-api;tiktok-live-api;tiktok-live-sdk;livestream;live-stream;webcast;websocket;chat;gifts;eulerstream;euler-stream;api;sdk;client;dotnet;csharp</PackageTags>
+    <PackageReleaseNotes>https://github.com/EulerStream/Euler-Api-Sdk/commits/master</PackageReleaseNotes>
+    <PackageTags>eulerstream;euler-stream;euler-api;tiktok;tiktok-api;tiktok-live;tiktoklive;tiktok-live-api;tiktok-live-sdk;kick;kick-api;twitch;twitch-api;youtube;youtube-live;shopee;shopee-live;ebay;ebay-live;whatnot;livestream;live-stream;live-shopping;webcast;websocket;chat;gifts;api;sdk;client;dotnet;csharp</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Nullable>enable</Nullable>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
