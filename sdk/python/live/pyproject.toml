@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "TikTokLiveApiSdk"
-version = "0.1.1"
+version = "1.0.0"
 description = "TikTok LIVE API SDK for Python. Real-time TikTok LIVE chat, gifts, likes, follows, viewer counts and PK battles via the EulerStream managed TikTok LIVE API, with typed clients for LIVE rooms, creators, gifts, rankings, LIVE alerts, moderation and agencies."
 authors = ["EulerStream"]
 license = "MIT"

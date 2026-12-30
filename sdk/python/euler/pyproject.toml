@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "EulerApiSdk"
-version = "0.6.1"
+version = "1.0.0"
 description = "Euler Stream API SDK for Python. One typed sync and async client for TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot: live status, room info, viewer counts, user profiles, videos, search, gifts, rankings, LIVE alerts, moderation, OAuth and request signing."
 authors = ["EulerStream"]
 license = "MIT"

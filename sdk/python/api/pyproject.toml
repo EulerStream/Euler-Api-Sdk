@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "TikTokApiSdk"
-version = "0.2.0"
+version = "1.0.0"
 description = "TikTok API SDK for Python. Typed sync and async client for the EulerStream TikTok API: user profiles, videos, comments, search, sounds, hashtags, OAuth, request signing and captcha solving."
 authors = ["EulerStream"]
 license = "MIT"
