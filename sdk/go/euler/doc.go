@@ -35,7 +35,7 @@
 // ByteDance, Kick, Twitch, YouTube, Shopee, eBay or Whatnot.
 //
 // [Euler Stream]: https://www.eulerstream.com
-// [Euler Stream OpenAPI spec]: https://www.eulerstream.com/docs/openapi
+// [Euler Stream OpenAPI spec]: https://www.eulerstream.com/docs/api
 // [Euler Stream docs]: https://www.eulerstream.com/docs/intro
 // [pricing]: https://www.eulerstream.com/pricing
 package eulerstream

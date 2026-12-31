@@ -63,7 +63,7 @@ include = [
 [tool.poetry.urls]
 "Homepage" = "https://www.eulerstream.com"
 "Documentation" = "https://www.eulerstream.com/docs/intro"
-"OpenAPI Reference" = "https://www.eulerstream.com/docs/openapi"
+"OpenAPI Reference" = "https://www.eulerstream.com/docs/api"
 "Pricing" = "https://www.eulerstream.com/pricing"
 "Discord" = "https://www.eulerstream.com/discord"
 "Repository" = "https://github.com/EulerStream/Euler-Api-Sdk"

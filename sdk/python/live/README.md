@@ -78,7 +78,7 @@ Business plans can resolve a LIVE room straight from the creator's `@username` w
 
 ## TikTok LIVE API coverage
 
-Every TikTok LIVE path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/openapi) becomes a module under `TikTokLiveApiSdk.api.<group>`, so the SDK always matches the live API.
+Every TikTok LIVE path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api) becomes a module under `TikTokLiveApiSdk.api.<group>`, so the SDK always matches the live API.
 
 | Module | TikTok LIVE API group |
 |---|---|
@@ -134,7 +134,7 @@ The TikTok LIVE API SDK is also available for [Node.js / TypeScript](https://www
 
 - Website: [eulerstream.com](https://www.eulerstream.com)
 - Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)

@@ -60,7 +60,7 @@ Every call returns `(result, *http.Response, error)`. Use `eulerstream.WithHTTPC
 
 ## Supported platforms
 
-The client exposes one typed field per API group, generated from the [Euler Stream OpenAPI spec](https://www.eulerstream.com/docs/openapi).
+The client exposes one typed field per API group, generated from the [Euler Stream OpenAPI spec](https://www.eulerstream.com/docs/api).
 
 | Platform | Field | What you can do |
 |---|---|---|
@@ -255,7 +255,7 @@ Euler Stream also has full SDKs for Node.js / TypeScript ([`@eulerstream/euler-a
 
 - Website: [eulerstream.com](https://www.eulerstream.com)
 - Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)

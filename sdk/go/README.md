@@ -66,7 +66,7 @@ Every call returns `(result, *http.Response, error)`. Use `eulerstream.WithHTTPC
 
 ## API coverage
 
-The client exposes one typed field per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/openapi), so it always matches the live API.
+The client exposes one typed field per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api), so it always matches the live API.
 
 | Field | TikTok LIVE API group |
 |---|---|
@@ -101,7 +101,7 @@ The TikTok LIVE API SDK is also available for [Node.js / TypeScript](https://www
 
 - Website: [eulerstream.com](https://www.eulerstream.com)
 - Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)

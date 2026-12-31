@@ -53,7 +53,7 @@ Every method returns an Axios response (`res.status`, `res.data`, `res.headers`)
 
 ## What the TikTok API covers
 
-The client exposes one typed property per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/openapi), so it always matches the live TikTok API.
+The client exposes one typed property per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api), so it always matches the live TikTok API.
 
 | TikTok API | Property | Methods |
 |---|---|---|
@@ -97,7 +97,7 @@ The TikTok API SDK is also available for [Python](https://pypi.org/project/TikTo
 
 - Website: [eulerstream.com](https://www.eulerstream.com)
 - TikTok API documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/openapi](https://www.eulerstream.com/docs/openapi)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
 - Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
