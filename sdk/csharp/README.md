@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`EulerApiSdk` is the official C# / .NET client for the whole [Euler Stream API](https://www.eulerstream.com). One API key and one typed client cover the complete **TikTok API** and **TikTok LIVE API**, plus **Kick, Twitch, YouTube, Shopee, eBay and Whatnot**.
+`EulerApiSdk` is the official C# / .NET client for the whole [Euler Stream API](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text). One API key and one typed client cover the complete **TikTok API** and **TikTok LIVE API**, plus **Kick, Twitch, YouTube, Shopee, eBay and Whatnot**.
 
 - **TikTok LIVE**: connect to any stream by `@username` for real-time chat messages, gifts, likes, follows, shares, viewer counts and PK battles over a managed WebSocket
 - **TikTok**: users, videos, comments, search, sounds, hashtags, OAuth, request signing and captcha solving
@@ -25,7 +25,7 @@ Or in the Package Manager console: `Install-Package EulerApiSdk`. Targets .NET 8
 
 ## Quick start
 
-1. [Create a free EulerStream account](https://www.eulerstream.com/register) (no credit card required)
+1. [Create a free EulerStream account](https://www.eulerstream.com/register?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text) (no credit card required)
 2. Copy your API key from the dashboard
 3. Make your first calls:
 
@@ -64,7 +64,7 @@ var webcast = await client.TikTokLiveAnchors.FetchWebcastURLByUniqueIdAsync("tv_
 
 ## Supported platforms
 
-The client exposes one typed property per API group, generated from the [Euler Stream OpenAPI spec](https://www.eulerstream.com/docs/api).
+The client exposes one typed property per API group, generated from the [Euler Stream OpenAPI spec](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text).
 
 | Platform | Property | What you can do |
 |---|---|---|
@@ -77,7 +77,7 @@ The client exposes one typed property per API group, generated from the [Euler S
 | [**Shopee LIVE API**](#shopee-live-api) | `client.ShopeeLive` | Live feed, live rooms and seller profiles |
 | [**eBay LIVE API**](#ebay-live-api) | `client.EBayLive` | Live events by seller or event ID |
 
-Live room data from Kick, Twitch, YouTube, Whatnot, Shopee and eBay needs a [paid plan](https://www.eulerstream.com/pricing). Kick profiles work with a free API key.
+Live room data from Kick, Twitch, YouTube, Whatnot, Shopee and eBay needs a [paid plan](https://www.eulerstream.com/pricing?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text). Kick profiles work with a free API key.
 
 ### TikTok API
 
@@ -205,7 +205,7 @@ Console.WriteLine($"{ebay.Ok()?.RoomInfo?.IsLive} {ebay.Ok()?.RoomInfo?.ViewerCo
 | `client.TikTokWebSocketAPI` | Your TikTok LIVE cloud WebSocket connections and their state |
 | `client.Analytics` | API usage analytics |
 
-Per-endpoint C# examples for every operation are in the [Euler Stream API docs](https://www.eulerstream.com/docs/intro).
+Per-endpoint C# examples for every operation are in the [Euler Stream API docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text).
 
 ## What you can build
 
@@ -222,10 +222,10 @@ Euler Stream also has full SDKs for Node.js / TypeScript ([`@eulerstream/euler-a
 
 ## Links
 
-- Website: [eulerstream.com](https://www.eulerstream.com)
-- Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
-- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
+- Website: [eulerstream.com](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text)
+- Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text)
+- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing?utm_source=eulerstream_euler_api_sdk_csharp&utm_medium=referral&utm_campaign=readme_text)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 

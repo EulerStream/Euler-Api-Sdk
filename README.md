@@ -1,12 +1,12 @@
 # Euler Stream API SDK: TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay & Whatnot (Unofficial)
 
-The official SDKs for the [Euler Stream API](https://www.eulerstream.com/): one API key and one typed client for **TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot**. Check who is live, read room info and viewer counts, look up creators and sellers, search TikTok, and receive TikTok LIVE chat, gifts, likes and follows in real time. Available for Node.js/TypeScript, Python, C#, Java and Go. Powered by [Euler Stream](https://www.eulerstream.com), the managed backend behind the popular [`TikTokLive`](https://github.com/isaackogan/TikTokLive) library.
+The official SDKs for the [Euler Stream API](https://www.eulerstream.com/?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text): one API key and one typed client for **TikTok, TikTok LIVE, Kick, Twitch, YouTube, Shopee, eBay and Whatnot**. Check who is live, read room info and viewer counts, look up creators and sellers, search TikTok, and receive TikTok LIVE chat, gifts, likes and follows in real time. Available for Node.js/TypeScript, Python, C#, Java and Go. Powered by [Euler Stream](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text), the managed backend behind the popular [`TikTokLive`](https://github.com/isaackogan/TikTokLive) library.
 
 > Unofficial: this project is not affiliated with, endorsed by, or connected to TikTok, ByteDance, Kick, Twitch, YouTube, Shopee, eBay or Whatnot.
 
 [![Stars](https://img.shields.io/github/stars/EulerStream/Euler-Api-Sdk?style=flat&color=0274b5)](https://github.com/EulerStream/Euler-Api-Sdk)
 [![Issues](https://img.shields.io/github/issues/EulerStream/Euler-Api-Sdk)](https://github.com/EulerStream/Euler-Api-Sdk/issues)
-[![Patrons](https://www.eulerstream.com/api/pips/patrons?v=002)](https://www.eulerstream.com/)
+[![Patrons](https://www.eulerstream.com/api/pips/patrons?v=002)](https://www.eulerstream.com/?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_badge)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
 > Updated for 2026. One API for every platform, hosted and kept working when a platform changes. No signature code to maintain, no protobuf parsing, no reverse engineering on your side.
@@ -43,7 +43,7 @@ The official SDKs for the [Euler Stream API](https://www.eulerstream.com/): one 
 | [**eBay LIVE API**](#ebay-live-api) | Live events by seller or event ID |
 | [**Whatnot LIVE API**](#whatnot-live-api) | Live shows and seller profiles |
 
-Every route is in the full SDK for each language. The TypeScript, Python and Go SDKs also come as [smaller packages](#sdks--supported-languages) with only TikTok or only TikTok LIVE. Full documentation and the interactive OpenAPI spec are at [eulerstream.com/docs](https://www.eulerstream.com/docs/intro).
+Every route is in the full SDK for each language. The TypeScript, Python and Go SDKs also come as [smaller packages](#sdks--supported-languages) with only TikTok or only TikTok LIVE. Full documentation and the interactive OpenAPI spec are at [eulerstream.com/docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text).
 
 ### TikTok API
 
@@ -170,13 +170,13 @@ TypeScript, Python and Go come as several packages, so you can install only what
 
 C# and Java ship everything in one package.
 
-Everything else can use the language-agnostic WebSocket directly. A [payload decoder tool](https://www.eulerstream.com/docs/api/client-sdks/websocket-sdk/decoder) is available for debugging.
+Everything else can use the language-agnostic WebSocket directly. A [payload decoder tool](https://www.eulerstream.com/docs/api/client-sdks/websocket-sdk/decoder?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text) is available for debugging.
 
 ---
 
 ## Quick Start
 
-1. [Create a free account](https://www.eulerstream.com/register) (no credit card required)
+1. [Create a free account](https://www.eulerstream.com/register?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text) (no credit card required)
 2. Grab your API key from the dashboard
 3. Install an SDK and make your first calls
 
@@ -295,7 +295,7 @@ Several popular open-source TikTok LIVE libraries integrate with Euler Stream ou
 | TikTok captchas / day | 10 | 1,000 to 20,000 | 25,000+ |
 | TikTok image CDN | Basic | Advanced | Advanced |
 
-Business comes in four sizes, named after their requests per day: 10K, 50K, 100K and 200K. Add-ons extend it with premium routes, the TikTok dataset catalog, priority API requests, signature access and the enterprise servers. See [eulerstream.com/pricing](https://www.eulerstream.com/pricing) for current details.
+Business comes in four sizes, named after their requests per day: 10K, 50K, 100K and 200K. Add-ons extend it with premium routes, the TikTok dataset catalog, priority API requests, signature access and the enterprise servers. See [eulerstream.com/pricing](https://www.eulerstream.com/pricing?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text) for current details.
 
 ---
 
@@ -356,11 +356,11 @@ Yes. The Community tier is free forever and includes 1,500 requests per day, 100
 <tr>
     <td><br/><img width="180px" alt="Euler Stream API" src="https://raw.githubusercontent.com/isaackogan/TikTokLive/master/.github/SquareLogo.png"><br/><br/></td>
     <td>
-        <a href="https://www.eulerstream.com">
+        <a href="https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text">
             <strong>Euler Stream</strong>: a managed API for TikTok, TikTok LIVE and six more platforms, with cloud WebSocket connections, 250,000+ requests/day, LIVE alerts, JWT auth, and dedicated support.
         </a>
         <br/><br/>
-        Need custom volume or SLAs? <a href="https://www.eulerstream.com/enterprise-inquiries">Schedule a call</a>.
+        Need custom volume or SLAs? <a href="https://www.eulerstream.com/enterprise-inquiries?utm_source=eulerstream_euler_api_sdk&utm_medium=referral&utm_campaign=readme_text">Schedule a call</a>.
     </td>
 </tr>
 </table>

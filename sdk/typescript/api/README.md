@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`tiktok-api-sdk` is the official Node.js / TypeScript client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
+`tiktok-api-sdk` is the official Node.js / TypeScript client for the [EulerStream TikTok API](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text). Use one typed TikTok API client to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
 
 The TikTok API behind this SDK is hosted by EulerStream, the managed TikTok backend behind [TikTokLive](https://github.com/isaackogan/TikTokLive) (Python) and [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector) (Node.js). Request signing and captcha solving are maintained for you, so your integration keeps working when TikTok changes.
 
@@ -27,7 +27,7 @@ Requires Node.js 18+. Ships ESM with bundled TypeScript declarations.
 
 ## TikTok API quick start
 
-1. [Create a free EulerStream account](https://www.eulerstream.com/register) (no credit card required)
+1. [Create a free EulerStream account](https://www.eulerstream.com/register?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text) (no credit card required)
 2. Copy your API key from the dashboard
 3. Make your first TikTok API calls:
 
@@ -53,7 +53,7 @@ Every method returns an Axios response (`res.status`, `res.data`, `res.headers`)
 
 ## What the TikTok API covers
 
-The client exposes one typed property per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api), so it always matches the live TikTok API.
+The client exposes one typed property per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text), so it always matches the live TikTok API.
 
 | TikTok API | Property | Methods |
 |---|---|---|
@@ -68,7 +68,7 @@ The client exposes one typed property per API group. Each is generated from the 
 | **TikTok captcha solving** | `client.captchas` | `completePuzzleCaptcha`, `completeShapesCaptcha`, `completeIconCaptcha`, `completeWhirlCaptcha` |
 | **Your account** | `client.accounts` / `client.authentication` / `client.analytics` | Account details, rate limits, API keys, JWTs and usage analytics |
 
-Per-endpoint TypeScript examples for every TikTok API operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
+Per-endpoint TypeScript examples for every TikTok API operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text).
 
 ## TikTok LIVE and other platforms
 
@@ -95,10 +95,10 @@ The TikTok API SDK is also available for [Python](https://pypi.org/project/TikTo
 
 ## Links
 
-- Website: [eulerstream.com](https://www.eulerstream.com)
-- TikTok API documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
-- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
+- Website: [eulerstream.com](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text)
+- TikTok API documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text)
+- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing?utm_source=eulerstream_euler_api_sdk_typescript_api&utm_medium=referral&utm_campaign=readme_text)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 

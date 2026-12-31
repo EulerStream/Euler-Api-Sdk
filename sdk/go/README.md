@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`github.com/EulerStream/TikTok-Live-Api/sdk/go` is the official Go client for the [EulerStream TikTok LIVE API](https://www.eulerstream.com). Connect to any TikTok LIVE stream by `@username` and receive real-time **chat messages, gifts, likes, follows, shares, viewer counts, room stats and PK battles** over a managed WebSocket, plus a fully typed client for LIVE rooms, creators, gifts, rankings, LIVE alerts, moderation and agencies.
+`github.com/EulerStream/TikTok-Live-Api/sdk/go` is the official Go client for the [EulerStream TikTok LIVE API](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text). Connect to any TikTok LIVE stream by `@username` and receive real-time **chat messages, gifts, likes, follows, shares, viewer counts, room stats and PK battles** over a managed WebSocket, plus a fully typed client for LIVE rooms, creators, gifts, rankings, LIVE alerts, moderation and agencies.
 
 EulerStream is the managed TikTok LIVE backend behind [gotiktoklive](https://github.com/steampoweredtaco/gotiktoklive), [TikTokLive](https://github.com/isaackogan/TikTokLive) (Python) and [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector) (Node.js). The connection layer is hosted and maintained for you, so your integration keeps working when TikTok changes its webcast protocol.
 
@@ -22,7 +22,7 @@ Requires Go 1.18+. The module has no dependencies outside the standard library.
 
 ## Quick start
 
-1. [Create a free EulerStream account](https://www.eulerstream.com/register) (no credit card required)
+1. [Create a free EulerStream account](https://www.eulerstream.com/register?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text) (no credit card required)
 2. Copy your API key from the dashboard
 3. Make your first calls:
 
@@ -66,7 +66,7 @@ Every call returns `(result, *http.Response, error)`. Use `eulerstream.WithHTTPC
 
 ## API coverage
 
-The client exposes one typed field per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api), so it always matches the live API.
+The client exposes one typed field per API group. Each is generated from the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text), so it always matches the live API.
 
 | Field | TikTok LIVE API group |
 |---|---|
@@ -82,7 +82,7 @@ The client exposes one typed field per API group. Each is generated from the [Eu
 | `client.TikTokWebSocketAPI` | Your cloud WebSocket connections and their state |
 | `client.Accounts` / `client.Authentication` | Your EulerStream account, rate limits, API keys and JWTs |
 
-Per-endpoint Go examples for every operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
+Per-endpoint Go examples for every operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text).
 
 ## Which module should I use?
 
@@ -99,10 +99,10 @@ The TikTok LIVE API SDK is also available for [Node.js / TypeScript](https://www
 
 ## Links
 
-- Website: [eulerstream.com](https://www.eulerstream.com)
-- Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
-- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
+- Website: [eulerstream.com](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text)
+- Documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text)
+- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing?utm_source=eulerstream_euler_api_sdk_go_live&utm_medium=referral&utm_campaign=readme_text)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 

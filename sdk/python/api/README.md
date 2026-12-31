@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/EulerStream/Euler-Api-Sdk/blob/master/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2)](https://www.eulerstream.com/discord)
 
-`TikTokApiSdk` is the official Python client for the [EulerStream TikTok API](https://www.eulerstream.com). Use one typed TikTok API client, sync or async, to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
+`TikTokApiSdk` is the official Python client for the [EulerStream TikTok API](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text). Use one typed TikTok API client, sync or async, to **look up TikTok users, videos, comments, sounds and hashtags**, **search TikTok**, run **TikTok OAuth**, **sign TikTok web requests** and **solve TikTok captchas**.
 
 The TikTok API behind this SDK is hosted by EulerStream, the managed TikTok backend behind [TikTokLive](https://github.com/isaackogan/TikTokLive), the most popular Python library for TikTok LIVE. Request signing and captcha solving are maintained for you, so your integration keeps working when TikTok changes.
 
@@ -24,7 +24,7 @@ Requires Python 3.11+. Built on [httpx](https://www.python-httpx.org/) and [attr
 
 ## TikTok API quick start
 
-1. [Create a free EulerStream account](https://www.eulerstream.com/register) (no credit card required)
+1. [Create a free EulerStream account](https://www.eulerstream.com/register?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text) (no credit card required)
 2. Copy your API key from the dashboard
 3. Make your first TikTok API calls:
 
@@ -68,7 +68,7 @@ asyncio.run(main())
 
 ## What the TikTok API covers
 
-Every path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api) becomes a module under `TikTokApiSdk.api.<group>`, so the SDK always matches the live TikTok API.
+Every path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text) becomes a module under `TikTokApiSdk.api.<group>`, so the SDK always matches the live TikTok API.
 
 | TikTok API | Module | Functions |
 |---|---|---|
@@ -83,7 +83,7 @@ Every path/method in the [EulerStream OpenAPI spec](https://www.eulerstream.com/
 | **TikTok captcha solving** | `api.tik_tok_captchas` | `complete_puzzle_captcha`, `complete_shapes_captcha`, `complete_icon_captcha`, `complete_whirl_captcha` |
 | **Your account** | `api.accounts` / `api.authentication` / `api.analytics` | Account details, rate limits, API keys, JWTs and usage analytics |
 
-Per-endpoint Python examples for every TikTok API operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro).
+Per-endpoint Python examples for every TikTok API operation are in the [EulerStream API docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text).
 
 ## TikTok LIVE and other platforms
 
@@ -128,10 +128,10 @@ The TikTok API SDK is also available for [Node.js / TypeScript](https://www.npmj
 
 ## Links
 
-- Website: [eulerstream.com](https://www.eulerstream.com)
-- TikTok API documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro)
-- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api)
-- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing)
+- Website: [eulerstream.com](https://www.eulerstream.com?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text)
+- TikTok API documentation: [eulerstream.com/docs](https://www.eulerstream.com/docs/intro?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text)
+- OpenAPI reference: [eulerstream.com/docs/api](https://www.eulerstream.com/docs/api?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text)
+- Pricing (free tier available): [eulerstream.com/pricing](https://www.eulerstream.com/pricing?utm_source=eulerstream_euler_api_sdk_python_api&utm_medium=referral&utm_campaign=readme_text)
 - Community: [Discord](https://www.eulerstream.com/discord)
 - Source and issues: [github.com/EulerStream/Euler-Api-Sdk](https://github.com/EulerStream/Euler-Api-Sdk)
 
