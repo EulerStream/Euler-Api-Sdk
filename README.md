@@ -279,7 +279,7 @@ Several popular open-source TikTok LIVE libraries integrate with Euler Stream ou
 | TikTokLiveSharp | C# / Unity | [frankvHoof93/TikTokLiveSharp](https://github.com/frankvHoof93/TikTokLiveSharp) |
 | TikTokLiveJava | Java | [jwdeveloper/TikTokLiveJava](https://github.com/jwdeveloper/TikTokLiveJava) |
 | TikTokLiveRust | Rust | [jwdeveloper/TikTokLiveRust](https://github.com/jwdeveloper/TikTokLiveRust) |
-| gotiktoklive | Go | [`github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler`](https://pkg.go.dev/github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler) (everything) · [`github.com/EulerStream/TikTok-Live-Api/sdk/go`](https://pkg.go.dev/github.com/EulerStream/TikTok-Live-Api/sdk/go) (TikTok LIVE API only) | `go get github.com/EulerStream/Euler-Api-Sdk/sdk/go/euler` or `go get github.com/EulerStream/TikTok-Live-Api/sdk/go` |
+| gotiktoklive | Go | [steampoweredtaco/gotiktoklive](https://github.com/steampoweredtaco/gotiktoklive) |
 
 ---
 
@@ -287,13 +287,15 @@ Several popular open-source TikTok LIVE libraries integrate with Euler Stream ou
 
 | | Community | Business | Enterprise |
 |---|---|---|---|
-| Price | Free, forever | $50/month (48-hour free trial) | Custom |
-| Requests / day | 2,500 | 10,000 | 250,000+ |
-| Cloud WebSockets | 25 | 100 | 1,500+ |
-| TikTok LIVE alerts | 5 | 50 | 1,000+ |
-| TikTok image CDN | Basic | Full | Full |
+| Price | Free, forever | $50 to $250/month (5-day free trial of Business 10K) | Custom |
+| Requests / day | 1,500 | 10,000 to 200,000 | 250,000+ |
+| LIVE rooms / day | 100 | 1,000 on Business 10K, unlimited above it | Unlimited |
+| Cloud WebSockets | 25 | 100 to 1,000 | 1,000+ |
+| TikTok LIVE alerts | 5 | 50 to 1,500 | 1,000+ |
+| TikTok captchas / day | 10 | 1,000 to 20,000 | 25,000+ |
+| TikTok image CDN | Basic | Advanced | Advanced |
 
-Add-ons such as premium webcast routes, priority API requests, signature routes, CAPTCHA routes, and ranking catalog routes are available on paid plans. See [eulerstream.com/pricing](https://www.eulerstream.com/pricing) for current details.
+Business comes in four sizes, named after their requests per day: 10K, 50K, 100K and 200K. Add-ons extend it with premium routes, the TikTok dataset catalog, priority API requests, signature access and the enterprise servers. See [eulerstream.com/pricing](https://www.eulerstream.com/pricing) for current details.
 
 ---
 
@@ -344,7 +346,7 @@ The full package (`@eulerstream/euler-api-sdk` on npm, `EulerApiSdk` on PyPI) ha
 Node.js/TypeScript, Python, C#, Java, and Go, plus a language-agnostic WebSocket for everything else.
 
 **Is there a free tier?**
-Yes. The Community tier is free forever and includes 2,500 requests per day, 25 cloud WebSockets, and 5 LIVE alerts. Higher limits and additional routes are available on the Business ($50/month) and Enterprise plans.
+Yes. The Community tier is free forever and includes 1,500 requests per day, 100 LIVE rooms per day, 25 cloud WebSockets, and 5 LIVE alerts. Higher limits and additional routes are available on the Business (from $50/month) and Enterprise plans.
 
 ---
 
